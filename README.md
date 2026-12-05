@@ -100,3 +100,13 @@ This branch restyles the replica as a neumorphic design system variant:
   carousel prev/pause/next controls, ≥44px hit areas, `touch-action:
   manipulation`, reduced-motion handling, `content-visibility` on directory
   rows, French `Intl` date/number formatting (`src/lib/format.ts`).
+
+> **Polished successor (this branch, `feat/neumorphism-polished`):** ports the
+> design-reset branch's directory task features and SEO layer (row contact
+> actions, district/contact/sort filters, category landings, sitemap/robots,
+> JSON-LD, sticky detail action bar, gallery photos, differentiated plans)
+> and fixes the measured neu defects: split primary text/fill tokens (dark
+> `.btn-blue` was ≈1.8:1), `--border-strong` control boundaries, solid
+> non-blurred header, proper light/dark logo swap instead of an invert
+> filter, smaller mobile shadow radii, Space Mono scoped to h1/h2. The
+> original `feat/neumorphism-dark-mode` ref is left untouched as rollback.

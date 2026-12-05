@@ -475,7 +475,7 @@ button { font: inherit; cursor: pointer; }
 .notfound { text-align: center; padding: 4rem 1rem; }
 
 /* ---------- Neumorphism variant + theming ---------- */
-h1, h2, h3 { font-family: var(--font-display), "Space Mono", monospace; text-wrap: balance; }
+h1, h2 { font-family: var(--font-display), "Space Mono", monospace; text-wrap: balance; }
 p { text-wrap: pretty; }
 button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
@@ -491,13 +491,13 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 .skip-link:focus-visible { transform: translateY(0); }
 
 .site-header {
-  background: var(--header-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--surface);
   box-shadow: 0 12px 28px rgba(20, 24, 35, 0.1);
   border-bottom: 1px solid var(--border);
 }
-[data-theme="dark"] .brand-logo img { filter: brightness(0) invert(1); }
+.brand-logo-dark { display: none; }
+[data-theme="dark"] .brand-logo-dark { display: block; }
+[data-theme="dark"] .brand-logo-light { display: none; }
 
 .btn { box-shadow: 0 5px 12px rgba(20, 24, 35, 0.18); }
 .btn:active { transform: translateY(1px); }
@@ -641,6 +641,17 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 .footer-categories a { color: rgba(248, 249, 250, 0.82); text-decoration: none; }
 .footer-categories a:hover { color: var(--yellow-bright); text-decoration: underline; }
 
+
+/* Polish pass: token split, strong control boundaries, mobile shadow diet */
+:root { --primary-fill: #006666; --primary-fill-hover: #004d4d; }
+.btn-blue { background: var(--primary-fill); border-color: var(--primary-fill); color: #fff; }
+.btn-blue:hover { background: var(--primary-fill-hover); border-color: var(--primary-fill-hover); color: #fff; }
+.input, select.input, textarea.input { border: 1px solid var(--border-strong); }
+.search-pill, .dir-search { border: 1px solid var(--border-strong); }
+.dir-search select { border-inline-end-color: var(--border-strong); }
+@media (max-width: 991.98px) {
+  :root { --shadow-sm: -3px -3px 6px var(--neu-light), 3px 3px 6px var(--neu-dark); }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 991.98px) {

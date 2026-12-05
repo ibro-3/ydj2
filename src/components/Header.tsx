@@ -21,7 +21,8 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" className="brand-logo" aria-label="Yellow Djibouti — Accueil" onClick={close}>
-          <Image src="/assets/logo/yellowdjlogo2.png" alt="Yellow Djibouti" width={116} height={37} priority />
+          <Image className="brand-logo-light" src="/assets/logo/yellowdjlogo2.png" alt="Yellow Djibouti" width={116} height={37} priority />
+          <Image className="brand-logo-dark" src="/assets/logo/yellowdjlogo.png" alt="" width={116} height={37} priority aria-hidden="true" />
         </Link>
 
         <button
