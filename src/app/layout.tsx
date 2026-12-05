@@ -3,6 +3,7 @@ import { JetBrains_Mono, Space_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import "@/styles/finder-icons.css";
 import "./globals.css";
 
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
+        <WhatsAppFloat />
       </body>
     </html>
   );

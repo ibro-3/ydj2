@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { slugifyFr } from "@/lib/taxonomy";
 import type { Category } from "@/lib/types";
 
 /** "Plus" tile + scrollable dropdown of the remaining categories. */
@@ -34,7 +35,7 @@ export default function PlusCategories({ categories }: { categories: Category[] 
           />
           <div className="plus-panel" role="menu">
             {categories.map((category) => (
-              <Link key={category.id} href={`/annuaire?category=${category.id}`} role="menuitem" onClick={() => setOpen(false)}>
+              <Link key={category.id} href={`/categorie/${slugifyFr(category.name)}`} role="menuitem" onClick={() => setOpen(false)}>
                 {category.icon ? (
                   <Image src={category.icon} alt="" width={16} height={16} />
                 ) : (

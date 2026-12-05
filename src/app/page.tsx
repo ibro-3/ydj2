@@ -6,11 +6,16 @@ import FeaturedCarousel from "@/components/FeaturedCarousel";
 import HomeHero from "@/components/HomeHero";
 import PlusCategories from "@/components/PlusCategories";
 import {
+  getActiveCategories,
+  getAllBusinesses,
+  getCategorySlug,
   getFeaturedBusinesses,
   getHomeCategories,
   getOtherCategories,
   getRecentBusinesses,
+  getTopDistricts,
 } from "@/lib/data";
+import { formatNumberFr } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Moteur de recherche local pour entreprises et services à Djibouti | yellowdjibouti",
@@ -22,16 +27,36 @@ export default function HomePage() {
   const featured = getFeaturedBusinesses(8);
   const recent = getRecentBusinesses();
 
+  const businessCount = getAllBusinesses().length;
+  const activeCategoryCount = getActiveCategories().length;
+
   return (
     <>
-      <HomeHero />
+      <HomeHero districts={getTopDistricts(12)} />
+
+      <section className="container" aria-label="Yellow Djibouti en chiffres">
+        <div className="stats-strip">
+          <div>
+            <strong>{formatNumberFr(businessCount)}</strong>
+            entreprises référencées
+          </div>
+          <div>
+            <strong>{formatNumberFr(activeCategoryCount)}</strong>
+            catégories actives
+          </div>
+          <div>
+            <strong>Contact direct</strong>
+            WhatsApp, téléphone &amp; email
+          </div>
+        </div>
+      </section>
 
       {/* Categories */}
       <section className="container" aria-label="Catégories populaires">
         <h2 className="sr-only">Catégories populaires</h2>
         <div className="category-grid">
           {homeCategories.map((category) => (
-            <Link key={category.id} href={`/annuaire?category=${category.id}`} className="cat-tile">
+            <Link key={category.id} href={`/categorie/${getCategorySlug(category.name)}`} className="cat-tile">
               <span className="cat-icon-circle">
                 {category.icon ? (
                   <Image src={category.icon} alt="" width={24} height={24} />

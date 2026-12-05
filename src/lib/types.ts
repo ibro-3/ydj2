@@ -19,6 +19,12 @@ export interface Business {
   rating: number | null;
   reviewsCount: number;
   image: string | null;
+  /** Added by scripts/enrich2.py; optional until the pass has run. */
+  district?: string;
+  hours?: string[];
+  socials?: Partial<Record<"facebook" | "instagram" | "linkedin" | "x", string>>;
+  gallery?: string[];
+  coords?: { lat: number; lng: number } | null;
 }
 
 export interface BlogPost {
@@ -46,4 +52,8 @@ export interface SlimBusiness {
   image: string | null;
   rating: number | null;
   reviewsCount: number;
+  phone: string | null;
+  whatsapp: string | null;
+  district: string;
+  categorySlug: string;
 }

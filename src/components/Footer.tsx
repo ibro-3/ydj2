@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { countByCategoryId, getActiveCategories, getCategorySlug } from "@/lib/data";
 
 export default function Footer() {
+  const footerCategories = [...getActiveCategories()]
+    .sort((a, b) => countByCategoryId(b.id) - countByCategoryId(a.id))
+    .slice(0, 10);
   return (
     <footer className="site-footer">
       <div className="container">
@@ -24,6 +28,16 @@ export default function Footer() {
             </a>
           </div>
         </div>
+
+        <nav className="footer-categories" aria-label="Catégories populaires">
+          <span className="footer-categories-title">Catégories populaires :</span>
+          {footerCategories.map((category) => (
+            <Link key={category.id} href={`/categorie/${getCategorySlug(category.name)}`}>
+              {category.name}
+            </Link>
+          ))}
+          <Link href="/annuaire">Tout l&apos;annuaire</Link>
+        </nav>
 
         <div className="footer-bottom">
           <div className="footer-bottom-row">
