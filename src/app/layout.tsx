@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Space_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import "@/styles/finder-icons.css";
 import "./globals.css";
-
-const spaceMono = Space_Mono({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin", "latin-ext"],
@@ -44,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${spaceMono.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={jetbrainsMono.variable} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <a className="skip-link" href="#contenu">
