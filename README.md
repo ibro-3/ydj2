@@ -110,3 +110,8 @@ This branch restyles the replica as a neumorphic design system variant:
 > non-blurred header, proper light/dark logo swap instead of an invert
 > filter, smaller mobile shadow radii, Space Mono scoped to h1/h2. The
 > original `feat/neumorphism-dark-mode` ref is left untouched as rollback.
+>
+> **All branches merged into `main`:** `feat/neumorphism-dark-mode`,
+> `fix/design-reset` (flat warm variant — superseded by the polished
+> neumorphic superset, its data scripts retained) and
+> `feat/neumorphism-polished` now live on `main`.
