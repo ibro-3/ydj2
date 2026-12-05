@@ -1,27 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Space_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import "@/styles/finder-icons.css";
 import "./globals.css";
 
-const spaceMono = Space_Mono({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "700"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
 export const viewport: Viewport = {
-  themeColor: "#e7e5e4",
+  themeColor: "#fffcf5",
 };
 
 // Runs before first paint: applies the saved (or OS-preferred) theme to <html>.
@@ -43,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${spaceMono.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="fr" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <a className="skip-link" href="#contenu">
@@ -54,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
+        <WhatsAppFloat />
       </body>
     </html>
   );

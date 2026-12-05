@@ -80,7 +80,17 @@ paragraphs). Re-running the harvest regenerates the data and assets.
 - Review **counts/averages** are harvested from the source pages; new reviews
   submitted through the demo form are not persisted.
 
-## Neumorphism + dark-mode branch (`feat/neumorphism-dark-mode`)
+## Design reset branch (`fix/design-reset`) — current
+
+Supersedes the neumorphism experiment (`feat/neumorphism-dark-mode`, kept as
+a design-system study): flat warm surfaces, brand yellow as a surface/accent
+color, blue trust primary, humanist sans type, and a task-first directory
+(action buttons on every row, grouped filters, honest featured scoring,
+indexable `/categorie/[slug]` landings, sitemap/robots, LocalBusiness
+JSON-LD). Dark mode remains, flat and token-driven, with the top-right
+toggle.
+
+## Neumorphism + dark-mode branch (`feat/neumorphism-dark-mode`, archived experiment)
 
 This branch restyles the replica as a neumorphic design system variant:
 

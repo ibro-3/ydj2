@@ -62,6 +62,9 @@ export default function TarifPage() {
             <p className="plan-price">
               {plan.price} <span>{plan.period}</span>
             </p>
+            <p className="text-muted" style={{ marginTop: "-0.6rem", marginBottom: "1.1rem", fontWeight: 600 }}>
+              {plan.visibility}
+            </p>
             <ul className="plan-features">
               {getPlanFeatures(plan).map((feature) => (
                 <li key={feature}>

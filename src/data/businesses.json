@@ -19,7 +19,12 @@
    "Parlant arabe, français et anglais, le personnel de la réception ouverte 24h/24 est à votre service pour toute demande. Des installations d'affaires sont présentes.",
    "L'aéroport international de Djibouti-Ambouli est à environ 11 km. Un service de navette aéroport est assuré sur demande.",
    "Les couples apprécient particulièrement l'emplacement de cet établissement. Ils lui donnent la note de 8,3 pour un séjour à deux."
-  ]
+  ],
+  "district": "Plateau du Serpent",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "ambassade-des-etats-unis-a-djibouti",
@@ -40,7 +45,12 @@
    "Assistance Consulaire : Services pour les citoyens américains, y compris les visas, les passeports et les documents d'urgence.",
    "Relations Diplomatiques : Renforcement des relations entre les États-Unis et Djibouti.",
    "Informations et Conseils : Fourniture d'informations sur les conditions de séjour aux États-Unis."
-  ]
+  ],
+  "district": "Lot 350-B Haramouss",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "manelix",
@@ -58,7 +68,12 @@
   "paragraphs": [
    "Manelix Technologies est une agence digitale innovante basée à Djibouti, spécialisée dans une gamme complète de services informatiques pour accompagner la transformation numérique des entreprises.",
    "Services principation et Développement : Création de sites web, développement d'applications mobiles, optimisation SEO, design UX/UI, développement de solutions e-commerce et conception de supports prêts à imprimer."
-  ]
+  ],
+  "district": "Salaam Tower",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "djib-press",
@@ -81,7 +96,14 @@
    "Djibouti, Afrique, Monde, Diplomatie, Société civile, Développement.",
    "Construisons ensemble un avenir meilleur !",
    "#VotreCommunicationResponsable"
-  ]
+  ],
+  "district": "Îlot du Héron",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/djib-press-39adc02d9f80812c5d8b2313c17ba005.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "la-tribune-de-la-corne",
@@ -111,7 +133,14 @@
    "En vous associant à La Tribune de la Corne, vous bénéficiez d’une visibilité renforcée, d’une crédibilité accrue et de l’accès à un écosystème unique d’idées et de partenariats.",
    "Rejoignez-nous dès aujourd'hui pour mettre en lumière vos initiatives, vos événements ou vos projets auprès d’un lectorat engagé et influent.",
    "Contactez-nous pour discuter de vos besoins et découvrir comment La Tribune de la Corne peut devenir votre allié dans la promotion et la communication !"
-  ]
+  ],
+  "district": "Îlot du Héron",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/la-tribune-de-la-corne-c4a3e9af956c5e28c7596ba4ee0c4b2c.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "djib-tech-solution",
@@ -138,7 +167,12 @@
    "-Gestion de base de données",
    "Visiter à notre site web pour découvrir nos services numériques disponibles",
    "https://djibtechsolution.com/"
-  ]
+  ],
+  "district": "Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "business-fouad",
@@ -155,7 +189,12 @@
   "image": "/assets/uploads/Screenshot_20250131_092809_WhatsApp.webp",
   "paragraphs": [
    "Nous vous proposons une gamme de services distinctifs et merveilleux, notamment la vente et la location de voitures de différentes marques et modèles, ainsi que la vente et la location de maisons et la vente de terrains dans divers endroits distingués. Merci pour votre visite distinguée. Nous espérons qu'elle vous plaira."
-  ]
+  ],
+  "district": "Centreville",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "abayazid-et-abdourahman-caa-scp",
@@ -172,7 +211,12 @@
   "image": "/assets/uploads/14111.webp",
   "paragraphs": [
    "Notre cabinet est reconnu comme l’un des cabinets d’avocats djiboutiens de référence en matière de conseil dans des domaines d’activité tels que le financement bancaire et les financements structurés, les fusions et acquisitions, le financement des infrastructures, les réformes juridiques du secteur public, les mines, le pétrole, la fiscalité et le contentieux. La connaissance du droit djiboutien et des réglementations sous-régionales (pays de l’IGAD, EAC, COMESA) permet à notre cabinet de développer des spécialisations en son sein et ainsi d’offrir aux entreprises, aux administrations publiques, aux collectivités et aux particuliers une expertise globale de conseil et d’assistance juridique et judiciaire multidisciplinaire. Notre cabinet a la réputation d’être un cabinet particulièrement proactif, alliant des méthodes de travail correspondant à des exigences de qualité proches des standards des grands cabinets européens et une approche éthique et déontologique dans le traitement et la gestion des dossiers. Le cabinet entretient des partenariats avec de nombreux cabinets d’avocats étrangers issus des barreaux de traditions romano-germaniques et de Common Law, notamment à travers le Réseau Panafricain dont il est membre fondateur – dénommé Africa Business Legal Expertise (ABLE Net Work Club 54)."
-  ]
+  ],
+  "district": "Route de la siesta",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "solution-rh",
@@ -194,7 +238,12 @@
    "Formation : Programmes sur mesure pour renforcer les compétences RH, couvrant des thèmes comme le droit du travail, la gestion du personnel, et le leadership.",
    "Coaching personnalisé : Accompagnement individuel ou d’équipes pour améliorer les performances et atteindre les objectifs professionnels.",
    "Solution RH s'engage à offrir des services de qualité, adaptés aux besoins des entreprises locales et internationales, tout en promouvant des pratiques responsables et inclusives."
-  ]
+  ],
+  "district": "SALAAM TOWER",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "mocyt-marketing-agency",
@@ -213,7 +262,12 @@
    "Société de Web Design et de Marchés Numériques à Djibouti.",
    "Chez Mocyt, nous proposons des services complets de technologie, de conception et de conseil. Dans ce monde numérisé, le chemin de la survie n'est pas une tâche facile. Mais si vous investissez dans une technologie efficace et efficiente, vous avez la possibilité de grandir. Avec ce processus de réflexion, nous travaillons pour des entreprises établies et en démarrage et fournissons des produits numériques qui contiennent des connaissances intuitives ainsi qu'une expérience formidable.",
    "Essayez-nous, vous ne le regretterez pas !"
-  ]
+  ],
+  "district": "7",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "arhotours",
@@ -231,7 +285,12 @@
   "paragraphs": [
    "Arhotours is a leading travel agency based in Djibouti, dedicated to delivering unforgettable travel experiences. We specialize in tailor-made tours that showcase the breathtaking landscapes, rich culture, and unique traditions of Djibouti. From exploring the striking salt flats of Lake Assal and the volcanic wonders of Ardoukoba to diving in the crystal-clear waters of the Gulf of Tadjoura, we offer a wide range of activities that cater to adventurers and cultural enthusiasts alike. With a strong focus on authenticity and exceptional service, Arhotours ensures every journey is both enriching and seamless.",
    "Arhotours - Where Adventure Meets Excellence - Circuits authentiques, Aventures sur mesure, Tourisme durable - Contact : Tél : +253 77 72 20 61, Email : info@arhotours.com"
-  ]
+  ],
+  "district": "Saline Ouest",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "art-studio",
@@ -251,7 +310,18 @@
    "Emplacement : Centre commercial Hamoudi",
    "Nos services : Photographie - Montage - Impression - Couverture de mariages - Fêtes d'anniversaire",
    "Motion Graphics - Et tous types de publicité et de promotion"
-  ]
+  ],
+  "district": "Centre commercial Hamoudi",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/art-studio-1739008563_2023-03-05__6_.webp",
+   "/assets/uploads/art-studio-1739008563_2023-03-05__6_1.webp",
+   "/assets/uploads/art-studio-1739008563_2023-03-05__6_2.webp",
+   "/assets/uploads/art-studio-1739008563_2023-03-05__6_3.webp",
+   "/assets/uploads/art-studio-1739008563_2023-03-05__6_4.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "cayyutv",
@@ -268,7 +338,12 @@
   "image": "/assets/uploads/1000060335.webp",
   "paragraphs": [
    "Cayyu.TV est une société de production audiovisuelle basée à Djibouti, spécialisée dans la couverture d'événements tels que les mariages, les anniversaires, les séminaires, les ateliers et les événements cinématographiques."
-  ]
+  ],
+  "district": "Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "creatik",
@@ -293,7 +368,12 @@
    "Gestion digitale et réseaux sociaux (community management, publicité en ligne, création de contenu)",
    "Organisation d’événements et campagnes promotionnelles",
    "Créativité et impact pour marquer les esprits."
-  ]
+  ],
+  "district": "Saline Ouest",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "kinzy",
@@ -310,7 +390,15 @@
   "image": "/assets/uploads/KinzyLogo.webp",
   "paragraphs": [
    "KINZY est une marque éco fashion innovante qui transforme des jeans usagés en sacs à main uniques et stylés. En adoptant des pratiques de recyclage et de upcycling, KiNZY offre une seconde vie aux vieux jeans tout en réduisant l'empreinte écologique. Chaque sac est fabriqué avec soin, alliant mode durable et design tendance. KINZY propose des sacs qui témoignent la richesse culturelle africaine et la résilience des femmes qui les confectionnent."
-  ]
+  ],
+  "district": "Djibouti ville – Q6",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/kinzy-1739440853_F-78.webp",
+   "/assets/uploads/kinzy-1739440853_F-781.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "synergies-eurl",
@@ -328,7 +416,12 @@
   "paragraphs": [
    "Vente matériel électrique",
    "Distributeur agréé LEGRAND"
-  ]
+  ],
+  "district": "Avenue Cheikh Osman - Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "conseil-alliance-sarl",
@@ -345,7 +438,12 @@
   "image": "/assets/uploads/CONSEIL_ALLIANCE_LOGO-01.webp",
   "paragraphs": [
    "Créé en 2020, CONSEIL ALLIANCE SARL est une société de consultance et de formation qui accompagne les organisations dans le recrutement, le renforcement des compétences de leurs employés et leur recherche de croissance. Cela grâce à un processus de recrutement rationnel avec des outils d’évaluation qui ont fait leur preuve, des formations à haute valeur transformationnelle, en communication et management principalement, et un accompagnement individuel et collectif, par le biais du conseil, du coaching et du team-building. Toutes nos prestations sont conçues et adaptées à notre écosystème économique, social, et organisationnel. C’est ce qui constitue notre vraie valeur ajoutée."
-  ]
+  ],
+  "district": "Rue Ibrahim M. Sultant",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "integrale-sport-djibouti",
@@ -372,7 +470,12 @@
    "Le piscine, et différents domaines cadre du sports",
    "Même vendre le matériel de jeux enfants et installation fixé ou portable n' importe quelle lieux que le client veulent",
    "Notre priorité les clients est les roi comme le proverbe"
-  ]
+  ],
+  "district": "5th Floor",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "hamsi",
@@ -389,7 +492,12 @@
   "image": "/assets/uploads/HB_LOGO__ICON_.webp",
   "paragraphs": [
    "Première marque de BabyFood à Djibouti et en Afrique de l'Est qui révèle la biodiversité locale et africaine. Des purées de légumes, compotes de fruits et céréales infantiles destinées aux nourrissons de 6 mois à 3 ans. Des produits frais et naturels, sans conservateurs, sans additifs, sans arômes, sans sels ajoutés ni sucre."
-  ]
+  ],
+  "district": "Wadajir 3",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "china-civil-engineering-construction-corporation-ccecc-djibouti-sarl",
@@ -410,7 +518,12 @@
    "Construction et Ingénierie : Réalisation de projets de construction et d'infrastructure.",
    "Consultance : Services de conception et de planification pour des projets de construction.",
    "Gestion de Projets : Supervision et gestion de projets de construction."
-  ]
+  ],
+  "district": "Zone Industrielle Sud",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "entreprise-ayman-construction",
@@ -427,7 +540,12 @@
   "image": "/assets/uploads/ayman.webp",
   "paragraphs": [
    "Nous sommes spécialisés dans la construction, l'assainissement et l'électricité. Créée en 2000, notre entreprise travaille depuis deux décennies avec des bases militaires, des secteurs gouvernementaux et diverses entreprises locales dans ces domaines. Nous sommes fiers de notre professionnalisme et de notre fiabilité."
-  ]
+  ],
+  "district": "Rue de la siesta",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "hawk-international-construction-djibouti-sarl",
@@ -450,7 +568,12 @@
    "HAWK International also specializes in infrastructure projects including roads, bridges, tunnels, canals, airports, flyover, underpasses, buildings, oil and gas wellheads, pipelines and plant facilities, water treatment plants, sewerage network and plant facilities, and onshore/offshore marine works.",
    "With a reputation for reliability and service, HAWK International's continuing program for Quality control, Quality Assurance, Health & Safety and Environment has led to the certification of ISO 9001:2015, ISO 45001:2018 and 14001:2015.",
    "HAWK International adheres to a stringent Occupational Health, Safety and Environmental policy and constantly has the objective of zero lost time accidents as its ultimate goal."
-  ]
+  ],
+  "district": "ZIS Haramous Lot 216 Partie A",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "afreco-african-rebuilding-company",
@@ -475,7 +598,12 @@
    "Qualité et Sécurité : AFRECO respecte des normes strictes de contrôle de qualité et de sécurité.",
    "Durabilité : Se concentre sur les technologies de construction innovantes et le développement durable.",
    "Contenu Local : Intègre le contenu local et l'intégrité commerciale dans ses opérations."
-  ]
+  ],
+  "district": "Rue de Venise Djibouti City",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "inchcape-djibouti-automotive",
@@ -494,7 +622,12 @@
    "Inchcape PLC est le premier distributeur automobile mondial multimarque indépendant, opérant sur plus de 40 marchés et territoires avec un portefeuille des plus grandes marques automobiles mondiales. Nous sommes présents sur six continents et opérons en Asie, en Australasie, en Amérique centrale et du Sud, en Afrique, en Europe et au Royaume-Uni.",
    "Inchcape PLC emploie plus de 19 000 personnes dans le monde.",
    "Inchcape Djibouti Automotive SARL, est une filiale d'Inchcape PLC, une nouvelle société créée pour opérer sur le marché de Djibouti. Il s’agit d’une infrastructure multimarques proposant la vente de véhicules, des services de réparations multimarques et des pièces et accessoires d’origine."
-  ]
+  ],
+  "district": "Saline Nord",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "svamc-djibouiti",
@@ -532,7 +665,12 @@
    "Les meilleures marques de mode italienne telles que : SISLEY, CAMICISSIMA, YAMAMAY, CARPISA, GEOX, IN BLU, CARRERA JEANS, ORIGINAL MARINES et bien d'autres",
    "Jouets, chaussures, vêtements, articles de soin pour bébés et enfants CHICCO",
    "Produits de beauté et parfums ACQUA DI BOLGHERI, OUD LUXURY COLLECTIO"
-  ]
+  ],
+  "district": "Siesta Road",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "ac-ries-djibouti",
@@ -551,7 +689,12 @@
    "ACRies a été fondée en 1946 à Djibouti et est responsable de la vente et du service d'une large gamme d'équipements automobiles et de construction.. ACRies se voit confier les marques premium de Komatsu, Groupe Ammann, TATA, KIA, Nissan, et Ford.",
    "Nous croyons fermement qu'il faut fournir le meilleur service possible au meilleur prix, en collaborant avec nos parties prenantes et nos clients pour maximiser la valeur de chacun de leurs investissements dans nos produits et services.",
    "Chez ACRies, nous comprenons l'importance de l'innovation et de rester en avance sur les tendances de l'industrie. Notre équipe d'experts recherche et met en œuvre en permanence les dernières technologies pour améliorer l'efficacité et les performances de nos produits.. Cet engagement envers l'innovation nous permet d'offrir des solutions de pointe qui répondent aux besoins évolutifs de nos clients.."
-  ]
+  ],
+  "district": "Boulevard Nelson Mandela (Rue de l'aéroport)",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "imprimerie-nationale-de-djibouti",
@@ -571,7 +714,12 @@
    "Très à l’écoute de sa clientèle, l'Imprimerie Nationale de Djibouti met tout en œuvre pour réaliser vos imprimés avec une qualité d’impression optimale. Nous vous accueillons directement dans nos locaux et nous vous suggérons des solutions d’impression en fonction de vos critères personnels.",
    "Notre équipe saura répondre favorablement à votre demande et nous resterons à votre écoute tout au long du processus de fabrication.",
    "Nous sommes dotés d’outils de production récents qui répondent efficacement aux différentes contraintes d’impression. La fidélité de nos clients reflète leur satisfaction et la qualité de nos produits."
-  ]
+  ],
+  "district": "Route de l'aeroport",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "centre-hospitalier-universitaire-de-djibouti",
@@ -589,7 +737,12 @@
   "paragraphs": [
    "Situé au réputé Hôpital général de Peltier, le Premier Centre Hospitalier Universitaire de Djibouti a pour mission principale de fournir des soins et des préventions, d'assurer des enseignements et de mener des recherches.",
    "Dirigé par M. Omar Mahamoud Ismael, ce CHU se distingue par une variété étendue de professions, rassemblant plus de 10 000 professionnels de la santé et des talents émergents en médecine. Offrant des parcours professionnels adaptés, appuyés par un dispositif robuste de formation continue et initiale, il embrasse une diversité de disciplines, englobant l'ensemble des spécialités médicales, chirurgicales et biologiques, y compris les plus rares."
-  ]
+  ],
+  "district": "CHU de Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "s3-security-services",
@@ -610,7 +763,12 @@
    "S3 propose et garantit à ses clients des solutions complètes et durables qui s’appuient pour la partie sécuritaire sur ses employés et son expertise.",
    "Les cadres S3, aujourd’hui tous actionnaires, sont installés et intégrés dans le tissu social et économique djiboutien depuis près de 25 ans pour certains d’entre eux.",
    "Cette participation dans la société S3, cette stabilité, cette ancienneté et cette compréhension des enjeux locaux, garantissent à nos clients une réactivité et une grande proximité des cadres S3 pour répondre à ses attentes."
-  ]
+  ],
+  "district": "Quartier d'Haramous BP1456 Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "ags-securite",
@@ -639,7 +797,12 @@
    "Tous nos agents sont qualifiés, formés et entraînés pour surveiller, détecter, alerter, secourir, intervenir. N'attendez pas d'être victime de la malveillance et de l'insécurité pour protéger vos biens et ceux qui sont sous votre responsabilité : votre personnel et vos clients.",
    "De nombreux clients nous font déjà confiance,",
    "Faites de même, contactez-nous car votre sécurité, c'est notre métier !"
-  ]
+  ],
+  "district": "BP 2060 - Impasse des Acacias-Héron-DJIBOUTI",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "group-one-security-s1s",
@@ -658,7 +821,12 @@
    "G1S une Compagnie de Services de Sécurité Privée agrée, complètement autorisée et en conformité avec toutes les lois et règlements de la République de Djibouti.",
    "G1S Djibouti est en mesure d'assurer que tous les services, proposés dans ce document en réponse à une demande d'offre, sont rédigés et proposés de manière professionnelle. Cette proposition prévoit la mise en place des personnels performants et professionnels, une information maîtrisée et une gestion efficace.",
    "G1S Secure Solutions Djibouti promet de fournir des Solutions de Sécurité adaptées à vos besoins, votre réputation, vos biens et vos employés. Nous nous engageons à minimiser vos risques sécuritaires, en vous offrant une protection d'un haut niveau de sécurité. Nous travaillerons en association avec vous et nous nous engageons à délivrer des résultats tangibles et mesurables qui s'ajouteront à notre réputation"
-  ]
+  ],
+  "district": "BOULEVARD MARECHAL FOCH",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "ucig-djibouti-sa",
@@ -675,7 +843,12 @@
   "image": "/assets/uploads/UCIG-LOGO.webp",
   "paragraphs": [
    "UCIG Djibouti SA est une filiale du United Capital Investments Group (UCIG), opérant dans divers secteurs tels que l'énergie, l'immobilier et la technologie. UCIG Djibouti est bien implantée à Djibouti et propose une gamme de services allant de la vente de carburant au développement immobilier."
-  ]
+  ],
+  "district": "Rue de Geneve",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "restaurant-modern-taste",
@@ -692,7 +865,18 @@
   "image": "/assets/uploads/Screenshot_20241216_171002_WhatsApp.webp",
   "paragraphs": [
    "Modern Taste est restaurant moderne, nous proposons des déjeuners savoureux, des dîners gourmands et des pauses l’après-midi avec une carte variée. Chaque plat est conçu pour offrir un moment de plaisir unique. Parcourez notre galerie photo pour découvrir notre menu et notre cadre accueillant."
-  ]
+  ],
+  "district": "Balbala",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/restaurant-modern-taste-1734361701_iPhone-14-_iOS-16_-_LE_upscale_balanced_x41.webp",
+   "/assets/uploads/restaurant-modern-taste-1734361701_iPhone-14-_iOS-16_-_LE_upscale_balanced_x42.webp",
+   "/assets/uploads/restaurant-modern-taste-1734361764_1modernTaste01-yellowdjibouti-00.webp",
+   "/assets/uploads/restaurant-modern-taste-1734363199_Screenshot_20241214_191338_WhatsApp.webp",
+   "/assets/uploads/restaurant-modern-taste-1734363199_Screenshot_20241214_191338_WhatsApp1.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "iba-engineering-and-conception",
@@ -709,7 +893,15 @@
   "image": "/assets/uploads/3.webp",
   "paragraphs": [
    "IBA est un bureau d'études en ingénierie et architecture spécialisé dans la conception et le suivi de projets de construction. Il met l’accent sur la qualité et l’innovation pour offrir des solutions adaptées aux besoins de ses clients. Grâce à une expertise technique avancée, IBA accompagne ses partenaires dans la réalisation d’infrastructures durables et performantes."
-  ]
+  ],
+  "district": "BOULAOS",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/iba-engineering-and-conception-1740753578_IMG-20240806-WA0006.webp",
+   "/assets/uploads/iba-engineering-and-conception-1740753887_Image_16_000.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "asdore",
@@ -735,7 +927,12 @@
    "✨ Créativité : Des designs uniques, alliant modernité et tradition.",
    "???? Qualité : Des sacs robustes, pratiques et élégants.",
    "Asdore Création, c'est l’alliance parfaite entre style et responsabilité"
-  ]
+  ],
+  "district": "Maka moukarama",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "salaam-center",
@@ -754,7 +951,12 @@
    "Salaam Center est un centre de formation et de développement professionnel basé à Djibouti, dédié à l’accompagnement des entreprises et des particuliers dans le renforcement de leurs compétences. Nous proposons des formations spécialisées, des certifications internationales ainsi que des solutions sur mesure adaptées aux besoins du marché régional.",
    "Grâce à des partenariats stratégiques et une expertise reconnue, Salaam Center se positionne comme une plateforme de référence en Afrique de l’Est pour la formation professionnelle, le renforcement des capacités et l’organisation d’examens internationaux dans divers domaines, notamment la finance, la conformité, la gestion et le digital.",
    "Notre mission est de contribuer au développement du capital humain en offrant des programmes de qualité, innovants et orientés résultats."
-  ]
+  ],
+  "district": "Salaam Tower 10e Etage",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "djibouti-adventure",
@@ -772,7 +974,12 @@
   "paragraphs": [
    "Djibouti Adventure was founded in 2012 by Akram Saleh Ali and is an established tour operator in Djibouti City with over 12 years of experience in the tourism industry. We specialize in organizing tours throughout Djibouti City and pride ourselves on creating unforgettable memories for our clients.",
    "Whether you wish to explore the mountains or relax on the beaches, we offer high-quality services to help you discover the rich history of this unique country called ''Djibouti''. Our drivers and guides are experienced, knowledgeable, friendly, and dedicated to meeting the special interests and needs of our clients. We ensure that your vacation is enjoyable, safe, relaxed, and memorable."
-  ]
+  ],
+  "district": "contact@djiboutiadventure.com",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "echoppe-sada",
@@ -791,7 +998,12 @@
    "Boutik Bazar",
    "- Vente marchandises et produits.",
    "- Événements de nos boutiques coopératives."
-  ]
+  ],
+  "district": "Quartier 6 bis",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "d-insurance",
@@ -808,7 +1020,12 @@
   "image": "/assets/uploads/D-Insurance_Logo_Transparent.webp",
   "paragraphs": [
    "ASSURANCE ISLAMIQUE"
-  ]
+  ],
+  "district": "BATIMENT SEMIRAMIS",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "margagui",
@@ -831,7 +1048,12 @@
    "→ Digital engineering — development of custom solutions (SaaS, payment, document management)",
    "We serve banks, public institutions, and small and medium-sized businesses that want to grow without compromising the security of their data or systems.",
    "Free assessment available."
-  ]
+  ],
+  "district": "5th floor",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "caravane-beauty-products-and-herbe-natural",
@@ -851,7 +1073,12 @@
    "cosmétiques et soins capillaires de haute qualité à Djibouti. Nous offrons",
    "des solutions efficaces pour l'hydratation, le lissage et l'éclat de votre peau",
    "et de vos cheveux."
-  ]
+  ],
+  "district": "Quartier 2",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "rich-land-sarl",
@@ -868,7 +1095,12 @@
   "image": "/assets/uploads/AB_Logo.webp",
   "paragraphs": [
    "Notre mission est de fournir un ensemble complet de solutions adaptées à vos besoins, au juste prix, à temps, à chaque fois. Nous nous efforçons de fournir un soutien et des solutions de pointe à vos besoins en matière de logistique."
-  ]
+  ],
+  "district": "Gabot 3",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "digital-horn-group",
@@ -885,7 +1117,12 @@
   "image": "/assets/uploads/IMG_0603.webp",
   "paragraphs": [
    "Digital Horn Group est une agence numérique basée à Djibouti, spécialisée dans la transformation digitale des entreprises, institutions, médias et entrepreneurs."
-  ]
+  ],
+  "district": "Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "best-western-premier-djibouti-hotel",
@@ -907,7 +1144,12 @@
    "Pour faciliter le séjour de nos clients, nous proposons également un service de navette aéroport selon la demande et les horaires de vol, ainsi qu’une connexion Wi-Fi et différents services adaptés aux besoins des voyageurs.",
    "Avec une équipe attentive et un service professionnel, le Best Western Premier Djibouti s’engage à offrir à chaque client une expérience agréable, pratique et mémorable.",
    "Best Western Premier Djibouti – Your comfort, our priority."
-  ]
+  ],
+  "district": "Angle Rue Marchand et Rue De Paris │ Place La Ga",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "hub-bits",
@@ -933,7 +1175,17 @@
    "-Consultations & Conseils : Des experts à votre écoute pour lever vos blocages et affiner votre stratégie.",
    "-Un Espace de Travail Dynamique : Un cadre stimulant pour échanger, collaborer et vous développer.",
    "Développez votre potentiel et donnez de l'élan à vos projets !!!"
-  ]
+  ],
+  "district": "Adresse : Héron",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/hub-bits-fa00fd5b1fcfc582302c488dc2aa650e.webp",
+   "/assets/uploads/hub-bits-ecde399b96ad5d550628dbe6a02d1023.webp",
+   "/assets/uploads/hub-bits-f577595e39ecbd5ba2c924c8ce0982ba.webp",
+   "/assets/uploads/hub-bits-7eb70e1ff78099e1413373ea8d5b7d23.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "dalabexpress",
@@ -953,7 +1205,12 @@
    "Trouvez facilement les offres, réductions et promotions près de chez vous.",
    "Découvrez les meilleures offres des restaurants, boutiques, supermarchés et autres commerces.",
    "Avec DALAB Express, ne ratez plus aucune promotion"
-  ]
+  ],
+  "district": "djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "gulf-agency",
@@ -970,7 +1227,12 @@
   "image": "/assets/uploads/Gulf_Logo.webp",
   "paragraphs": [
    "Established in 2007, Gulf Agency Services is Djibouti’s premier ship agency serving tramp and container vessels."
-  ]
+  ],
+  "district": "2- Rue de Bruxelles",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "goat-wellness",
@@ -988,7 +1250,12 @@
   "paragraphs": [
    "GOAT WELLNESS est une marque de compléments alimentaires conçue pour accompagner un mode de vie actif et exigeant. Nos produits sont formulés pour soutenir l’énergie, la concentration, la performance, l’endurance et la vitalité au quotidien.",
    "GOAT — Fuel your potential. ⚡"
-  ]
+  ],
+  "district": "Ambouli",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "tasty-crousty",
@@ -1013,7 +1280,12 @@
    "???? Pour commander : contactez-nous sur WhatsApp.",
    "Chez Tasty Crousty, nous croyons qu’un bon repas, c’est du goût, de la générosité et du plaisir à chaque bouchée !",
    "???? Tasty Crousty — Une bouchée, et tu comprends !"
-  ]
+  ],
+  "district": "Cité wilo dar elhanan",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "doctomeet",
@@ -1040,7 +1312,12 @@
    "Découvrez la plateforme :",
    "https://doctomeet.com/",
    "Docto Meet — Votre médecin, votre rendez-vous, simplement."
-  ]
+  ],
+  "district": "Cite maka",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "salaam-center-for-training-research-and-consultancy",
@@ -1059,7 +1336,12 @@
    "Salaam Center est un centre de formation et de développement professionnel basé à Djibouti, dédié à l’accompagnement des entreprises et des particuliers dans le renforcement de leurs compétences. Nous proposons des formations spécialisées, des certifications internationales ainsi que des solutions sur mesure adaptées aux besoins du marché régional.",
    "Grâce à des partenariats stratégiques et une expertise reconnue, Salaam Center se positionne comme une plateforme de référence en Afrique de l’Est pour la formation professionnelle, le renforcement des capacités et l’organisation d’examens internationaux dans divers domaines, notamment la finance, la conformité, la gestion et le digital.",
    "Notre mission est de contribuer au développement du capital humain en offrant des programmes de qualité, innovants et orientés résultats."
-  ]
+  ],
+  "district": "Salaam Tower 10e Etage",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "cybista-solutions",
@@ -1076,7 +1358,12 @@
   "image": "/assets/uploads/e8524c9af708bc704b0e53718b67c128.webp",
   "paragraphs": [
    "Cyb-ista est une agence digitale innovante spécialisée dans la création de sites web professionnels, la sécurisation des plateformes en ligne et le marketing digital intelligent. Nous aidons les entreprises, hôtels, restaurants et marques locales à renforcer leur présence en ligne grâce à des solutions modernes, rapides et adaptées à leurs besoins"
-  ]
+  ],
+  "district": "H4WW+6J9",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "maitre-ambassa-huissier-de-justice",
@@ -1093,7 +1380,12 @@
   "image": "/assets/uploads/1000_F_135378464_Qg9cpThcxIBYuTq27vBxQTbbVODAo3b5.webp",
   "paragraphs": [
    "Nous sommes à vos côtés pour faire valoir vos droits. Nous mettons tout en œuvre pour assurer la satisfaction des clients"
-  ]
+  ],
+  "district": "Djibouti ville",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "4art",
@@ -1111,7 +1403,12 @@
   "paragraphs": [
    "4Art – Artisanat djiboutien",
    "Créations uniques fusionnant le charme du palmier doum et l'inspiration des trésors marins (crustacés, coquillages, etc.). Made in Djibouti."
-  ]
+  ],
+  "district": "Arhiba",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "ilallta-dental",
@@ -1128,7 +1425,12 @@
   "image": "/assets/uploads/dentalCare.webp",
   "paragraphs": [
    "Cabinet dentaire."
-  ]
+  ],
+  "district": "Hodan 2",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "sam-beauty-spa",
@@ -1158,7 +1460,16 @@
    "- Extensions de cils – Regard intense et glamour",
    "- Lip Tint – Lèvres sublimées et naturelles",
    "Venez vite nous voir, là où vous vous sentirez encore plus belle ! ✨"
-  ]
+  ],
+  "district": "Haramous",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/sam-beauty-spa-1740997025_sm1.webp",
+   "/assets/uploads/sam-beauty-spa-1740997025_sm11.webp",
+   "/assets/uploads/sam-beauty-spa-1740997154_sm4.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "sam-barber-spa",
@@ -1183,7 +1494,16 @@
    "Pédicure & Manucure : Des soins pour des mains et des pieds impeccables",
    "Soin du visage : Une peau éclatante et rafraîchie",
    "Venez profiter d’une expérience unique de relaxation et de soins adaptés aux hommes."
-  ]
+  ],
+  "district": "Haramous next to sam beauty & Spa",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/sam-barber-spa-1741004543_smbr1.webp",
+   "/assets/uploads/sam-barber-spa-1741004543_smbr11.webp",
+   "/assets/uploads/sam-barber-spa-1741004543_smbr12.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "janitorial-multi-service",
@@ -1200,7 +1520,12 @@
   "image": "/assets/uploads/IMG-20250226-WA0017.webp",
   "paragraphs": [
    "Nettoyage des meubles et immeubles par procéder mécanique"
-  ]
+  ],
+  "district": "Quartier 6",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "agro-hanleh-sarl",
@@ -1225,7 +1550,17 @@
    "Oignons",
    "Piment vert",
    "Et autres produits de saison"
-  ]
+  ],
+  "district": "Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/agro-hanleh-sarl-1741381032_agro-haleh-.webp",
+   "/assets/uploads/agro-hanleh-sarl-1741381032_agro-haleh-1.webp",
+   "/assets/uploads/agro-hanleh-sarl-1741381032_agro-haleh-2.webp",
+   "/assets/uploads/agro-hanleh-sarl-1741381032_agro-haleh-3.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "fixit",
@@ -1252,7 +1587,12 @@
    "21.35.34.31 | infocosmo105@gmail.com",
    "Faites confiance à FIX'IT pour un dépannage tout terrain fiable et efficace. Ensemble, restons en mouvement !",
    "#Dépannage #ServiceToutTerrain #SécuritéRoutière #Assistance #Mobilité"
-  ]
+  ],
+  "district": "Heron",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "etablissements-tani",
@@ -1275,7 +1615,12 @@
    "Facebook: @lesétablissementstani",
    "Twitter : @taniboulaos",
    "IG : @tani.boulaos"
-  ]
+  ],
+  "district": "Zone industrielle Sud",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "edilyfe",
@@ -1292,7 +1637,12 @@
   "image": "/assets/uploads/edilyfe_logo_bd.webp",
   "paragraphs": [
    "Edition publicitaire"
-  ]
+  ],
+  "district": "304 rue des vieux près 59880 St Saulve France",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "zawane",
@@ -1310,7 +1660,12 @@
   "paragraphs": [
    "Zawane est une boutique en ligne dédiée à l’univers féminin. Spécialisée dans la vente d’articles soigneusement sélectionnés pour répondre aux besoins et aux envies des femmes modernes, Zawane propose une large gamme de produits tendance, élégants et accessibles. Que ce soit pour la beauté, la mode ou les accessoires, chaque article reflète un style raffiné, pensé pour mettre en valeur la féminité sous toutes ses formes.",
    "Grâce à une expérience d’achat simple, rapide et 100 % en ligne, Zawane offre à ses clientes un accès direct aux dernières nouveautés, sans avoir à se déplacer. Nous mettons un point d’honneur à satisfaire nos clientes avec des produits de qualité, un service client à l’écoute, et des livraisons fiables."
-  ]
+  ],
+  "district": "Arrondissement 4",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "frederic-bracq",
@@ -1327,7 +1682,12 @@
   "image": "/assets/uploads/edilyfe_logo_bd.webp",
   "paragraphs": [
    "Edition livres scolaires"
-  ]
+  ],
+  "district": "rue de maubray 32",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "entreprise-souber-groupe",
@@ -1344,7 +1704,12 @@
   "image": "/assets/uploads/1000050625.webp",
   "paragraphs": [
    "Notre domaine çe communication etmarketing et publicité du produit"
-  ]
+  ],
+  "district": "Djibouti balbala",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "nora-travel",
@@ -1361,7 +1726,12 @@
   "image": "/assets/uploads/new_logo__1_.webp",
   "paragraphs": [
    "Nora Travel vous accompagne dans l’organisation de voyages sur mesure, offrant des expériences uniques à travers le monde. Que ce soit pour l’Umrah, des séjours premium ou économiques, nous vous accompagnons à chaque étape pour un voyage en toute sérénité. Notre mission est de vous proposer des solutions adaptées à vos envies et à votre budget, avec un service personnalisé."
-  ]
+  ],
+  "district": "Cité Sogik",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "limo-djibouti",
@@ -1387,7 +1757,12 @@
    "???? Des paiements sécurisés (carte, mobile money, paiement à la livraison)",
    "???? Une application simple pour clients, marchands et livreurs",
    "LIMO Djibouti – Achetez local, livrez rapide."
-  ]
+  ],
+  "district": "Rue Moscou",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "exena-fxena",
@@ -1404,7 +1779,12 @@
   "image": "/assets/uploads/909.webp",
   "paragraphs": [
    "123"
-  ]
+  ],
+  "district": "138 Belvedere",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "opentek-sarl",
@@ -1426,7 +1806,12 @@
    "- Design Numérique: logotype, charte graphique, branding complet, magazine, brochure, flyer, carte de visite",
    "- Infrastructure IT: Equipement, cloud, Hébergement",
    "- Stratégie & conseil en transformation digitale, Innovation, technologie"
-  ]
+  ],
+  "district": "Centre ville",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "pharmacie-rasbir",
@@ -1443,7 +1828,12 @@
   "image": "/assets/uploads/1000002872.webp",
   "paragraphs": [
    "Dépôt vente du produit pharmaceutique et cosmotique"
-  ]
+  ],
+  "district": "RN15",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "pano-djibouti",
@@ -1461,7 +1851,12 @@
   "paragraphs": [
    "L’agence PANO Djibouti vous accompagne pour tous vos projets d’enseigne commerciale, de marquage de véhicule, de décoration de vitrine, de signalétique extérieure et intérieure, de goodies, de textiles publicitaires et d’impression print. Nous réalisons tout de A à Z : la conception, la création graphique, la fabrication, la pose et la maintenance.",
    "Demandez-nous conseil pour toutes vos idées de publicité adhésive et de communication visuelle ! Venez rencontrer l’équipe et visiter notre showroom."
-  ]
+  ],
+  "district": "Q.3 Boulevard de Gaulle BP 1939",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "wadaibso-home",
@@ -1478,7 +1873,18 @@
   "image": "/assets/uploads/b11c81f447c572717248e0be597b6504.webp",
   "paragraphs": [
    "Achat des meubles en ligne et en showroom"
-  ]
+  ],
+  "district": "infowadaibso@gmail.com",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/wadaibso-home-f4bb405906d1edb82ca2d97d82234d85.webp",
+   "/assets/uploads/wadaibso-home-0ea0d8b1fa6fdd2557261d9bd8f50b19.webp",
+   "/assets/uploads/wadaibso-home-cf692722016175b5c4d1a6bff2a68bea.webp",
+   "/assets/uploads/wadaibso-home-a8a94594b109000e464a2c052ec59c2d.webp",
+   "/assets/uploads/wadaibso-home-2c1bb96025993aa0769e9b2c80f5a1da.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "cabinet-mo-djib-consulting",
@@ -1495,7 +1901,16 @@
   "image": "/assets/uploads/mo-djib_consulting_logo.webp",
   "paragraphs": [
    "MO-DJIB CONSULTING est un cabinet de conseil, d’audit et de formation de premier plan, dédié à l'excellence en qualité, hygiène et sécurité des denrées alimentaires. Notre équipe d'experts accompagne avec rigueur et expertise les porteurs de projets et les chefs d'entreprise, quels que soient leur secteur d'activité et leurs besoins spécifiques. Nous intervenons auprès des snacks, de l’industrie agroalimentaire, de la restauration commerciale et collective, ainsi que dans les métiers de bouche tels que la boulangerie, la pâtisserie, la boucherie et la charcuterie. Avec MO-DJIB CONSULTING, assurez-vous des solutions sur mesure pour atteindre les plus hauts standards de qualité et de conformité."
-  ]
+  ],
+  "district": "Rue moscou",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/cabinet-mo-djib-consulting-1725047036_2024-08-12.webp",
+   "/assets/uploads/cabinet-mo-djib-consulting-1725047036_2024-08-121.webp",
+   "/assets/uploads/cabinet-mo-djib-consulting-1725047036_2024-08-122.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "eco-wash",
@@ -1512,7 +1927,12 @@
   "image": "/assets/uploads/WhatsApp_Image_2023-04-20_at_10_13_11_page_content_8c1bbd65-fdb3-4118-af27-1dd709b4ecad1.webp",
   "paragraphs": [
    "Fondée en 2021, Eco Wash est une entreprise éco-responsable dédiée à fournir des services de nettoyage de qualité supérieure tout en minimisant son impact environnemental. Située à Djibouti, Eco Wash a pour mission de révolutionner le secteur du nettoyage en offrant des alternatives écologiques et durables."
-  ]
+  ],
+  "district": "Rue de Genève",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "pack-marketing-djibouti",
@@ -1529,7 +1949,12 @@
   "image": "/assets/uploads/1000039511.webp",
   "paragraphs": [
    "Agence Digital et cabinet de conseil en marketing"
-  ]
+  ],
+  "district": "Saline Nord Lotissement 197",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "solutions-web-mobile",
@@ -1546,7 +1971,12 @@
   "image": "/assets/uploads/shapecopi.webp",
   "paragraphs": [
    "Swm EST UNE ENTRPISE DEVELOPPEMENT DES APPLICATIONS WEB & mobile"
-  ]
+  ],
+  "district": "DJIBOUTI",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "wadani-clean",
@@ -1563,7 +1993,12 @@
   "image": "/assets/uploads/c4741651-bf91-4336-81be-ba5aee0be83a.webp",
   "paragraphs": [
    "Services de nettoyage à domicile"
-  ]
+  ],
+  "district": "Einguela 2",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "djib-solaire",
@@ -1580,7 +2015,12 @@
   "image": "/assets/uploads/mmexport1726340601687.webp",
   "paragraphs": [
    "Materiels solaires et produits energies."
-  ]
+  ],
+  "district": "Place Mahmoud harbi (hotel comfort)",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "global-security-sarl",
@@ -1611,7 +2051,12 @@
    "Soutien",
    "À propos de nous",
    "Etre une entreprise citoyenne, qui respecte ses engagements, qui priorise la satisfaction de ses clients, sont des caractéristiques qui identifient parfaitement GLOBAL SECURITY SARL que ce soit sur le marché ou auprès de tous nos clients. Notre objectif principal est de servir efficacement les clients publics et/ou privés qui font appel à nos services en répondant au mieux à leurs attentes. GLOBAL SECURITY SARL s’est toujours engagée à offrir un service de qualité, un personnel qualifié et spécialisé ainsi que des équipements et produits de haute qualité, par le biais de fournisseurs – partenaires."
-  ]
+  ],
+  "district": "Rue de Nairobi - Heron - Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "djibouti-gulf-service-sarl",
@@ -1628,7 +2073,12 @@
   "image": "/assets/uploads/1000276578.webp",
   "paragraphs": [
    "Chez Djibouti Gulf Services, nous sommes une équipe de professionnels dévoués qui s'engagent à fournir des services de haute qualité à l'industrie maritime. Notre entreprise a été fondée avec pour mission de fournir des services complets pour répondre aux besoins des propriétaires, des exploitants et des gestionnaires de navires."
-  ]
+  ],
+  "district": "Rue de Nairobi - heron djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "vaps",
@@ -1646,7 +2096,12 @@
   "paragraphs": [
    "Vaps est une société publicitaire fondée en 2010, spécialisée dans la conception et la mise en œuvre de campagnes publicitaires innovantes et percutantes. Dès ses débuts, l’entreprise s’est positionnée comme un acteur clé dans le domaine de la publicité, en alliant créativité et expertise technique pour répondre aux besoins variés de ses clients.",
    "L’entreprise a rapidement gagné en notoriété grâce à sa capacité à adapter ses méthodes aux évolutions constantes du secteur, et à son engagement envers la satisfaction client."
-  ]
+  ],
+  "district": "Blvd du General de Gaulle",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "incandescence-sarl",
@@ -1674,7 +2129,12 @@
    "– Accentuer notre partenariat et répondre ainsi communément à vos attentes.",
    "– Améliorer et élargir nos compétences et réagir efficacement à vos exigences.",
    "– Préserver le travail d’équipe, réunir les talents et les compétences de l’ensemble de nos collaborateurs pour votre entière satisfaction."
-  ]
+  ],
+  "district": "Avenue Brazzaville BP 7144 Djibouti République d",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "zeizou-design",
@@ -1693,7 +2153,12 @@
    "ZEIZOU DESIGN est un atelier de couture qui a pour but de confectionner des vêtements sur mesure tant pour femmes, hommes et enfants. Nous avons perfectionné l’art de transformer des tissus en un chef d’œuvre vestimentaire.",
    "ZEIZOU DESIGN est un lieu où la mode prend forme ou votre élégance personnelle est notre principale préoccupation. La couture devient une forme d’art à part entière. Notre atelier est bien plus qu’un lieu de travail, c’est un lieu où naissent les tissus prennent vie, ou la mode se mêle à l’expression de soi.",
    "Notre équipe dévouée, forte année d’expérience en réalité vestimentaire vous accompagne"
-  ]
+  ],
+  "district": "Balballa",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "bcimr",
@@ -1711,7 +2176,12 @@
   "paragraphs": [
    "La Banque pour le Commerce et l’Industrie Mer-Rouge (BCIMR), est une banque Franco-djiboutienne, la première banque européenne de la corne d’Afrique et la seule banque. En effet, c’est depuis 1954 que la BCIMR opère à Djibouti, avec un capital social de 3,592,500,000 DJF, dont 33% est détenu par l’état djiboutien, 51% par le Groupe BRED Banque Populaire (Goupe BPCE) et 16% par Yemen Bank for Construction and Developement. Son cœur de métier est la banque commerciale, elle intervient sur tous les segments de marché : particulier, entreprise, secteur public et institutionnel. Elle offre à ses clients toute une gamme de produits et services de banque commerciale : crédits et financements, gestion de dépôts et de trésorerie, moyens de paiement, Trade Finance, garanties locales et internationales.",
    "En collaboration avec l’Agence Française de Développement, la BCIMR a financé de grands projets régionaux comme l’interconnexion électrique entre Djibouti et l’Ethiopie, dans la perspective, pour Djibouti, de résoudre son important problème énergétique, ou encore en accompagnant Great Horn Investment Holding (GHIH) dans le financement du projet de construction de la jetée pétrolière de Damerjog, qui permettra l’approvisionnement de la zone de stockage de produit pétroliers et dérivés grâce à deux postes d’accostage d’une profondeur de 13,5m et 16,5m, permettant d’accueillir des Navires jusqu’à 110 000 tonnes. La BCIMR est présente dans toutes les régions à Djibouti : Tadjourah, Dikhil, Obock, Ali Sabieh et Arta. Elle a également un bureau de représentation à Addis Abeba en Ethiopie."
-  ]
+  ],
+  "district": "Avenue Mahamoud Haid",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "villa-camille",
@@ -1730,7 +2200,12 @@
    "La Villa Camille est un concept store situé dans une élégante maison des années 50 de la capitale au cœur d’un jardin verdoyant. C’est avant tout un havre de paix idéal pour déguster boissons et plats faits maison mais également prendre du temps pour soi au pavillon bien-être ou en suivant un cours de yoga ou de méditation.",
    "Petit espace culturel éclectique, la Villa met également en lumière les artistes locaux ou de passage en organisant des expositions artistiques. Dans la boutique ethnique, l’artisanat local et régional côtoie les créations de la Villa hautes en couleurs pour offrir aux clients la possibilité de dénicher souvenirs, cadeaux ou coups de cœur.",
    "La Villa met également à disposition de ses clients des espaces spécifiques pour l’organisation d’ateliers, pauses-café, conférences…"
-  ]
+  ],
+  "district": "Plateau du Serpent djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "entreprise-dawaleh-construction-edc",
@@ -1751,7 +2226,12 @@
    "Rigueur, flexibilité, respect des délais, maitrise du budget, EDC s’adapte pour la réussite de votre projet. Nous pouvons également nous charger de l’encadrement, de la conduite et de la logistique d’un chantier.",
    "Professionnalisme du construction",
    "Qu’il s’agisse d’une réhabilitation lourde ou d’une construction neuve, EDC met à contribution tout son savoir-faire à travers une équipe solide, rompue au respect des standards de qualité les plus élevés."
-  ]
+  ],
+  "district": "Siesta",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "capital-hotel",
@@ -1772,7 +2252,12 @@
    "Lors de votre séjour, vous pourrez savourer un petit-déjeuner halal.",
    "La plage du Héron se trouve à 2,8 km. L'aéroport international de Djibouti-Ambouli, le plus proche, est situé à 6 km.",
    "Les couples apprécient particulièrement l'emplacement de cet établissement. Ils lui donnent la note de 9,1 pour un séjour à deux."
-  ]
+  ],
+  "district": "Rue de Rome",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "gxa-asuurance",
@@ -1792,7 +2277,12 @@
    "Dès sa création, la Compagnie bénéficiait déjà d’une expérience reconnue puisqu’elle était basée sur le portefeuille des Assurances Générales de France présentes à Djibouti de 1945 à 2001.",
    "Restée fidèle à ces acquis, la compagnie est dirigée par un des principaux actionnaires qui en assure également la présidence et a gardé le personnel de cette dernière, formé selon les normes internationales de la profession.",
    "GXA a opté pour la continuité en poursuivant la même politique de souscription saine et une gestion rigoureuse"
-  ]
+  ],
+  "district": "Angle Rue d'Ethiopie et Avenue Med Farah Dirir B",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "cac-international-bank",
@@ -1812,7 +2302,12 @@
    "Au cours des dernières années, nous sommes devenus la troisième institution financière de premier plan à Djibouti, sous la direction et le contrôle directs d'un conseil d'administration très expérimenté.",
    "La banque est soumise à la législation financière appliquée par le gouvernement de Djibouti et réglementée par sa Banque centrale. Nos politiques soutenues par divers comités tels que l'audit interne, le comité de crédit et des risques, le comité actif-passif (ALCO) ainsi qu'un solide programme de conformité sont toutes bien intégrées et rédigées conformément aux lois du pays.",
    "La banque a été pionnière pour devenir la principale institution à introduire et à mettre en œuvre des services bancaires numériques. Nous proposons à nos clients entreprises et particuliers une large gamme de produits innovants de haute technologie tels que l'e-banking, le mobile banking, les transactions par carte, etc…, couvrant tous les services bancaires commerciaux."
-  ]
+  ],
+  "district": "Rue de Marseille",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "rubis-energie-djibouti",
@@ -1839,7 +2334,12 @@
    "La Qualité dans le service rendu aux clients et dans la gestion globale de nos opérations,",
    "La Sécurité relative au personnel, aux clients, ainsi qu’à nos installations,",
    "Le respect de l’environnement."
-  ]
+  ],
+  "district": "Avenue George Pompidou - B.P. 153 - Djibouti - R",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "ambassade-de-france-a-djibouti",
@@ -1857,7 +2357,12 @@
   "paragraphs": [
    "L'ambassade de France à Djibouti est la représentation diplomatique de la République française auprès de la république de Djibouti. Elle est située à Djibouti, la capitale du pays, et son ambassadrice est, depuis 2022, Dana Purcarescu.",
    "L'ambassade est située boulevard du Maréchal Foch à Djibouti. Le consulat général de France se trouve de l'autre côté du plateau du Serpent, de même que la Résidence de France."
-  ]
+  ],
+  "district": "Boulevard Idriss Omar Guelleh",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "ragueb-travel-agency",
@@ -1874,7 +2379,12 @@
   "image": "/assets/uploads/1683182451161.webp",
   "paragraphs": [
    "Ragueb Travel Agency est une agence de voyage créée en 1980 et possédant les certifications IATA et ATAF travaillant avec plusieurs compagnies aériennes comme Air France, Ethiopian Airlines, Yemenia Airways, Qatar Airways, Turkish Airlines, Emirates, Air Djibouti et Fly Dubai."
-  ]
+  ],
+  "district": "Rue de la Mosquée BP 1172 Djibouti - Djibout",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "cabinet-incom-communication-marketing",
@@ -1897,7 +2407,12 @@
    "Nos experts se chargent de la production de tous vos contenus qu’ils soient textuels ou graphiques en respect avec vos cibles et vos supports papiers (flyer, brochure, carte de visite, magazine, rapports annuels, catalogue) ou web, (infographie, web design, community management, newsletter).",
    "Nous proposant également l’oganisation d’évènements de qualité (seminaires, Ateliers, lancement produit, inauguration, salons…etc) & Developpement de votre notoriété et réputation auprès d’un large public (Production de photos & videos, Teaser)",
    "Notre positionnement nous permets de vous proposer une large gamme de services qui vous permettra de pouvoir centraliser toute votre communication et ainsi maximiser les résultats attendus."
-  ]
+  ],
+  "district": "oute de kempinski",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "clinique-affi",
@@ -1920,7 +2435,12 @@
    "La Clinique Affi accueille chaque personne sans discrimination. Le respect du patient, la chaleur humaine et l’écoute font partie intégrante de l’acte médical. Notre personnel soignant se met chaque jour au service des patients dans un climat propice à la reconnaissance et l’estime mutuelle.",
    "L’Éthique est au cœur de notre métier. Toutes les décisions concernant les patients s’effectuent dans le respect des principes d’intégrité, de transparence, de déontologie et des choix du patient. Nous assurons une gestion transparente des personnels et reconnaissons les compétences de chacun en communiquant de façon ouverte dans un climat de confiance.",
    "L’excellence des soins prodigués aux patients est réalisée grâce au professionnalisme et à l’esprit d’équipe dont fait preuve l’ensemble de notre personnel soignant. Il est impératif que notre personnel soit responsable en toute circonstance et dans chacune de ses fonctions. Nous avons développé un esprit collaboratif qui favorise le partage d’expérience et permet de constituer, pour chaque problème à traiter, une équipe appropriée, réactive et efficace."
-  ]
+  ],
+  "district": "Adresse : Av. G. Clémenceau",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "amoyta",
@@ -1939,7 +2459,16 @@
    "Bienvenue chez Amoyta, votre partenaire de confiance pour tous vos besoins en matière d'hygiène pour bébés et femmes. Nous sommes une entreprise dédiée à la création de produits innovants et de haute qualité, visant à améliorer le bien-être et la qualité de vie des familles du monde entier.",
    "Notre Mission",
    "Chez Amoyta, notre mission est de prendre soin de la santé et du confort des tout-petits et des femmes à chaque étape de leur vie. Nous sommes guidés par l'engagement envers la qualité, la sécurité et la durabilité."
-  ]
+  ],
+  "district": "Saline Ouest",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/amoyta-1724448494_t_l_chargement__3_.webp",
+   "/assets/uploads/amoyta-1724448667_t_l_chargement__1_.webp",
+   "/assets/uploads/amoyta-1724448704_t_l_chargement__2_.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "iscae",
@@ -1978,7 +2507,12 @@
    "Notre vision est d’être la première Institut privée professionnelle à Djibouti. Fort de l’esprit pionnier qui l’anime, l’ISCAE se fixe comme principale mission de contribuer à l’essor d’une société Djiboutienne harmonieuse et prospère ainsi qu’au rayonnement international.",
    "Nos valeurs",
    "Nos valeurs fondamentales sont construites autour de l’excellence, de l’intégrité et du leadership."
-  ]
+  ],
+  "district": "Gabode 5 route de l'aéroport",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "marill-automotive-sarl",
@@ -2004,7 +2538,12 @@
    "- l’entretien de votre véhicule dès l’achat,",
    "- un service après-vente personnalisé avec une carte de fidélité et des pièces détachées d’origine TOYOTA.",
    "- une garantie unique sur le marché djiboutien afin de toujours vous accompagner"
-  ]
+  ],
+  "district": "BP 57",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "regus-djibouti",
@@ -2028,7 +2567,12 @@
    "Bureaux personnalisables pour répondre à vos besoins spécifiques",
    "bullet Icon",
    "Bureaux privés à louer pour des équipes de toute taille"
-  ]
+  ],
+  "district": "Salaam Tower",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "societe-de-gestion-du-terminal-a-conteneurs-de-doraleh-sgtd",
@@ -2046,7 +2590,12 @@
   "paragraphs": [
    "Société de Gestion du Terminal à conteneurs de Doraleh (SGTD) est l’opérateur du terminal le plus moderne et le plus avancé de l’Afrique de l’Est. Principal facilitateur du commerce, le terminal le plus performant de la région relie les marchés locaux à la chaîne d’approvisionnement mondiale.",
    "Situé à Djibouti, à l’entrée de la Mer Rouge et sur la deuxième voie de navigation la plus fréquentée au monde, SGTD est le port de choix pour les marchés d’Afrique de l’Est ainsi qu’une plaque tournante régionale pour le transbordement, agissant ainsi comme principale entrée vers l’Éthiopie enclavée."
-  ]
+  ],
+  "district": "Doraleh",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "securitas",
@@ -2065,7 +2614,16 @@
    "Bienvenue chez SECURIT'AS SARL, votre partenaire de confiance basé à Djibouti, spécialisé dans la protection de biens et de personnes, ainsi que dans les services de sécurité, de gardiennage et de surveillance. Avec une expérience de 13 ans dans l'industrie, notre société s'engage à fournir des solutions de sécurité sur mesure pour répondre aux besoins diversifiés de nos clients.",
    "Fondée en 2010, SECURIT'AS SARL s'est forgée une réputation solide en tant qu'entreprise de confiance dans le domaine de la sécurité à Djibouti. Notre équipe expérimentée, composée de professionnels hautement qualifiés, est dévouée à la protection de vos sites, vos actifs et vos biens.",
    "Fort d'un management expérimenté nous accompagnons nos clients au quotidien avec les normes et standards les plus élevées que requiert la sûreté privée."
-  ]
+  ],
+  "district": "Route de l'Aeroport Djibouti Ville Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/securitas-1724086773_fourgon_securitas.webp",
+   "/assets/uploads/securitas-1724086775_fourgon_securitas.webp",
+   "/assets/uploads/securitas-1724086782_securitas.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "east-africa-bank",
@@ -2087,7 +2645,12 @@
    "En utilisant des outils de financement islamique comme la Murabaha et l’Ijarah, nous réduisons l’incertitude dans les transactions et proposons des solutions adaptées à nos clients, qu’il s’agisse d’un particulier cherchant à épargner ou d’une grande entreprise à la recherche d’un partenaire à long terme.",
    "East Africa Bank s'engage à respecter les principes de la loi islamique et à opérer avec intégrité. Notre comité de la charia, composé de quatre des plus éminents érudits du monde, veille à ce que tous nos produits et services soient non seulement conformes à la jurisprudence islamique, mais également respectueux de vos valeurs.",
    "Vous remarquerez également que nous avons changé notre image. Notre nouvelle marque reflète notre approche innovante de notre engagement à fournir les meilleures solutions financières dans la région. Elle reflète la façon dont nous nous voyons aujourd'hui et notre vision de l'avenir. Quels que soient vos besoins financiers, nous avons les solutions qui vous conviennent. Nous sommes impatients de vous accueillir à East Africa Bank."
-  ]
+  ],
+  "district": "Rue de Athenes",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "bank-of-africa-mer-rouge",
@@ -2111,7 +2674,12 @@
    "Le Financement de micro-entreprises et des petites et moyennes Entreprises,",
    "Une expertise en matière de Trade Finance,",
    "Des services de Banque Electronique."
-  ]
+  ],
+  "district": "10",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "salaam-african-bank",
@@ -2132,7 +2700,12 @@
    "Deuxièmement, ils mettent en commun l’épargne des ménages et des entreprises pour financer des projets viables et conformes à l’éthique des affaires.",
    "Troisièmement, ils sont capables de mobiliser les idées et les richesses des diasporas et des entrepreneurs locaux de la région afin de prendre part à la reconstruction et au développement du pays.",
    "Bien que la banque à Djibouti remonte au début des années 1900, le pays n’a jamais eu de banque locale à laquelle s’adresser. Salaam African Bank est fière d’être la première banque privée à avoir son siège social en République de Djibouti. Il s’agit d’une étape importante pour Djibouti car la banque est bien équipée pour servir ses clients et répondre de manière proactive à leurs besoins comme jamais auparavant."
-  ]
+  ],
+  "district": "Tour Salaam",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "tata-tour",
@@ -2149,7 +2722,19 @@
   "image": "/assets/uploads/TATATOUR.webp",
   "paragraphs": [
    "Tata Tour is a primary travel agency based in Djibouti, specializing in curating unforgettable travel experiences for adventurers and culture enthusiasts alike. With expert local knowledge, Tata Tour offers tailored tours that showcase the best of Djibouti, from the stunning marine life of its world-class diving spots to the awe-inspiring landscapes of Lac Abbeh, Lac Assal, and the Day Forest. Our experienced English-speaking guides provide insightful tours of Djibouti City and beyond, ensuring a seamless and enriching journey for every traveler. Whether you're seeking a thrilling diving cruise or a serene exploration of Djibouti’s natural wonders, Tata Tour is dedicated to making your visit exceptional."
-  ]
+  ],
+  "district": "Quartier 2",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/tata-tour-1732906810_assalcamp1.webp",
+   "/assets/uploads/tata-tour-1732906810_assalcamp2.webp",
+   "/assets/uploads/tata-tour-1732908417_tourspackages.webp",
+   "/assets/uploads/tata-tour-1733132342_omartata.webp",
+   "/assets/uploads/tata-tour-1733132402_allols.webp",
+   "/assets/uploads/tata-tour-1735458620_lacabh_.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "djibouti-ayla-grand-hotel",
@@ -2166,7 +2751,12 @@
   "image": "/assets/uploads/Ayla_Hotel.webp",
   "paragraphs": [
    "Dans la Corne de l'Afrique, une propriété luxueuse qui vous offre un mélange de l'hospitalité africaine et arabe à son meilleur. À 800 mètres de la Plage Sud, le Djibouti Ayla Grand Hotel propose un hébergement avec un restaurant, un parking privé gratuit, une piscine extérieure et un jardin. Un bain turc et un service de location de voitures sont à la disposition des clients. L'hébergement dispose d'une réception ouverte 24h/24, d'un service de navette, d'un service de chambre et du Wi-Fi gratuit dans tout l'établissement."
-  ]
+  ],
+  "district": "Rue De Venice",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "d-max-consulting",
@@ -2205,7 +2795,18 @@
    "- Approche personnalisée : Des solutions adaptées à la taille et aux spécificités de votre entreprise.",
    "- Résultats mesurables : Un engagement vers des résultats concrets et durables.",
    "Chez D-maX Consulting, nous croyons que la transformation numérique et l'innovation ne sont pas seulement des tendances, mais des nécessités pour rester compétitif dans un monde en constante évolution. Ensemble, faisons évoluer votre entreprise vers un avenir prospère."
-  ]
+  ],
+  "district": "J48X+984 Heron",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/d-max-consulting-f47efc2923b026752f56b93133a0c0ec.webp",
+   "/assets/uploads/d-max-consulting-d420bb3c22b55cb21f517d35429ad637.webp",
+   "/assets/uploads/d-max-consulting-6681654b7a509fdfa76967591fb0d329.webp",
+   "/assets/uploads/d-max-consulting-38808a521a7aed5b18492e89ce8c9073.webp",
+   "/assets/uploads/d-max-consulting-e75f02141d345403d28c5b3974222e9a.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "djibouti-palace-kempinski",
@@ -2226,7 +2827,12 @@
    "Réveillez-vous de nos lits confortables et profitez d’une vue panoramique impeccable sur le magnifique golfe de Tadjourah. Que vous voyagiez pour affaires ou pour le plaisir, notre équipe expérimentée et nos services personnalisés vous invitent à un séjour agréable où non seulement des expériences sont faites, mais des souvenirs sont créés.",
    "Kempinski White Glove Services a été mis en œuvre pour assurer un environnement sain et sécuritaire pour tous nos clients et employés",
    "dans le monde entier, en tout temps."
-  ]
+  ],
+  "district": "Djibouti Palace Kempinski",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "acacias-hotel-djibouti",
@@ -2243,7 +2849,12 @@
   "image": "/assets/uploads/LOGO-ACACIAS-HOTEL-DJIBOUTI.webp",
   "paragraphs": [
    "Les Acacias Hôtel est le lieu idéal pour les clients en quête de détente ou ceux qui recherchent un lieu paisible et exclusif pour affaires ou travailler. C’est un havre de paix au cœur de Djibouti, situé sur le front de mer du quartier résidentiel du Héron, qui vous offre une ambiance confortable et un service personnalisé unique."
-  ]
+  ],
+  "district": "ilot du Heron Boite Postal :4111 Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "golden-airport-hotel",
@@ -2262,7 +2873,12 @@
    "Le Golden Airport Hotel est situé à Amboli, en toute sécurité le long de la rue principale Nelson Mandela, à distance de marche du centre-ville de Djibouti et à 2 minutes de l'aéroport, un emplacement d'hôtel sécurisé. Bénéficiant de 30 chambres confortables et de 2 suites élégantes. Notre équipe culinaire expérimentée supervise les restaurants et les aliments du Golden Airport Djibouti; Notre restaurant propose un buffet international et un brunch alléchant. Profitez d'une journée parfaite à Ambouli avec votre famille et vos amis. Le Golden Airport Hotel est le point le plus proche de l'aéroport international de Djibouti avec une véritable hospitalité djiboutienne.",
    "Nous avons créé une ambiance au milieu de la ville, loin de la ville, avec une structure architecturale dominée par la compréhension artistique, en dehors des lignes de gestion hôtelières modernes habituelles. Ce qui distingue le Golden Airport Hotel d'un bâtiment ordinaire, c'est la touche et l'esprit d'origine de l'artiste. Nous offrons tout le confort de la vie citadine à nos hôtes de marque avec notre équipe expérimentée et un service privilégié. Nous travaillons pour voir le reflet de votre expérience d'hébergement comme une satisfaction sur votre visage en quittant notre hôtel.",
    "J'espère que vous transformerez l'esprit de notre \"au milieu de la ville, loin de la ville\" en une expérience"
-  ]
+  ],
+  "district": "Ambouli Rue Nelson Mandela",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "auberge-boulaos",
@@ -2279,7 +2895,12 @@
   "image": "/assets/uploads/auberge_boulaos.webp",
   "paragraphs": [
    "Inaugurée en 2018, l'Auberge Boulaos est située au sud-est de la péninsule, entre l'aéroport et le centre-ville, dans un quartier calme. Elle propose une vingtaine de chambres non-fumeurs, au confort simple, propres et fonctionnelles (climatisation, écran plat, chaînes satellite, salle de bains privative, mini-frigo, wifi, coin bureau). Une cuisine commune est à disposition. La réception est ouverte 24h/24 (anglais et français). L'équipe y est accueillante, disponible et efficace. Un très bon rapport qualité-prix pour cette auberge au standard basique."
-  ]
+  ],
+  "district": "Zone industrielle Sud - Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "red-sea-hotel-apartment",
@@ -2297,7 +2918,12 @@
   "paragraphs": [
    "Inspiré par le paysage environnant, Red Sea Hotel Apartment a été conçu pour faire de votre séjour un moment unique, confortable et divertissant. Nos chambres sont spacieuses, nos tarifs compétitifs et le service inégalé.",
    "Notre équipe sait que les voyages peuvent être éprouvants et fait tout son possible pour que votre séjour soit facile et agréable. Découvrez notre site pour en savoir plus sur nos chambres, nos services de restauration et nos équipements et contactez nous en cas de besoin. Nous avons hâte de vous accueillir !"
-  ]
+  ],
+  "district": "Gabode 5",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "escale-international-hotel",
@@ -2319,7 +2945,12 @@
    "Le personnel de la réception ouverte 24h/24 parle arabe, anglais, français et chinois.",
    "L'aéroport international de Djibouti-Ambouli est à 5 km.",
    "Les couples apprécient particulièrement l'emplacement de cet établissement. Ils lui donnent la note de 9,8 pour un séjour à deux."
-  ]
+  ],
+  "district": "Rue de venise",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "janohouse-djibouti",
@@ -2340,7 +2971,12 @@
    "Tous les matins, vous pourrez déguster un petit-déjeuner continental ou à la carte composé de plats chauds, de spécialités locales et de viennoiseries fraîches.",
    "Des visites guidées sont disponibles à proximité. Le JANO HOUSE AppartHôtel assure un service de location de voitures.",
    "L'aéroport international de Djibouti-Ambouli, le plus proche, est implanté à 1 km."
-  ]
+  ],
+  "district": "Avenue 26 de guelleh batal",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "virgina-hotel",
@@ -2358,7 +2994,12 @@
   "paragraphs": [
    "Situé en plein coeur d'un quartier paisible et à cinq minutes de l'aéroport international de Djibouti,",
    "VIRGINIA HOTEL est un hôtel 3 étoiles de grande qualité, doté d’infrastructures et services répondant aux attentes de ses clients, l'hotel dispose de 33 chambres et suites et offre un cadre idéal pour passer des moments inoubliables."
-  ]
+  ],
+  "district": "Rond-point de l’aéroport – Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "gadileh-resort-hotel-tadjourah",
@@ -2381,7 +3022,16 @@
    "Notre complexe est la destination idéale pour les aventuriers du monde entier, et nous sommes fiers d'offrir une large gamme d'installations et de fonctionnalités, notamment un spa luxueux, une salle de sport entièrement équipée, des piscines pour enfants et de loisirs, une piscine privée exclusivement réservée aux femmes, un fabuleux parc aquatique, une marina privée, un club de plongée, un club de sports nautiques, deux courts de tennis, un parcours de mini-golf extérieur standard PGA de 2000 m2, un cinéma compact pour 38 personnes, une salle de jeux pour enfants, une assistance médicale 24 heures sur 24, des restaurants intérieurs et extérieurs, un bar de piscine, une salle de congrès pour 120 à 240 personnes, et bien plus encore.",
    "Chez GRH, nous pensons que les expériences exceptionnelles reposent sur l'attention portée aux détails et sur des services personnalisés. Notre équipe dévouée s'efforce de faire en sorte que votre séjour soit tout simplement extraordinaire. Nous vous encourageons à vous adonner aux merveilles du Gadileh Resort Hotel et à créer des souvenirs qui dureront toute une vie.",
    "Nous vous remercions d'avoir choisi notre établissement comme destination de choix. Nous sommes impatients de vous accueillir au Gadileh Resort Hotel et de dépasser vos attentes à chaque instant."
-  ]
+  ],
+  "district": "Gadileh Villas Tadjoura Djibouti . P/O number : ",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/gadileh-resort-hotel-tadjourah-0e25510322b754344ff8eac5474c0e4a.webp",
+   "/assets/uploads/gadileh-resort-hotel-tadjourah-11c94596955cd9ac32b8ebfd71857862.webp",
+   "/assets/uploads/gadileh-resort-hotel-tadjourah-6cf002d08049c2e9529f856ac7ab8264.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "waafi-residences-la-corniche",
@@ -2400,7 +3050,12 @@
    "Cette propriété est gérée et exploitée par Salaam Hotel Management. Nous sommes ravis d'étendre notre hospitalité à nos invités au Waafi Residences. Waafi Residences est dédié au service de nos invités, en démontrant notre politique de satisfaction client à 100%. Nous sommes honorés de vous accueillir sur notre site officiel, que nous espérons à la fois intéressant et informatif. Au nom de Salaam Hotel Management, nous avons hâte de vous accueillir ici pour un séjour mémorable.",
    "Vivre Moderne à la Route De Venise - La Corniche",
    "Notre complexe propose 48 appartements méticuleusement conçus, répartis dans quatre bâtiments élégamment construits. Chaque bâtiment comporte 3 étages avec une sélection de 12 chambres doubles et triples spacieuses."
-  ]
+  ],
+  "district": "La Corniche - Rue de Venice",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "sahaal-ride",
@@ -2435,7 +3090,12 @@
    "✅ Impact économique & social : Création d’emplois et amélioration de la mobilité dans des zones à faible couverture de transport.",
    "https://play.google.com/store/apps/details?id=com.sahaal.driver",
    "https://play.google.com/store/apps/details?id=com.sahaal.user"
-  ]
+  ],
+  "district": "Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "adpj",
@@ -2452,7 +3112,12 @@
   "image": "/assets/uploads/1000053976.webp",
   "paragraphs": [
    "L'Association de Divertissement et de Prévention pour les Jeunes (ADPJ) est une organisation dynamique dédiée à la promotion du bien-être, de l'épanouissement et de la sécurité des jeunes. Fondée sur les valeurs de solidarité, d'inclusion et de responsabilité, l'ADPJ propose une approche unique qui combine divertissement et sensibilisation pour répondre aux défis quotidiens des jeunes dans un monde en constante évolution."
-  ]
+  ],
+  "district": "Djibouti ville/Quartier 7 bis/ rue 6",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "atlantic-hotel-djibouti",
@@ -2473,7 +3138,12 @@
    "À proximité de notre hôtel se trouvent des boutiques de souvenirs locales, des lieux touristiques et divers moyens de transports (taxis, bus etc...).",
    "Chaque chambre est climatisée et somptueusement décorée aux motifs locaux.",
    "Pour votre confort, nous mettons à votre disposition une télévision par satellite/câble à écran plat et une bouilloire électrique. Une connexion Wi-Fi est disponible gratuitement sur place."
-  ]
+  ],
+  "district": "Rue de Rome",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "clinique-dentaire-al-moulk",
@@ -2499,7 +3169,12 @@
    "Appareil dentaire, conçue sur-mesure à partir des empreintes dentaires. Elle va épouser la forme des dents, afin de traiter les problèmes qui concernent l’alignement des dents,",
    "Blanchiment",
    "est un soin d’esthétique dentaire, visant à améliorer et restaurer la beauté naturelle de vos dents en les rendant plus clair, dans le but de transformer son apparence physique."
-  ]
+  ],
+  "district": "Moulk Center",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "exim-bank-djibouti-sa",
@@ -2518,7 +3193,12 @@
    "En 2011, Exim Bank Djibouti SA a ouvert ses portes à Djibouti en tant que filiale de l'Exim Bank Tanzania (Ltd). Actuellement, elle compte trois agences étendues sur l'ensemble du territoire national et un Bureau de représentation à Addis Abeba en Éthiopie. En tant qu'acteur majeur du secteur privé et public, Exim Bank a élargi son champ d'action pour englober aussi bien les entreprises de toutes tailles que les particuliers.",
    "L'année 2023 marque une étape significative en élargissant ses parts de marché vers la clientèle \"Particuliers\" proposant ainsi une gamme variée de produits et services bancaires simples, sécurisés et adaptés aux besoins essentiels à des tarifs compétitifs.",
    "En plus de son engagement envers les entreprises, Exim Bank Djibouti SA continue d'apporter un soutien financier aux projets des entrepreneurs locaux, jouant ainsi un rôle clé dans le dynamisme de l’économie nationale."
-  ]
+  ],
+  "district": "13 Place Lagarde",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "saba-african-bank",
@@ -2541,7 +3221,12 @@
    "Par conséquent, l’innovation est devenue notre habitude originelle. Avec une équipe compétente, nous avons accompli beaucoup de choses, et vers ce que nous espérons, nous avançons régulièrement et en connaissance de cause, et avec les dernières technologies, fournissant ainsi le service le plus compétitif. Et le plus sûr.",
    "Chez Saba African Bank, nous mettons le client au premier plan de notre attention, et c’est ce qui nous pousse à innover et à développer nos services jour après jour, afin de répondre aux besoins, et en ligne avec les aspirations des clients particuliers, entreprises et organismes.",
    "En ce qui concerne le leadership, nos objectifs sont intégrés. Et avec nos clients, nous partageons le rêve. Nous partageons le succès."
-  ]
+  ],
+  "district": "Salines Ouest BP 972",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "commercial-bank-of-ethiopia-djibouti-branch",
@@ -2573,7 +3258,12 @@
    "Travail d’Équipe",
    "Respect de la diversité",
    "Citoyenneté d’entreprise"
-  ]
+  ],
+  "district": "rue Gambiya",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "universite-de-djibouti",
@@ -2593,7 +3283,12 @@
    "Les accords avec des partenaires principalement universitaires, ont considérablement augmenté depuis sa création et se sont élargis à de nombreux pays d’Afrique, d’Amérique, d’Asie, d’Europe et du Moyen- Orient.",
    "Cette remarquable évolution ne doit pas masquer les défis des prochaines années, pour garantir une qualité optimale de ses missions d’enseignement, de recherche et de service à la collectivité.",
    "En particulier, l’Université de Djibouti, qui s’est engagée, dans cette perspective, dans une démarche de qualité, s’attache aujourd’hui d’une part à adapter les contenus pédagogiques et méthodologiques de ses enseignements soient constamment et solidement arrimés à la fois son contexte géostratégique direct et à toutes les évolutions sociales, culturelles et économiques du monde. Et, d’autre part elle vise à renforcer ses activités de recherche, sur lesquelles sont adossés la mise en œuvre de nouvelles filières de formations en Licence et en Masters répondant prioritairement aux besoins du marché local ou régional et la consolidation en moyens matériels et humains de son École Doctorale pluridisciplinaire pour une meilleure synergie."
-  ]
+  ],
+  "district": "Campus de Balbala - Croisement RN2-RN5",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "academie-arabe-djibouti",
@@ -2610,7 +3305,12 @@
   "image": "/assets/uploads/acaarabe.webp",
   "paragraphs": [
    "Bienvenue dans notre université, la première université privée accréditée à Djibouti. Notre établissement se distingue par une équipe d'enseignants qualifiés et expérimentés qui dispensent des programmes de master et de licence conformes aux normes internationales. Les cours sont offerts en français, en arabe et en anglais, dans des salles de classe modernes et bien équipées avec les dernières technologies pédagogiques. Nous proposons des frais de scolarité réduits pour les étudiants inscrits en session du matin et garantissons un taux de scolarité stable pour notre programme de licence de trois ans et master de deux ans. De plus, nous avons mis en place un programme de parrainage attractif : tout étudiant recommandant 10 nouveaux étudiants bénéficiera d'une année d'études gratuite. Pour ceux qui recommandent moins de 10 étudiants, une commission de 50 $ par étudiant sera accordée. Notre bibliothèque, riche de milliers de livres, est à la disposition de tous nos étudiants. Nous offrons également des services de transport et d'accès à Internet gratuits. Rejoignez notre communauté diversifiée et dynamique d'étudiants et d'éducateurs pour une expérience éducative enrichissante et épanouissante."
-  ]
+  ],
+  "district": "Saline ouest- immeuble diwan zakat / Gabode 2 - ",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "taswironline",
@@ -2628,7 +3328,12 @@
   "paragraphs": [
    "Nous transformons votre quotidien en souvenir",
    "Dans un monde en perpétuelle innovation Taswir.online est une Startup d'impression et de livraison de photo , cadre et album on ligne, facile, rapide et abordable , Taswir c’est une livraison gratuite pour que vos souvenirs soient entre vos mains en un clin d'œil."
-  ]
+  ],
+  "district": "Cité Wadajir",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "dalmar",
@@ -2653,7 +3358,15 @@
    "Boutique en ligne : Vente de produits artisanaux et équipements pour le snorkeling et la randonnée.",
    "Objectif :",
    "DalmarApp ambitionne de devenir une référence dans le tourisme africain en simplifiant l'accès aux richesses culturelles et naturelles de l'Afrique, tout en offrant une plateforme moderne et efficace pour les professionnels du secteur."
-  ]
+  ],
+  "district": "CENTRE CLE",
+  "hours": [],
+  "socials": {},
+  "gallery": [
+   "/assets/uploads/dalmar-1739908596_people-sitting-chairs-beach.webp",
+   "/assets/uploads/dalmar-1739908637_snorkeling-diver.webp"
+  ],
+  "coords": null
  },
  {
   "slug": "sodhawoow-shopping",
@@ -2670,7 +3383,12 @@
   "image": "/assets/uploads/1000033046.webp",
   "paragraphs": [
    "\"Sodhawoow.com\" – La plateforme tout-en-un pour vos achats quotidiens ! Commandez vos produits d'épicerie, pharmacie et bien plus encore, avec des livraisons rapides et fiables. Gagnez du temps et facilitez-vous la vie avec Sodhawoow.com."
-  ]
+  ],
+  "district": "cité Maka Moukarama",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "planet-electronic",
@@ -2687,7 +3405,12 @@
   "image": "/assets/uploads/WhatsApp_Image_2024-10-22_at_21_21_41.webp",
   "paragraphs": [
    "Magasin de ventes des équipements électroniques, informatiques réseaux, bureautique, électroménagers et électrique."
-  ]
+  ],
+  "district": "Rue de Verdon",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "eduforma",
@@ -2704,7 +3427,12 @@
   "image": "/assets/uploads/IMG_20241007_070248_455.webp",
   "paragraphs": [
    "Nous offrons des services en ligne pour mini-entreprises et particuliers : création de logos, phrases d’accroche, gestion et suivi publicitaire. Besoin d’un CV ou d’une lettre de motivation percutants ? Nous proposons des solutions professionnelles et personnalisées pour vous aider à atteindre vos objectifs. Contactez-nous pour booster votre image sans bouger de chez vous."
-  ]
+  ],
+  "district": "Bouloas",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "bcb-info-service",
@@ -2721,7 +3449,12 @@
   "image": "/assets/uploads/images__4___1_.webp",
   "paragraphs": [
    "Magasin informatique et Bureautique"
-  ]
+  ],
+  "district": "Rue George clemenceau",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "amerga-assurance",
@@ -2740,7 +3473,12 @@
    "Spécialiste de l'assurance depuis 2001, Amerga propose des contrats pour tous types d'entreprises, de la TPE au groupe international, quel que soit votre secteur d'activité.",
    "* Chez AMERGA assurances, vous bénéficiez d’un service personnalisé et d’un suivi efficace de vos dossiers.",
    "* AMERGA met à votre disposition une gamme de produits pouvant répondre à vos besoins d’assurance tant en matière de responsabilité civile qu’en matière de protection de patrimoine"
-  ]
+  ],
+  "district": "Avenue G.Clémenceau B.P 2652 Djibouti République",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "assurance-tamini",
@@ -2763,7 +3501,12 @@
    "Parce que nous nous soucions du bien-être de nos assurés et de nos actionnaires, nous faisons tout notre possible pour les couvrir contre tout risque pouvant compromettre leur bien-être financier. Nous sommes une entreprise axée sur la croissance, visant à établir des normes plus élevées dans tous les aspects de notre activité.",
    "Nous restons fidèles à nos valeurs et principes tout en renforçant notre solide réputation de fournir les solutions takaful les plus compétitives et diversifiées.",
    "Tamini a toujours conçu et développé des solutions qui répondent aux demandes sans cesse évolutives de ses clients."
-  ]
+  ],
+  "district": "Place Menelik - Djibouti",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "som-clinique-et-centre-de-diagnostic",
@@ -2781,7 +3524,12 @@
   "paragraphs": [
    "La SOM Clinique et Centre de Diagnostic est équipée des innovations technologiques les plus récentes, réunissant la majorité des spécialités médicales.",
    "Les services cliniques se réfèrent aux soins médicaux prodigués directement aux patients pour le diagnostic, le traitement et la prévention des maladies, des blessures ou des affections. Ces services sont généralement dispensés par des professionnels de la santé tels que les médecins, les infirmières et les professionnels de la santé alliés."
-  ]
+  ],
+  "district": "Rue de Athenes",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  },
  {
   "slug": "ambassade-du-japon-a-djibouti",
@@ -2803,6 +3551,11 @@
    "Visas : Délivrance de visas pour les ressortissants djiboutiens et autres nationalités souhaitant se rendre au Japon.",
    "Relations Diplomatiques : Facilitation des échanges et des relations diplomatiques entre les deux pays.",
    "Informations et Conseils : Fourniture d'informations et de conseils sur les conditions de séjour au Japon."
-  ]
+  ],
+  "district": "9ème étage MEZZ Tower Rue de Venise BP 2051",
+  "hours": [],
+  "socials": {},
+  "gallery": [],
+  "coords": null
  }
 ]
