@@ -3,22 +3,80 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 const NAV = [
-  { href: "/apropos", label: "A Propos" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
+  { href: "/apropos", label: "A Propos", icon: "fi fi-info-circle" },
+  { href: "/blog", label: "Blog", icon: "fi fi-file" },
+  { href: "/contact", label: "Contact", icon: "fi fi-mail" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [today, setToday] = useState("");
   const close = () => setOpen(false);
+
+  useEffect(() => {
+    setToday(
+      new Intl.DateTimeFormat("fr-FR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }).format(new Date()),
+    );
+  }, []);
 
   return (
     <header className="site-header">
+      <div className="topbar">
+        <div className="container topbar-inner">
+          <div className="topbar-left">
+            <a href="tel:+25377604069">
+              <i className="fi fi-phone" aria-hidden="true" /> +253 77 60 40 69
+            </a>
+            <a href="mailto:support@yellowdjibouti.com">
+              <i className="fi fi-mail" aria-hidden="true" /> support@yellowdjibouti.com
+            </a>
+          </div>
+          <div className="topbar-right">
+            {today ? (
+              <span className="topbar-date">
+                <i className="fi fi-calendar-alt" aria-hidden="true" /> {today}
+              </span>
+            ) : null}
+            <a
+              href="https://www.linkedin.com/company/yellowdjibouti/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Yellow Djibouti sur LinkedIn"
+            >
+              <i className="fi fi-linkedin" aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61564656153070&mibextid=ZbWKwL"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Yellow Djibouti sur Facebook"
+            >
+              <i className="fi fi-facebook" aria-hidden="true" />
+            </a>
+            <a
+              href="https://x.com/yellowdjibouti"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Yellow Djibouti sur X (Twitter)"
+            >
+              <i className="fi fi-twitter" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="header-sweep" aria-hidden="true" />
+
       <div className="container header-inner">
         <Link href="/" className="brand-logo" aria-label="Yellow Djibouti — Accueil" onClick={close}>
           <Image className="brand-logo-light" src="/assets/logo/yellowdjlogo2.png" alt="Yellow Djibouti" width={116} height={37} priority />
@@ -46,7 +104,7 @@ export default function Header() {
             <i className="fi fi-whatsapp" aria-hidden="true" /> WhatsApp
           </a>
           <Link className={`nav-link${pathname === "/" ? " is-active" : ""}`} href="/" onClick={close}>
-            Accueil
+            <i className="fi fi-home" aria-hidden="true" /> Accueil
           </Link>
           {NAV.map((item) => (
             <Link
@@ -55,7 +113,7 @@ export default function Header() {
               href={item.href}
               onClick={close}
             >
-              {item.label}
+              <i className={item.icon} aria-hidden="true" /> {item.label}
             </Link>
           ))}
           <Link className="nav-link nav-link-mobile-only" href="/loginpage" onClick={close}>
