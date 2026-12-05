@@ -421,7 +421,14 @@ button { font: inherit; cursor: pointer; }
 .contact-card { text-align: center; padding: 1.8rem 1.2rem; text-decoration: none; color: var(--ink); display: block; }
 .contact-card .cat-icon-circle { margin-inline: auto; width: 60px; height: 60px; font-size: 1.5rem; }
 .contact-card h2 { font-size: 1.15rem; margin-bottom: 0.3rem; }
-.contact-cover { width: 100%; height: auto; border-radius: var(--radius); margin-bottom: 2.5rem; }
+.contact-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: stretch; margin-bottom: 2.5rem; }
+.contact-split-media { position: relative; min-height: 420px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+.contact-split-media img { object-fit: cover; }
+.contact-split-form { min-width: 0; }
+@media (max-width: 991.98px) {
+  .contact-split { grid-template-columns: 1fr; }
+  .contact-split-media { aspect-ratio: 16 / 9; min-height: 0; }
+}
 
 .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0 3rem; align-items: stretch; }
 .plan-card { border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 2rem 1.6rem; display: flex; flex-direction: column; background: #fff; }

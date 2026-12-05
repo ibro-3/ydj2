@@ -75,16 +75,18 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <Image
-        src="/assets/about/contact.jpeg"
-        alt="Contacter Yellow Djibouti"
-        width={1200}
-        height={600}
-        className="contact-cover"
-      />
-
-      <div style={{ maxWidth: 760, margin: "0 auto 3rem" }}>
-        <ContactForm />
+      <div className="contact-split">
+        <div className="contact-split-media">
+          <Image
+            src="/assets/about/contact.jpeg"
+            alt="Contacter Yellow Djibouti"
+            fill
+            sizes="(min-width: 992px) 50vw, 100vw"
+          />
+        </div>
+        <div className="contact-split-form">
+          <ContactForm />
+        </div>
       </div>
     </div>
   );
