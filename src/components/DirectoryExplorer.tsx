@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState, type FormEvent } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { formatNumberFr, formatRatingFr } from "@/lib/format";
 import { filterBusinesses } from "@/lib/search";
 import type { SlimBusiness } from "@/lib/types";
 
@@ -26,6 +28,34 @@ export default function DirectoryExplorer({ businesses, categories, initialQuery
   const [query, setQuery] = useState(initialQuery);
   const [categoryId, setCategoryId] = useState<number | null>(initialCategoryId);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  // Re-sync when the URL changes (e.g. browser Back) — React's
+  // "adjust state during render" pattern for prop changes.
+  const router = useRouter();
+  const pathname = usePathname();
+  const initialKey = `${initialQuery}|${initialCategoryId}`;
+  const [prevInitialKey, setPrevInitialKey] = useState(initialKey);
+  if (initialKey !== prevInitialKey) {
+    setPrevInitialKey(initialKey);
+    setQuery(initialQuery);
+    setCategoryId(initialCategoryId);
+    setVisibleCount(PAGE_SIZE);
+  }
+
+  // URL reflects filter state (shareable links, working Back button), debounced.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const params = new URLSearchParams();
+      if (query.trim()) params.set("q", query.trim());
+      if (categoryId !== null) params.set("category", String(categoryId));
+      const qs = params.toString();
+      const target = qs ? `${pathname}?${qs}` : pathname;
+      if (target !== `${window.location.pathname}${window.location.search}`) {
+        router.replace(target, { scroll: false });
+      }
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [query, categoryId, pathname, router]);
 
   const filtered = useMemo(
     () => filterBusinesses(businesses, { query, categoryId }),
@@ -62,6 +92,7 @@ export default function DirectoryExplorer({ businesses, categories, initialQuery
           id="dir-keyword"
           type="text"
           name="keyword"
+          autoComplete="off"
           placeholder="Rechercher une entreprise…"
           value={query}
           onChange={(e) => {
@@ -75,7 +106,7 @@ export default function DirectoryExplorer({ businesses, categories, initialQuery
       </form>
 
       <p className="dir-count" aria-live="polite">
-        {filtered.length} Entreprises
+        {formatNumberFr(filtered.length)} Entreprises
       </p>
 
       {filtered.length === 0 ? (
@@ -130,8 +161,8 @@ export default function DirectoryExplorer({ businesses, categories, initialQuery
                     </span>
                     {business.rating ? (
                       <span className="meta-item biz-row-rating">
-                        <i className="fi fi-star-filled" aria-hidden="true" /> {business.rating}
-                        <span className="text-muted">({business.reviewsCount} avis)</span>
+                        <i className="fi fi-star-filled" aria-hidden="true" /> {formatRatingFr(business.rating)}
+                        <span className="text-muted">({formatNumberFr(business.reviewsCount)} avis)</span>
                       </span>
                     ) : null}
                   </div>

@@ -79,3 +79,24 @@ paragraphs). Re-running the harvest regenerates the data and assets.
   Supply `NEXT_PUBLIC_GOOGLE_MAPS_KEY` from the owner to embed live maps.
 - Review **counts/averages** are harvested from the source pages; new reviews
   submitted through the demo form are not persisted.
+
+## Neumorphism + dark-mode branch (`feat/neumorphism-dark-mode`)
+
+This branch restyles the replica as a neumorphic design system variant:
+
+- **Tokens** (`src/app/globals.css`): stone surfaces (`#E7E5E4` light /
+  `#23242B` dark), dual-shadow raised (`--shadow-sm`) and inset (`--neu-in`)
+  treatments, brand yellow `#E6A700/#FDB813` retained for filled CTAs,
+  teal `#006666` (light) / `#5EEAD4` (dark) as interactive primary.
+- **Theme toggle** top-right in the header (`src/components/ThemeToggle.tsx`):
+  persisted to `localStorage["ydj-theme"]`, falls back to
+  `prefers-color-scheme`, applied before first paint by an inline script in
+  `src/app/layout.tsx` (no FOUC), updates `meta[name=theme-color]`.
+- **Type**: Space Mono display + JetBrains Mono numerals via `next/font`
+  (body copy stays a humanist sans for readability).
+- **UX/QoL** (Web Interface Guidelines): skip link, `scroll-margin-top` for
+  anchored sections under the fixed header, `:focus-within` rings on search
+  wells, directory filters synced to the URL (shareable + Back-button safe),
+  carousel prev/pause/next controls, ≥44px hit areas, `touch-action:
+  manipulation`, reduced-motion handling, `content-visibility` on directory
+  rows, French `Intl` date/number formatting (`src/lib/format.ts`).

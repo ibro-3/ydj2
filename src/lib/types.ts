@@ -28,6 +28,8 @@ export interface BlogPost {
   category: string;
   author: string;
   date: string;
+  /** ISO publication date used for Intl formatting (added in src/lib/data.ts). */
+  dateISO: string;
   image: string | null;
   /** Sanitized article HTML harvested from the source detail page. */
   contentHtml: string;

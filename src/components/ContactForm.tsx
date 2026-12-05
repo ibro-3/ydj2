@@ -29,7 +29,7 @@ export default function ContactForm() {
         </div>
         <div className="field">
           <label htmlFor="contact-email">Email *</label>
-          <input className="input" id="contact-email" name="email" type="email" required autoComplete="email" />
+          <input className="input" id="contact-email" name="email" type="email" required autoComplete="email" spellCheck={false} />
         </div>
       </div>
       <div className="field">

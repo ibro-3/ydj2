@@ -6,7 +6,20 @@ import type { BlogPost, Business, Category, SlimBusiness } from "./types";
 
 const businesses = businessesJson as Business[];
 const categories = categoriesJson as Category[];
-const posts = postsJson as BlogPost[];
+// Harvested detail-page dates (ISO), used for Intl.DateTimeFormat("fr-FR").
+const POST_ISO_DATES: Record<number, string> = {
+  17: "2025-02-26",
+  12: "2024-12-16",
+  11: "2024-12-08",
+  7: "2024-10-21",
+  6: "2024-10-19",
+  2: "2024-10-13",
+  1: "2024-09-02",
+};
+const posts: BlogPost[] = (postsJson as BlogPost[]).map((p) => ({
+  ...p,
+  dateISO: POST_ISO_DATES[p.id] ?? "",
+}));
 
 // Index maps built once per server process (js-index-maps):
 // slug -> business, category name/id -> category, category id -> businesses.

@@ -30,8 +30,8 @@ const TAIL_FEATURES = [
 
 export const PLANS: Plan[] = [
   { id: 1, name: "Basique", price: "Gratuit", period: "/à vie", icon: "/assets/pricing/icon-1.svg", photos: 5, cta: "Choisir le plan" },
-  { id: 2, name: "Business", price: "10000 fdj", period: "/an", icon: "/assets/pricing/icon-3.svg", photos: 10, cta: "Essayer gratuitement" },
-  { id: 3, name: "En Vedette", price: "5000 fdj", period: "/mois", icon: "/assets/pricing/icon-4.svg", photos: 10, cta: "Essayer gratuitement" },
+  { id: 2, name: "Business", price: "10 000 fdj", period: "/an", icon: "/assets/pricing/icon-3.svg", photos: 10, cta: "Essayer gratuitement" },
+  { id: 3, name: "En Vedette", price: "5 000 fdj", period: "/mois", icon: "/assets/pricing/icon-4.svg", photos: 10, cta: "Essayer gratuitement" },
 ];
 
 export function getPlanFeatures(plan: Plan): string[] {
