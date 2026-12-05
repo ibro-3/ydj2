@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 interface Slide {
   kicker: string;
@@ -52,8 +52,9 @@ function Chevron({ dir }: { dir: -1 | 1 }) {
 }
 
 /**
- * Dark split-slide info carousel (MENFOP-pattern): hover/focus pause,
- * prev/next arrows, labelled dots, reduced-motion respected.
+ * Dark split-slide info carousel (MENFOP-pattern): sliding track,
+ * hover/focus pause, prev/next + dots in one bottom cluster,
+ * arrow-key dot navigation, reduced-motion respected.
  */
 export default function InfoCarousel() {
   const [index, setIndex] = useState(0);
@@ -85,42 +86,62 @@ export default function InfoCarousel() {
 
   const go = (dir: -1 | 1) => setIndex((i) => (i + dir + SLIDES.length) % SLIDES.length);
 
+  function onDotsKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    let next: number | null = null;
+    if (event.key === "ArrowRight") next = (index + 1) % SLIDES.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + SLIDES.length) % SLIDES.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = SLIDES.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    setIndex(next);
+    const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>("button");
+    buttons[next]?.focus();
+  }
+
   return (
     <section className="info-carousel" ref={rootRef} aria-roledescription="carousel" aria-label="Ajouter votre entreprise sur Yellow Djibouti">
-      {SLIDES.map((slide, i) => (
-        <div
-          key={slide.title}
-          className={`info-slide${i === index ? " is-active" : ""}`}
-          role="group"
-          aria-roledescription="diapositive"
-          aria-label={`${i + 1} sur ${SLIDES.length}`}
-          aria-hidden={i !== index}
-        >
-          <div className="info-slide-icon" style={{ background: slide.gradient }} aria-hidden="true">
-            <span className="info-slide-icon-inner">
-              <i className={slide.icon} />
-            </span>
-          </div>
-          <div className="info-slide-body">
-            <p className="info-kicker">{slide.kicker}</p>
-            <h2 className="info-slide-title">{slide.title}</h2>
-            <p className="info-slide-text">{slide.text}</p>
-            <Link href={slide.ctaHref} className="btn btn-yellow" tabIndex={i === index ? undefined : -1}>
-              {slide.ctaLabel} <i className="fi fi-arrow-long-right" aria-hidden="true" />
-            </Link>
-          </div>
+      <div className="info-viewport">
+        <div className="info-track" style={{ transform: `translateX(-${index * 100}%)` }}>
+          {SLIDES.map((slide, i) => (
+            <div
+              key={slide.title}
+              className="info-slide"
+              role="group"
+              aria-roledescription="diapositive"
+              aria-label={`${i + 1} sur ${SLIDES.length}`}
+              aria-hidden={i !== index}
+            >
+              <div className="info-slide-icon" style={{ background: slide.gradient }} aria-hidden="true">
+                <span className="info-slide-icon-inner">
+                  <i className={slide.icon} />
+                </span>
+              </div>
+              <div className="info-slide-body">
+                <span className="info-slide-index" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <p className="info-kicker">{slide.kicker}</p>
+                <h2 className="info-slide-title">{slide.title}</h2>
+                <p className="info-slide-text">{slide.text}</p>
+                <Link href={slide.ctaHref} className="btn btn-yellow" tabIndex={i === index ? undefined : -1}>
+                  {slide.ctaLabel} <i className="fi fi-arrow-long-right" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
 
-      <button type="button" className="carousel-btn info-arrow info-arrow-prev" aria-label="Diapositive précédente" onClick={() => go(-1)}>
-        <Chevron dir={-1} />
-      </button>
-      <button type="button" className="carousel-btn info-arrow info-arrow-next" aria-label="Diapositive suivante" onClick={() => go(1)}>
-        <Chevron dir={1} />
-      </button>
+      <div className="info-progress" aria-hidden="true">
+        <span key={index} className="info-progress-fill" />
+      </div>
 
       <div className="info-controls">
-        <div className="info-dots" role="tablist" aria-label="Choisir une diapositive">
+        <button type="button" className="carousel-btn info-cluster-btn" aria-label="Diapositive précédente" onClick={() => go(-1)}>
+          <Chevron dir={-1} />
+        </button>
+        <div className="info-dots" role="tablist" aria-label="Choisir une diapositive" onKeyDown={onDotsKeyDown}>
           {SLIDES.map((slide, i) => (
             <button
               key={slide.title}
@@ -128,6 +149,7 @@ export default function InfoCarousel() {
               role="tab"
               aria-selected={i === index}
               aria-label={`Diapositive ${i + 1} : ${slide.title}`}
+              tabIndex={i === index ? 0 : -1}
               className={`info-dot${i === index ? " is-active" : ""}`}
               onClick={() => setIndex(i)}
             >
@@ -135,6 +157,9 @@ export default function InfoCarousel() {
             </button>
           ))}
         </div>
+        <button type="button" className="carousel-btn info-cluster-btn" aria-label="Diapositive suivante" onClick={() => go(1)}>
+          <Chevron dir={1} />
+        </button>
       </div>
     </section>
   );
