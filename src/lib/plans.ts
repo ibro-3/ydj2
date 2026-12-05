@@ -1,0 +1,43 @@
+export interface Plan {
+  id: number;
+  name: string;
+  price: string;
+  period: string;
+  icon: string;
+  photos: number;
+  cta: string;
+}
+
+const BASE_FEATURES = [
+  "Entreprises en vedette",
+  "Description HTML",
+  "Afficher le logo de l'entreprise",
+  "En tete de la liste",
+  "Adresse du site web",
+  "Adresse de l'entreprise",
+  "Carte",
+  "Réseaux sociaux",
+  "Téléphone",
+];
+
+const TAIL_FEATURES = [
+  "Pièces jointes",
+  "Heures d'ouverture",
+  "Article Sponsorisés",
+  "Avis",
+  "Annonces",
+];
+
+export const PLANS: Plan[] = [
+  { id: 1, name: "Basique", price: "Gratuit", period: "/à vie", icon: "/assets/pricing/icon-1.svg", photos: 5, cta: "Choisir le plan" },
+  { id: 2, name: "Business", price: "10000 fdj", period: "/an", icon: "/assets/pricing/icon-3.svg", photos: 10, cta: "Essayer gratuitement" },
+  { id: 3, name: "En Vedette", price: "5000 fdj", period: "/mois", icon: "/assets/pricing/icon-4.svg", photos: 10, cta: "Essayer gratuitement" },
+];
+
+export function getPlanFeatures(plan: Plan): string[] {
+  return [...BASE_FEATURES, `${plan.photos} photos`, ...TAIL_FEATURES];
+}
+
+export function getPlanById(id: number): Plan | undefined {
+  return PLANS.find((p) => p.id === id);
+}

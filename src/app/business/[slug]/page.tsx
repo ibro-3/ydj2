@@ -1,0 +1,271 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import BusinessCard from "@/components/BusinessCard";
+import ReviewForm from "@/components/ReviewForm";
+import Stars from "@/components/Stars";
+import {
+  getAllBusinesses,
+  getBusinessBySlug,
+  getCategoryIdByName,
+  getRelatedBusinesses,
+} from "@/lib/data";
+
+export const dynamicParams = false;
+
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  return getAllBusinesses().map((b) => ({ slug: b.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const business = getBusinessBySlug((await params).slug);
+  if (!business) return {};
+  return {
+    title: `${business.name} | yellowdjibouti`,
+    description: business.description.slice(0, 160),
+  };
+}
+
+export default async function BusinessPage({ params }: PageProps) {
+  const business = getBusinessBySlug((await params).slug);
+  if (!business) notFound();
+
+  const categoryId = getCategoryIdByName(business.category);
+  const related = getRelatedBusinesses(business, 3);
+  const canonical = `https://yellowdjibouti.com/business/${business.slug}`;
+  const whatsappNumber = business.whatsapp?.replace(/\D/g, "");
+  const shareLinks = [
+    {
+      label: "Partager sur Facebook",
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(canonical)}`,
+      className: "share-fb",
+      icon: "fi fi-facebook",
+    },
+    {
+      label: "Partager sur Twitter",
+      href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(canonical)}&text=${encodeURIComponent(business.name)}`,
+      className: "share-tw",
+      icon: "fi fi-twitter",
+    },
+    {
+      label: "Partager sur LinkedIn",
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}`,
+      className: "share-li",
+      icon: "fi fi-linkedin",
+    },
+    {
+      label: "Partager sur WhatsApp",
+      href: `https://api.whatsapp.com/send?text=${encodeURIComponent(`${business.name} ${canonical}`)}`,
+      className: "share-wa",
+      icon: "fi fi-whatsapp",
+    },
+  ];
+
+  return (
+    <div className="container">
+      <nav aria-label="Fil d'Ariane">
+        <ol className="crumbs">
+          <li>
+            <Link href="/">Accueil</Link>
+          </li>
+          <li>
+            {categoryId !== null ? (
+              <Link href={`/annuaire?category=${categoryId}`}>{business.category}</Link>
+            ) : (
+              business.category
+            )}
+          </li>
+        </ol>
+      </nav>
+
+      <h1 className="detail-title">{business.name}</h1>
+
+      <div className="share-row">
+        {shareLinks.map((link) => (
+          <a
+            key={link.label}
+            className={`share-btn ${link.className}`}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={link.label}
+            title={link.label}
+          >
+            <i className={link.icon} aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+
+      <div className="detail-tabs">
+        <a href="#info">Info</a>
+        <a href="#avis">Avis</a>
+      </div>
+
+      <div className="detail-grid">
+        <div>
+          <section id="info" aria-label="Informations">
+            <h2 className="h4" style={{ fontSize: "1.3rem" }}>A Propos</h2>
+
+            {business.rating !== null ? (
+              <ul className="rating-line">
+                <li>
+                  <i className="fi fi-star-filled" aria-hidden="true" style={{ color: "var(--yellow)" }} />{" "}
+                  <b>{business.rating}</b>{" "}
+                  <span className="text-muted">({business.reviewsCount} critiques)</span>
+                </li>
+              </ul>
+            ) : null}
+
+            {business.image ? (
+              <div className="gallery-main">
+                <Image src={business.image} alt={business.name} fill sizes="(min-width: 1024px) 800px, 100vw" priority />
+              </div>
+            ) : null}
+
+            <div className="desc-paras">
+              {business.paragraphs.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+          </section>
+
+          <section id="avis" aria-label="Avis" style={{ marginTop: "2.5rem" }}>
+            <h2 style={{ fontSize: "1.3rem" }}>Avis</h2>
+            {business.reviewsCount > 0 && business.rating !== null ? (
+              <>
+                <div className="review-summary">
+                  <div>
+                    <div className="review-score">{business.rating}<span style={{ fontSize: "1.1rem", color: "var(--muted)" }}>/5</span></div>
+                    <Stars rating={business.rating} size="1.3rem" />
+                    <div className="text-muted">{business.reviewsCount} avis</div>
+                  </div>
+                  {business.reviewsCount === 1 ? (
+                    <div className="review-bars">
+                      {[5, 4, 3, 2, 1].map((star) => {
+                        const pct = star === Math.round(business.rating ?? 0) ? 100 : 0;
+                        return (
+                          <div className="review-bar-row" key={star}>
+                            <span className="bar-label">{star}</span>
+                            <span className="review-bar">
+                              <span className="review-bar-fill" style={{ display: "block", width: `${pct}%` }} />
+                            </span>
+                            <span className="text-muted">{pct}%</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                </div>
+              </>
+            ) : (
+              <p className="text-muted">Aucun avis pour le moment. Soyez le premier à laisser un avis !</p>
+            )}
+            <ReviewForm businessName={business.name} />
+          </section>
+
+          {related.length > 0 ? (
+            <section aria-label="Entreprises similaires" style={{ marginTop: "2.5rem" }}>
+              <h2 className="section-title" style={{ marginBottom: "1.2rem" }}>Entreprises similaires</h2>
+              <div className="featured-viewport">
+                <div className="featured-track">
+                  {related.map((b) => (
+                    <BusinessCard key={b.slug} business={b} />
+                  ))}
+                </div>
+              </div>
+            </section>
+          ) : null}
+        </div>
+
+        <aside aria-label="Coordonnées">
+          <div className="side-card">
+            <div className="side-card-head">
+              <div className="side-thumb">
+                {business.image ? <Image src={business.image} alt="" fill sizes="64px" /> : null}
+              </div>
+              <div>
+                <h2>{business.name}</h2>
+                {business.rating !== null ? (
+                  <div className="text-muted" style={{ fontSize: "0.9rem" }}>
+                    <i className="fi fi-star-filled" aria-hidden="true" style={{ color: "var(--yellow)" }} />{" "}
+                    <b style={{ color: "var(--ink-strong)" }}>{business.rating}</b> ({business.reviewsCount} critiques)
+                  </div>
+                ) : null}
+              </div>
+            </div>
+
+            <div className="side-card-body">
+              <h3>Contacts :</h3>
+              <ul className="contact-list">
+                <li>
+                  <i className="fi fi-map-pin" aria-hidden="true" />
+                  <span>
+                    <u>{business.address}</u>
+                  </span>
+                </li>
+              </ul>
+
+              <div className="contact-actions">
+                {business.phone ? (
+                  <a href={`tel:${business.phone}`} className="btn btn-outline-blue">
+                    <i className="fi fi-phone" aria-hidden="true" /> Appeler-Nous
+                  </a>
+                ) : null}
+                {whatsappNumber ? (
+                  <a
+                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Je vous contacte depuis YellowPage.")}`}
+                    className="btn btn-green"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i className="fi fi-whatsapp" aria-hidden="true" /> WhatsApp
+                  </a>
+                ) : null}
+                {business.email ? (
+                  <a href={`mailto:${business.email}`} className="btn btn-outline-blue">
+                    <i className="fi fi-mail" aria-hidden="true" /> Envoyer nous un email
+                  </a>
+                ) : null}
+              </div>
+
+              {business.website ? (
+                <ul className="contact-list" style={{ marginBottom: 0 }}>
+                  <li>
+                    <i className="fi fi-globe" aria-hidden="true" />
+                    <a href={business.website} target="_blank" rel="noopener noreferrer">
+                      {business.website}
+                    </a>
+                  </li>
+                </ul>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="map-box" style={{ marginTop: "1.2rem" }}>
+            <Image src="/assets/business/map-dj.png" alt="Carte de Djibouti" width={640} height={420} style={{ width: "100%", height: 210, objectFit: "cover" }} />
+            <div className="map-center">
+              {business.image ? (
+                <span className="map-avatar">
+                  <Image src={business.image} alt="" fill sizes="52px" />
+                </span>
+              ) : null}
+              <a
+                className="btn btn-blue btn-sm"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(business.name)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Voir sur Google Maps
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}

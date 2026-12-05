@@ -1,0 +1,76 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+
+const NAV = [
+  { href: "/apropos", label: "A Propos" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" },
+];
+
+export default function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <Link href="/" className="brand-logo" aria-label="Yellow Djibouti — Accueil" onClick={close}>
+          <Image src="/assets/logo/yellowdjlogo2.png" alt="Yellow Djibouti" width={116} height={37} priority />
+        </Link>
+
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="main-nav"
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <i className={open ? "fi fi-x" : "fi fi-align-justify"} aria-hidden="true" />
+        </button>
+
+        <nav id="main-nav" className={`main-nav${open ? " is-open" : ""}`} aria-label="Navigation principale">
+          <a
+            className="nav-link nav-link-sep"
+            href="https://wa.me/+25377604069"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i className="fi fi-whatsapp" aria-hidden="true" /> WhatsApp
+          </a>
+          <Link className={`nav-link${pathname === "/" ? " is-active" : ""}`} href="/" onClick={close}>
+            Accueil
+          </Link>
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              className={`nav-link${pathname === item.href || pathname.startsWith(`${item.href}/`) ? " is-active" : ""}`}
+              href={item.href}
+              onClick={close}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link className="nav-link nav-link-mobile-only" href="/loginpage" onClick={close}>
+            <i className="fi fi-user" aria-hidden="true" /> Connexion
+          </Link>
+        </nav>
+
+        <div className="header-actions">
+          <Link className="btn btn-ghost btn-sm" href="/loginpage">
+            <i className="fi fi-user" aria-hidden="true" /> Connexion
+          </Link>
+          <Link className="btn btn-yellow btn-sm" href="/tarif">
+            <i className="fi fi-plus" aria-hidden="true" />
+            Ajouter&nbsp;<span className="btn-label-long">Mon Business</span>
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}
