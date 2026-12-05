@@ -52,13 +52,11 @@ function Chevron({ dir }: { dir: -1 | 1 }) {
 }
 
 /**
- * Dark split-slide info carousel (MENFOP-pattern), with the pause control
- * their version lacks: explicit pause button, hover/focus pause,
+ * Dark split-slide info carousel (MENFOP-pattern): hover/focus pause,
  * prev/next arrows, labelled dots, reduced-motion respected.
  */
 export default function InfoCarousel() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const hoverRef = useRef(false);
   const rootRef = useRef<HTMLElement>(null);
 
@@ -73,7 +71,7 @@ export default function InfoCarousel() {
     root.addEventListener("focusin", onEnter);
     root.addEventListener("focusout", onLeave);
     const timer = window.setInterval(() => {
-      if (paused || hoverRef.current) return;
+      if (hoverRef.current) return;
       setIndex((i) => (i + 1) % SLIDES.length);
     }, 5000);
     return () => {
@@ -83,7 +81,7 @@ export default function InfoCarousel() {
       root.removeEventListener("focusin", onEnter);
       root.removeEventListener("focusout", onLeave);
     };
-  }, [paused]);
+  }, []);
 
   const go = (dir: -1 | 1) => setIndex((i) => (i + dir + SLIDES.length) % SLIDES.length);
 
@@ -137,20 +135,6 @@ export default function InfoCarousel() {
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          className="carousel-btn info-pause"
-          aria-pressed={paused}
-          aria-label={paused ? "Reprendre le défilement automatique" : "Mettre le défilement automatique en pause"}
-          title={paused ? "Reprendre" : "Pause"}
-          onClick={() => setPaused((v) => !v)}
-        >
-          {paused ? (
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m6 4 14 8-14 8z" /></svg>
-          ) : (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
-          )}
-        </button>
       </div>
     </section>
   );
