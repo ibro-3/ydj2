@@ -654,20 +654,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 }
 
 /* MENFOP-inspired home patterns (original implementation, brand tokens) */
-.page-main { padding-top: calc(var(--header-h) + 34px); }
-.site-header { height: auto; }
-
-.topbar { background: var(--footer-bg); color: #edeff5; font-size: 0.78rem; padding: 0.45rem 0; }
-.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.topbar-left, .topbar-right { display: flex; align-items: center; gap: 1.25rem; }
-.topbar a { color: #edeff5; text-decoration: none; opacity: 0.88; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 28px; }
-.topbar a:hover { opacity: 1; color: var(--yellow-bright); }
-.topbar .fi { color: var(--yellow-bright); }
-.topbar-date { text-transform: capitalize; opacity: 0.75; display: inline-flex; gap: 0.4rem; align-items: center; }
-@media (max-width: 767.98px) {
-  .topbar { display: none; }
-  .page-main { padding-top: var(--header-h); }
-}
 
 .header-sweep {
   height: 3px;
@@ -820,6 +806,14 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
   .reveal-ready { opacity: 1; transform: none; transition: none; }
 }
 
+
+/* Hero dropdown stacking: animated siblings create stacking contexts that
+   trap the city menu's z-index; raise the title context above search/text. */
+.hero-bleed .hero-title { position: relative; z-index: 40; }
+.city-picker.is-open { z-index: 90; }
+.city-menu { z-index: 80; font-size: 0.95rem; width: 240px; max-height: 280px; overflow-y: auto; }
+.city-menu button { font-size: 0.95rem; line-height: 1.35; }
+.hero-bleed .search-pill, .hero-bleed .hero-sub { position: relative; z-index: 1; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 991.98px) {

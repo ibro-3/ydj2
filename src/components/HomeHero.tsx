@@ -56,7 +56,7 @@ export default function HomeHero({ districts = [], stats }: HomeHeroProps) {
 
           <h1 className="hero-title anim-in" style={{ animationDelay: ".15s" }}>
             Trouvez une entreprise de confiance à{" "}
-            <span className="city-picker">
+            <span className={`city-picker${cityOpen ? " is-open" : ""}`}>
               <button
                 type="button"
                 className="city-toggle"
