@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPostBySlug } from "@/lib/data";
+import { formatDateFr } from "@/lib/format";
 
 export const dynamicParams = false;
 
@@ -51,7 +52,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             {post.category}
           </Link>
           <span className="blog-meta">
-            <i className="fi fi-calendar-alt" aria-hidden="true" /> {post.date}
+            <i className="fi fi-calendar-alt" aria-hidden="true" /> {formatDateFr(post.dateISO || post.date)}
           </span>
           <span className="blog-meta">
             <i className="fi fi-user" aria-hidden="true" /> {post.author}

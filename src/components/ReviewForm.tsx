@@ -28,11 +28,11 @@ export default function ReviewForm({ businessName }: { businessName: string }) {
       <div className="form-two-col">
         <div className="field">
           <label htmlFor="review-name">Nom *</label>
-          <input className="input" id="review-name" name="name" required placeholder="Veuillez nous indiquer votre nom." />
+          <input className="input" id="review-name" name="name" required autoComplete="name" placeholder="Ex : Amina Ali…" />
         </div>
         <div className="field">
           <label htmlFor="review-email">Email *</label>
-          <input className="input" id="review-email" name="email" type="email" required placeholder="Veuillez fournir une adresse email valide." />
+          <input className="input" id="review-email" name="email" type="email" required autoComplete="email" spellCheck={false} placeholder="Ex : amina@exemple.com…" />
         </div>
       </div>
       <div className="field">

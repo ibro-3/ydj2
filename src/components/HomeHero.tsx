@@ -72,7 +72,8 @@ export default function HomeHero() {
               id="hero-search"
               type="text"
               name="keyword"
-              placeholder="Ex: restaurant, clinique, salle de sport ..."
+              autoComplete="off"
+              placeholder="Ex: restaurant, clinique, salle de sport…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onFocus={() => setFocused(true)}

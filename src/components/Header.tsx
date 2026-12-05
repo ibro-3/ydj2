@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV = [
   { href: "/apropos", label: "A Propos" },
@@ -69,6 +70,7 @@ export default function Header() {
             <i className="fi fi-plus" aria-hidden="true" />
             Ajouter&nbsp;<span className="btn-label-long">Mon Business</span>
           </Link>
+          <ThemeToggle />
         </div>
       </div>
     </header>

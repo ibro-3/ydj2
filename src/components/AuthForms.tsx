@@ -24,7 +24,7 @@ export function LoginForm() {
     <form onSubmit={onSubmit}>
       <div className="field">
         <label htmlFor="login-email">Email</label>
-        <input className="input" id="login-email" name="email" type="email" required autoComplete="email" placeholder="vous@exemple.com" />
+        <input className="input" id="login-email" name="email" type="email" required autoComplete="email" spellCheck={false} placeholder="vous@exemple.com…" />
       </div>
       <div className="field">
         <label htmlFor="login-password">Mot de passe</label>
@@ -67,7 +67,7 @@ export function InscriptionForm({ plan, categories }: InscriptionFormProps) {
       </div>
       <div className="field">
         <label htmlFor="ins-name">Nom de l&apos;entreprise *</label>
-        <input className="input" id="ins-name" name="business_name" required placeholder="Ex: Restaurant Le Palmier" />
+        <input className="input" id="ins-name" name="business_name" required autoComplete="organization" placeholder="Ex : Restaurant Le Palmier…" />
       </div>
       <div className="form-two-col">
         <div className="field">
@@ -85,17 +85,17 @@ export function InscriptionForm({ plan, categories }: InscriptionFormProps) {
         </div>
         <div className="field">
           <label htmlFor="ins-phone">Téléphone (WhatsApp) *</label>
-          <input className="input" id="ins-phone" name="phone" type="tel" required placeholder="+253 77 00 00 00" />
+          <input className="input" id="ins-phone" name="phone" type="tel" required autoComplete="tel" placeholder="+253 77 00 00 00…" />
         </div>
       </div>
       <div className="form-two-col">
         <div className="field">
           <label htmlFor="ins-email">Email *</label>
-          <input className="input" id="ins-email" name="email" type="email" required placeholder="contact@entreprise.dj" />
+          <input className="input" id="ins-email" name="email" type="email" required autoComplete="email" spellCheck={false} placeholder="contact@entreprise.dj…" />
         </div>
         <div className="field">
           <label htmlFor="ins-website">Site web</label>
-          <input className="input" id="ins-website" name="website" type="url" placeholder="https://…" />
+          <input className="input" id="ins-website" name="website" type="url" autoComplete="url" spellCheck={false} placeholder="https://…" />
         </div>
       </div>
       <div className="field">

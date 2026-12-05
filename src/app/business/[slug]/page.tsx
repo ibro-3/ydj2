@@ -11,6 +11,7 @@ import {
   getCategoryIdByName,
   getRelatedBusinesses,
 } from "@/lib/data";
+import { formatNumberFr, formatRatingFr } from "@/lib/format";
 
 export const dynamicParams = false;
 
@@ -114,9 +115,9 @@ export default async function BusinessPage({ params }: PageProps) {
             {business.rating !== null ? (
               <ul className="rating-line">
                 <li>
-                  <i className="fi fi-star-filled" aria-hidden="true" style={{ color: "var(--yellow)" }} />{" "}
-                  <b>{business.rating}</b>{" "}
-                  <span className="text-muted">({business.reviewsCount} critiques)</span>
+                  <i className="fi fi-star-filled" aria-hidden="true" style={{ color: "var(--star)" }} />{" "}
+                  <b>{formatRatingFr(business.rating)}</b>{" "}
+                  <span className="text-muted">({formatNumberFr(business.reviewsCount)} critiques)</span>
                 </li>
               </ul>
             ) : null}
@@ -140,9 +141,9 @@ export default async function BusinessPage({ params }: PageProps) {
               <>
                 <div className="review-summary">
                   <div>
-                    <div className="review-score">{business.rating}<span style={{ fontSize: "1.1rem", color: "var(--muted)" }}>/5</span></div>
+                    <div className="review-score">{formatRatingFr(business.rating)}<span style={{ fontSize: "1.1rem", color: "var(--muted)" }}>/5</span></div>
                     <Stars rating={business.rating} size="1.3rem" />
-                    <div className="text-muted">{business.reviewsCount} avis</div>
+                    <div className="text-muted">{formatNumberFr(business.reviewsCount)} avis</div>
                   </div>
                   {business.reviewsCount === 1 ? (
                     <div className="review-bars">
@@ -192,8 +193,8 @@ export default async function BusinessPage({ params }: PageProps) {
                 <h2>{business.name}</h2>
                 {business.rating !== null ? (
                   <div className="text-muted" style={{ fontSize: "0.9rem" }}>
-                    <i className="fi fi-star-filled" aria-hidden="true" style={{ color: "var(--yellow)" }} />{" "}
-                    <b style={{ color: "var(--ink-strong)" }}>{business.rating}</b> ({business.reviewsCount} critiques)
+                    <i className="fi fi-star-filled" aria-hidden="true" style={{ color: "var(--star)" }} />{" "}
+                    <b style={{ color: "var(--ink-strong)" }}>{formatRatingFr(business.rating)}</b> ({formatNumberFr(business.reviewsCount)} critiques)
                   </div>
                 ) : null}
               </div>

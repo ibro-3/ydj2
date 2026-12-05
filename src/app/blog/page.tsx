@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/data";
+import { formatDateFr } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Blog — Actualités & Perspectives | yellowdjibouti",
@@ -44,7 +45,7 @@ export default function BlogPage() {
                 <span>{post.author}</span>
                 <span aria-hidden="true">·</span>
                 <i className="fi fi-calendar-alt" aria-hidden="true" />
-                <span>{post.date}</span>
+                <span>{formatDateFr(post.dateISO || post.date)}</span>
               </div>
             </div>
           </article>
