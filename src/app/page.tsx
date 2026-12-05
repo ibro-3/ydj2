@@ -17,7 +17,6 @@ import {
   getHomeCategories,
   getOtherCategories,
   getRecentBusinesses,
-  getTopDistricts,
 } from "@/lib/data";
 import { formatNumberFr } from "@/lib/format";
 
@@ -42,10 +41,7 @@ export default function HomePage() {
 
   return (
     <>
-      <HomeHero
-        districts={getTopDistricts(12)}
-        stats={{ businesses: businessCount, categories: activeCategoryCount }}
-      />
+      <HomeHero stats={{ businesses: businessCount, categories: activeCategoryCount }} />
 
       <NewsTicker items={tickerItems} />
 

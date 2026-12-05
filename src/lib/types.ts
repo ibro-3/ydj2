@@ -55,5 +55,6 @@ export interface SlimBusiness {
   phone: string | null;
   whatsapp: string | null;
   district: string;
+  region: string;
   categorySlug: string;
 }

@@ -9,6 +9,7 @@ import {
   getDistrictCounts,
   toSlimBusiness,
 } from "@/lib/data";
+import { isRegionName } from "@/lib/regions";
 import type { BusinessSort } from "@/lib/search";
 import { getCategoryGroup } from "@/lib/taxonomy";
 import { SITE_URL } from "@/lib/site";
@@ -27,6 +28,7 @@ interface PageProps {
     category?: string;
     category_id?: string;
     district?: string;
+    region?: string;
     contact?: string;
     sort?: string;
   }>;
@@ -47,6 +49,7 @@ export default async function AnnuairePage({ searchParams }: PageProps) {
   const districts = getDistrictCounts();
   const initialDistrict =
     params.district && districts.some((d) => d.name === params.district) ? params.district : null;
+  const initialRegion = isRegionName(params.region) ? params.region : null;
   const initialContactOnly = params.contact === "1";
   const initialSort: BusinessSort = SORT_VALUES.includes(params.sort as BusinessSort)
     ? (params.sort as BusinessSort)
@@ -72,6 +75,7 @@ export default async function AnnuairePage({ searchParams }: PageProps) {
           initialQuery={initialQuery}
           initialCategoryId={initialCategoryId}
           initialDistrict={initialDistrict}
+          initialRegion={initialRegion}
           initialContactOnly={initialContactOnly}
           initialSort={initialSort}
         />

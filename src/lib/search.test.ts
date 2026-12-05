@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getBusinessRegion } from "./regions";
 import { filterBusinesses, normalizeText } from "./search";
 
 const items = [
@@ -44,8 +45,28 @@ describe("filterBusinesses", () => {
     expect(filterBusinesses(items, { contactOnly: true }).map((i) => i.slug)).toEqual(["sheraton", "echoppe"]);
   });
 
+  it("filters by region", () => {
+    const regional = [
+      { ...items[0], region: "Djibouti" },
+      { ...items[1], region: "Arta" },
+      { ...items[2], region: "Tadjourah" },
+    ];
+    expect(filterBusinesses(regional, { region: "arta" }).map((i) => i.slug)).toEqual(["echoppe"]);
+    expect(filterBusinesses(regional, { region: "Tadjourah" }).map((i) => i.slug)).toEqual(["kinzy"]);
+  });
+
   it("sorts by rating then reviews, and A–Z in French", () => {
     expect(filterBusinesses(items, { sort: "rating" }).map((i) => i.slug)).toEqual(["echoppe", "sheraton", "kinzy"]);
     expect(filterBusinesses(items, { sort: "az" }).map((i) => i.slug)).toEqual(["echoppe", "kinzy", "sheraton"]);
+  });
+});
+
+describe("getBusinessRegion", () => {
+  it("maps addresses to the six regions, including source spellings", () => {
+    expect(getBusinessRegion({ address: "Gadileh Resort, Tadjourah" })).toBe("Tadjourah");
+    expect(getBusinessRegion({ address: "Centre, Dickil" })).toBe("Dikhil");
+    expect(getBusinessRegion({ address: "Rue de Rome, Ali Sabieh" })).toBe("Ali Sabieh");
+    expect(getBusinessRegion({ address: "Plateau du Serpent, Djibouti" })).toBe("Djibouti");
+    expect(getBusinessRegion({ address: "Ambouli", district: "Ambouli" })).toBe("Djibouti");
   });
 });

@@ -13,6 +13,7 @@ interface Searchable {
   address: string;
   categoryId?: number | null;
   district?: string | null;
+  region?: string | null;
   phone?: string | null;
   whatsapp?: string | null;
   rating?: number | null;
@@ -25,6 +26,7 @@ export interface BusinessFilter {
   query?: string;
   categoryId?: number | null;
   district?: string | null;
+  region?: string | null;
   contactOnly?: boolean;
   sort?: BusinessSort;
 }
@@ -38,10 +40,12 @@ export function filterBusinesses<T extends Searchable>(items: readonly T[], filt
   const query = normalizeText(filter.query ?? "");
   const categoryId = filter.categoryId ?? null;
   const district = filter.district ? normalizeText(filter.district) : null;
+  const region = filter.region ? normalizeText(filter.region) : null;
   const contactOnly = filter.contactOnly ?? false;
 
   const result = items.filter((item) => {
     if (categoryId !== null && item.categoryId !== categoryId) return false;
+    if (region !== null && normalizeText(item.region ?? "") !== region) return false;
     if (district !== null && normalizeText(item.district ?? "") !== district) return false;
     if (contactOnly && !item.phone && !item.whatsapp) return false;
     if (!query) return true;

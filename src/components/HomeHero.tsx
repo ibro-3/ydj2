@@ -2,23 +2,64 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import AnimatedNumber from "./AnimatedNumber";
+import { REGIONS } from "@/lib/regions";
 
 const POPULAR_SEARCHES = ["Restaurant", "Hôtel", "Clinique", "Pharmacie", "Banque"];
 
 interface HomeHeroProps {
-  /** Top districts (quartiers) by business count, for the working zone picker. */
-  districts?: { name: string; count: number }[];
   stats?: { businesses: number; categories: number };
 }
 
-export default function HomeHero({ districts = [], stats }: HomeHeroProps) {
+/**
+ * Hero with a region picker in the title. The region word auto-cycles through
+ * the six regions with a slot-roll animation; opening the picker pauses the
+ * cycle and choosing a region pins it (and the search filter) until reload.
+ */
+export default function HomeHero({ stats }: HomeHeroProps) {
   const router = useRouter();
-  const [district, setDistrict] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [pinned, setPinned] = useState(false);
+  const [rollIndex, setRollIndex] = useState(0);
+  const [snapping, setSnapping] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const [cityOpen, setCityOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  // Auto-cycle the displayed region every ~2.8s while unpinned and closed.
+  useEffect(() => {
+    if (pinned || cityOpen || reducedMotion) return;
+    const timer = window.setInterval(() => setRollIndex((i) => i + 1), 2800);
+    return () => window.clearInterval(timer);
+  }, [pinned, cityOpen, reducedMotion]);
+
+  // Seamless loop: after rolling onto the duplicated first word, snap back.
+  useEffect(() => {
+    if (rollIndex !== REGIONS.length) return;
+    const timer = window.setTimeout(() => {
+      setSnapping(true);
+      setRollIndex(0);
+      window.setTimeout(() => setSnapping(false), 60);
+    }, 680);
+    return () => window.clearTimeout(timer);
+  }, [rollIndex]);
+
+  const displayed = pinned ? (selected ?? "Djibouti") : REGIONS[rollIndex % REGIONS.length];
+  const trackIndex = pinned ? REGIONS.indexOf((selected ?? "Djibouti") as (typeof REGIONS)[number]) : rollIndex;
+
+  function selectRegion(region: string | null) {
+    setSelected(region);
+    setPinned(true);
+    setSnapping(false);
+    setRollIndex(region ? REGIONS.indexOf(region as (typeof REGIONS)[number]) : 0);
+    setCityOpen(false);
+  }
 
   // Derived during render (rerender-derived-state-no-effect): mirrors the
   // source site's onfocus/onblur button-text swap without an effect.
@@ -28,7 +69,7 @@ export default function HomeHero({ districts = [], stats }: HomeHeroProps) {
     event.preventDefault();
     const params = new URLSearchParams();
     if (query.trim()) params.set("q", query.trim());
-    if (district) params.set("district", district);
+    if (pinned && selected) params.set("region", selected);
     const qs = params.toString();
     router.push(qs ? `/annuaire?${qs}` : "/annuaire");
   }
@@ -62,36 +103,45 @@ export default function HomeHero({ districts = [], stats }: HomeHeroProps) {
                 className="city-toggle"
                 aria-haspopup="listbox"
                 aria-expanded={cityOpen}
+                aria-label={`Choisir la région, actuellement ${displayed}`}
                 onClick={() => setCityOpen((v) => !v)}
               >
-                <span className="gold-shimmer">{district ?? "Djibouti"}</span>{" "}
+                <span className="sr-only">{displayed}</span>
+                <span className="roll-window" aria-hidden="true">
+                  <span
+                    className={`roll-track${snapping ? " is-snapping" : ""}`}
+                    style={{ transform: `translateY(-${trackIndex * 1.12}em)` }}
+                  >
+                    {[...REGIONS, REGIONS[0]].map((region, i) => (
+                      <span key={`${region}-${i}`} className="roll-word gold-shimmer">
+                        {region}
+                      </span>
+                    ))}
+                  </span>
+                </span>{" "}
                 <i className="fi fi-chevron-down" aria-hidden="true" />
               </button>
               {cityOpen ? (
-                <span className="city-menu" role="listbox" aria-label="Choisir un quartier ou une zone">
+                <span className="city-menu" role="listbox" aria-label="Choisir une région">
                   <button
                     type="button"
                     role="option"
-                    aria-checked={district === null}
-                    onClick={() => {
-                      setDistrict(null);
-                      setCityOpen(false);
-                    }}
+                    aria-checked={pinned && selected === null}
+                    className={pinned && selected === null ? "is-selected" : ""}
+                    onClick={() => selectRegion(null)}
                   >
                     Djibouti (tout)
                   </button>
-                  {districts.map((d) => (
+                  {REGIONS.filter((r) => r !== "Djibouti").map((region) => (
                     <button
-                      key={d.name}
+                      key={region}
                       type="button"
                       role="option"
-                      aria-checked={district === d.name}
-                      onClick={() => {
-                        setDistrict(d.name);
-                        setCityOpen(false);
-                      }}
+                      aria-checked={pinned && selected === region}
+                      className={pinned && selected === region ? "is-selected" : ""}
+                      onClick={() => selectRegion(region)}
                     >
-                      {d.name}
+                      {region}
                     </button>
                   ))}
                 </span>

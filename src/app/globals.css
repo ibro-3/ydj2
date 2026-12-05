@@ -820,6 +820,14 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 .city-menu { z-index: 80; font-size: 0.95rem; width: 240px; max-height: 280px; overflow-y: auto; }
 .city-menu button { font-size: 0.95rem; line-height: 1.35; }
 .hero-bleed .search-pill, .hero-bleed .hero-sub { position: relative; z-index: 1; }
+.city-menu button.is-selected { color: var(--blue); font-weight: 700; background: var(--blue-faded); }
+
+/* Region slot-roll in the hero title */
+.roll-window { display: inline-block; overflow: hidden; height: 1.12em; line-height: 1.12em; vertical-align: bottom; min-width: 4.9em; text-align: left; }
+.roll-track { display: flex; flex-direction: column; transition: transform 0.65s cubic-bezier(0.65, 0, 0.25, 1); }
+.roll-track.is-snapping { transition: none; }
+.roll-word { display: block; height: 1.12em; line-height: 1.12em; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .roll-track { transition: none; } }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 991.98px) {

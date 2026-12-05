@@ -2,6 +2,7 @@ import { cache } from "react";
 import businessesJson from "../data/businesses.json";
 import categoriesJson from "../data/categories.json";
 import postsJson from "../data/posts.json";
+import { getBusinessRegion } from "./regions";
 import { slugifyFr } from "./taxonomy";
 import type { BlogPost, Business, Category, SlimBusiness } from "./types";
 
@@ -99,6 +100,7 @@ export function toSlimBusiness(business: Business): SlimBusiness {
     phone: business.phone,
     whatsapp: business.whatsapp,
     district: getBusinessDistrict(business),
+    region: getBusinessRegion(business),
     categorySlug: slugifyFr(business.category),
   };
 }

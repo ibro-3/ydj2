@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { formatNumberFr, formatRatingFr, telHref, whatsappHref } from "@/lib/format";
 import { filterBusinesses, type BusinessSort } from "@/lib/search";
+import { REGIONS } from "@/lib/regions";
 import { CATEGORY_GROUP_ORDER } from "@/lib/taxonomy";
 import type { SlimBusiness } from "@/lib/types";
 
@@ -29,6 +30,7 @@ interface DirectoryExplorerProps {
   initialQuery?: string;
   initialCategoryId?: number | null;
   initialDistrict?: string | null;
+  initialRegion?: string | null;
   initialContactOnly?: boolean;
   initialSort?: BusinessSort;
 }
@@ -49,12 +51,14 @@ export default function DirectoryExplorer({
   initialQuery = "",
   initialCategoryId = null,
   initialDistrict = null,
+  initialRegion = null,
   initialContactOnly = false,
   initialSort = "relevance",
 }: DirectoryExplorerProps) {
   const [query, setQuery] = useState(initialQuery);
   const [categoryId, setCategoryId] = useState<number | null>(initialCategoryId);
   const [district, setDistrict] = useState<string | null>(initialDistrict);
+  const [region, setRegion] = useState<string | null>(initialRegion);
   const [contactOnly, setContactOnly] = useState(initialContactOnly);
   const [sort, setSort] = useState<BusinessSort>(initialSort);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -63,13 +67,14 @@ export default function DirectoryExplorer({
   // "adjust state during render" pattern for prop changes.
   const router = useRouter();
   const pathname = usePathname();
-  const initialKey = `${initialQuery}|${initialCategoryId}|${initialDistrict}|${initialContactOnly}|${initialSort}`;
+  const initialKey = `${initialQuery}|${initialCategoryId}|${initialDistrict}|${initialRegion}|${initialContactOnly}|${initialSort}`;
   const [prevInitialKey, setPrevInitialKey] = useState(initialKey);
   if (initialKey !== prevInitialKey) {
     setPrevInitialKey(initialKey);
     setQuery(initialQuery);
     setCategoryId(initialCategoryId);
     setDistrict(initialDistrict);
+    setRegion(initialRegion);
     setContactOnly(initialContactOnly);
     setSort(initialSort);
     setVisibleCount(PAGE_SIZE);
@@ -82,6 +87,7 @@ export default function DirectoryExplorer({
       if (query.trim()) params.set("q", query.trim());
       if (categoryId !== null) params.set("category", String(categoryId));
       if (district) params.set("district", district);
+      if (region) params.set("region", region);
       if (contactOnly) params.set("contact", "1");
       if (sort !== "relevance") params.set("sort", sort);
       const qs = params.toString();
@@ -91,15 +97,15 @@ export default function DirectoryExplorer({
       }
     }, 350);
     return () => window.clearTimeout(timer);
-  }, [query, categoryId, district, contactOnly, sort, pathname, router]);
+  }, [query, categoryId, district, region, contactOnly, sort, pathname, router]);
 
   const filtered = useMemo(
-    () => filterBusinesses(businesses, { query, categoryId, district, contactOnly, sort }),
-    [businesses, query, categoryId, district, contactOnly, sort],
+    () => filterBusinesses(businesses, { query, categoryId, district, region, contactOnly, sort }),
+    [businesses, query, categoryId, district, region, contactOnly, sort],
   );
   const visible = filtered.slice(0, visibleCount);
 
-  const hasActiveFilters = query.trim() !== "" || categoryId !== null || district !== null || contactOnly || sort !== "relevance";
+  const hasActiveFilters = query.trim() !== "" || categoryId !== null || district !== null || region !== null || contactOnly || sort !== "relevance";
 
   const groupedCategories = useMemo(
     () =>
@@ -122,6 +128,7 @@ export default function DirectoryExplorer({
     setQuery("");
     setCategoryId(null);
     setDistrict(null);
+    setRegion(null);
     setContactOnly(false);
     setSort("relevance");
     resetVisible();
@@ -193,6 +200,25 @@ export default function DirectoryExplorer({
       <div className="dir-toolbar">
         <div className="dir-toolbar-row">
           <div className="field">
+            <label htmlFor="dir-region">Région</label>
+            <select
+              id="dir-region"
+              className="input"
+              value={region ?? ""}
+              onChange={(e) => {
+                setRegion(e.target.value === "" ? null : e.target.value);
+                resetVisible();
+              }}
+            >
+              <option value="">Toutes les régions</option>
+              {REGIONS.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
             <label htmlFor="dir-district">Quartier / zone</label>
             <select
               id="dir-district"
@@ -250,6 +276,7 @@ export default function DirectoryExplorer({
 
       <p className="dir-count" aria-live="polite">
         {formatNumberFr(filtered.length)} Entreprises
+        {region ? <span className="text-muted"> · Région : {region}</span> : null}
         {district ? <span className="text-muted"> · {district}</span> : null}
       </p>
 
