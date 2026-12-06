@@ -223,7 +223,7 @@ export default async function BusinessPage({ params }: PageProps) {
             ) : (
               <p className="text-muted">Aucun avis pour le moment. Soyez le premier à laisser un avis !</p>
             )}
-            <ReviewForm businessName={business.name} />
+            <ReviewForm businessName={business.name} slug={business.slug} />
           </section>
 
           {related.length > 0 ? (

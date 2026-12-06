@@ -7,6 +7,15 @@ export default function ContactForm() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const fd = new FormData(event.currentTarget);
+    const subject = String(fd.get("subject") ?? "").trim() || "Message depuis Yellow Djibouti";
+    const lines = [
+      `Nom : ${fd.get("name") ?? ""}`,
+      `Email : ${fd.get("email") ?? ""}`,
+      "",
+      String(fd.get("message") ?? ""),
+    ];
+    window.location.href = `mailto:support@yellowdjibouti.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     setSent(true);
     event.currentTarget.reset();
   }
@@ -14,7 +23,7 @@ export default function ContactForm() {
   if (sent) {
     return (
       <div className="alert-success" role="status">
-        Merci ! Votre message a bien été envoyé. Nous vous répondrons très prochainement.
+        Merci ! Votre messagerie va s&apos;ouvrir avec votre message pré-rempli adressé à support@yellowdjibouti.com — il ne reste qu&apos;à l&apos;envoyer.
       </div>
     );
   }

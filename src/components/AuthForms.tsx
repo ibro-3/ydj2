@@ -5,19 +5,10 @@ import type { Category } from "@/lib/types";
 import type { Plan as PlanInfo } from "@/lib/plans";
 
 export function LoginForm() {
-  const [sent, setSent] = useState(false);
-
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSent(true);
-  }
-
-  if (sent) {
-    return (
-      <div className="alert-success" role="status">
-        Formulaire de démonstration : la connexion reste gérée par le backend actuel de yellowdjibouti.com.
-      </div>
-    );
+    // Authentication is handled by the live yellowdjibouti.com backend.
+    window.location.href = "https://yellowdjibouti.com/loginpage/";
   }
 
   return (
@@ -47,6 +38,20 @@ export function InscriptionForm({ plan, categories }: InscriptionFormProps) {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const fd = new FormData(event.currentTarget);
+    const lines = [
+      `Forfait : ${plan.name} — ${plan.price} ${plan.period}`,
+      `Entreprise : ${fd.get("business_name") ?? ""}`,
+      `Catégorie : ${fd.get("category_id") ?? ""}`,
+      `Téléphone (WhatsApp) : ${fd.get("phone") ?? ""}`,
+      `Email : ${fd.get("email") ?? ""}`,
+      `Site web : ${fd.get("website") ?? ""}`,
+      `Adresse : ${fd.get("address") ?? ""}`,
+      "",
+      `Description : ${fd.get("description") ?? ""}`,
+    ];
+    const subject = `Inscription ${plan.name} — ${fd.get("business_name") ?? ""}`;
+    window.location.href = `mailto:support@yellowdjibouti.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     setSent(true);
     event.currentTarget.reset();
   }
@@ -54,8 +59,7 @@ export function InscriptionForm({ plan, categories }: InscriptionFormProps) {
   if (sent) {
     return (
       <div className="alert-success" role="status">
-        Merci ! Votre demande d&apos;inscription au forfait « {plan.name} » a bien été reçue. Notre équipe vous contactera
-        pour finaliser l&apos;inscription et le paiement (Cash, WAFI ou Dmoney).
+        Merci ! Votre messagerie va s&apos;ouvrir avec votre demande d&apos;inscription au forfait « {plan.name} » pré-remplie — il ne reste qu&apos;à l&apos;envoyer pour finaliser (paiement : Cash, WAFI ou Dmoney).
       </div>
     );
   }
