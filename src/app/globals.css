@@ -509,6 +509,9 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 .btn-outline-blue:hover { background: var(--surface); color: var(--blue); box-shadow: var(--neu-in); }
 .btn-outline-yellow { background: var(--surface); box-shadow: var(--shadow-sm); border-color: transparent; color: #7a5b00; }
 .btn-outline-yellow:hover { background: var(--yellow); color: #000; box-shadow: 0 5px 12px rgba(20, 24, 35, 0.18); }
+.btn-neu { background: var(--surface); box-shadow: var(--shadow-sm); border-color: transparent; color: var(--brand-blue); }
+.btn-neu:hover { background: var(--yellow); color: #000; box-shadow: 0 5px 12px rgba(20, 24, 35, 0.18); }
+.btn-neu:active { box-shadow: var(--neu-in); }
 [data-theme="dark"] .btn-outline-yellow { color: #ffc84d; }
 [data-theme="dark"] .btn-outline-yellow:hover { color: #000; }
 

@@ -327,14 +327,10 @@ export default function DirectoryExplorer({
                         <i className="fi fi-map-pin" aria-hidden="true" />
                         <span className="truncate" style={{ maxWidth: 340 }}>{business.district}</span>
                       </span>
-                      {business.rating !== null && business.reviewsCount >= 3 ? (
-                        <span className="meta-item biz-row-rating">
-                          <i className="fi fi-star-filled" aria-hidden="true" /> {formatRatingFr(business.rating)}
-                          <span className="text-muted">({formatNumberFr(business.reviewsCount)} avis)</span>
-                        </span>
-                      ) : business.reviewsCount > 0 ? (
-                        <span className="meta-item text-muted">{formatNumberFr(business.reviewsCount)} avis</span>
-                      ) : null}
+                      <span className="meta-item biz-row-rating">
+                        <i className="fi fi-star-filled" aria-hidden="true" /> {formatRatingFr(business.rating ?? 0)}
+                        <span className="text-muted">({formatNumberFr(business.reviewsCount)} avis)</span>
+                      </span>
                     </div>
                     <div className="biz-actions">
                       {phone ? (
@@ -347,7 +343,7 @@ export default function DirectoryExplorer({
                           <i className="fi fi-whatsapp" aria-hidden="true" />
                         </a>
                       ) : null}
-                      <Link className="btn btn-outline-yellow btn-sm" href={`/business/${business.slug}`}>
+                      <Link className="btn btn-neu btn-sm" href={`/business/${business.slug}`}>
                         Voir la fiche <i className="fi fi-arrow-long-right" aria-hidden="true" />
                       </Link>
                     </div>

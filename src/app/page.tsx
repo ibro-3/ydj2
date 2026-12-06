@@ -16,6 +16,7 @@ import {
   getOtherCategories,
   getRecentBusinesses,
 } from "@/lib/data";
+import { formatNumberFr, formatRatingFr } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Moteur de recherche local pour entreprises et services à Djibouti | yellowdjibouti",
@@ -123,6 +124,13 @@ export default function HomePage() {
                       <div className="recent-addr">
                         <i className="fi fi-map-pin" aria-hidden="true" />
                         <span className="truncate">{business.address}</span>
+                      </div>
+                      <div className="recent-addr">
+                        <i className="fi fi-star-filled" aria-hidden="true" style={{ color: "var(--star)" }} />
+                        <span>
+                          {formatRatingFr(business.rating ?? 0)}{" "}
+                          <span className="text-muted">({formatNumberFr(business.reviewsCount)} avis)</span>
+                        </span>
                       </div>
                     </div>
                   </article>
