@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import AnimatedNumber from "./AnimatedNumber";
 import { REGIONS } from "@/lib/regions";
 
 const POPULAR_SEARCHES = ["Restaurant", "Hôtel", "Clinique", "Pharmacie", "Banque"];
@@ -181,22 +180,6 @@ export default function HomeHero({ stats }: HomeHeroProps) {
             ))}
           </div>
 
-          {stats ? (
-            <div className="hero-stats anim-in" style={{ animationDelay: ".75s" }}>
-              <div className="hero-stat">
-                <strong><AnimatedNumber value={stats.businesses} /></strong>
-                <span>entreprises référencées</span>
-              </div>
-              <div className="hero-stat">
-                <strong><AnimatedNumber value={stats.categories} /></strong>
-                <span>catégories actives</span>
-              </div>
-              <div className="hero-stat">
-                <strong>Contact direct</strong>
-                <span>WhatsApp, téléphone &amp; email</span>
-              </div>
-            </div>
-          ) : null}
         </div>
 
         <div className="hero-chip hero-chip-1" aria-hidden="true">

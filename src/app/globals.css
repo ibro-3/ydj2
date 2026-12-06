@@ -666,7 +666,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 .hero-photo { position: absolute; top: 0; bottom: 0; right: 0; width: 62%; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
 .hero-photo img { object-fit: cover; }
 .hero-gradient { position: absolute; inset: 0; background: linear-gradient(to right, rgba(20, 13, 2, 0.97) 0%, rgba(20, 13, 2, 0.86) 36%, rgba(20, 13, 2, 0.45) 64%, rgba(20, 13, 2, 0.12) 100%); }
-.hero-bleed-inner { position: relative; padding: 4rem 0 6.5rem; }
+.hero-bleed-inner { position: relative; padding: 3rem 0 3.5rem; }
 .hero-copy-bleed { max-width: 660px; }
 .hero-eyebrow { color: #ffd666; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem; font-weight: 800; margin-bottom: 1rem; }
 .hero-bleed .hero-title { color: #fff; font-size: clamp(2rem, 4.2vw, 3.1rem); }
@@ -675,9 +675,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 .hero-bleed .popular-searches .popular-label { color: rgba(255, 255, 255, 0.75); }
 .hero-bleed .popular-searches a { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.32); color: #fff; box-shadow: none; }
 .hero-bleed .popular-searches a:hover { background: var(--yellow); border-color: var(--yellow); color: #000; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 1rem 2.8rem; border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 1.5rem; margin-top: 2.4rem; }
-.hero-stat strong { display: block; font-size: 1.65rem; color: #fff; font-variant-numeric: tabular-nums; }
-.hero-stat span { color: rgba(255, 255, 255, 0.74); font-size: 0.85rem; }
 .hero-chip {
   position: absolute; display: flex; align-items: center; gap: 0.55rem; pointer-events: none;
   background: rgba(23, 16, 4, 0.78); border: 1px solid rgba(255, 255, 255, 0.28); color: #fff;
@@ -695,7 +692,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
   .hero-photo { left: 0; right: 0; width: auto; clip-path: none; }
   .hero-gradient { background: linear-gradient(to bottom, rgba(20, 13, 2, 0.92) 0%, rgba(20, 13, 2, 0.78) 55%, rgba(20, 13, 2, 0.62) 100%); }
   .hero-chip { display: none; }
-  .hero-bleed-inner { padding: 3rem 0 5.5rem; }
+  .hero-bleed-inner { padding: 2.5rem 0 3rem; }
 }
 
 @keyframes fadeInUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
