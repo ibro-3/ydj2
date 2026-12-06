@@ -312,7 +312,6 @@ export default function DirectoryExplorer({
                     <h2 className="biz-row-title truncate">
                       <Link href={`/business/${business.slug}`}>{business.name}</Link>
                     </h2>
-                    <p className="biz-row-desc clamp-2">{business.descriptionExcerpt}</p>
                     <div className="biz-row-meta">
                       <span className="meta-item">
                         <i className="fi fi-cash" aria-hidden="true" />
@@ -335,13 +334,13 @@ export default function DirectoryExplorer({
                     </div>
                     <div className="biz-actions">
                       {phone ? (
-                        <a className="btn btn-outline-blue btn-sm" href={phone}>
-                          <i className="fi fi-phone" aria-hidden="true" /> Appeler
+                        <a className="btn btn-outline-blue btn-sm biz-icon-btn" href={phone} aria-label={`Appeler ${business.name}`}>
+                          <i className="fi fi-phone" aria-hidden="true" />
                         </a>
                       ) : null}
                       {whatsapp ? (
-                        <a className="btn btn-green btn-sm" href={whatsapp} target="_blank" rel="noopener noreferrer">
-                          <i className="fi fi-whatsapp" aria-hidden="true" /> WhatsApp
+                        <a className="btn btn-green btn-sm biz-icon-btn" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${business.name}`}>
+                          <i className="fi fi-whatsapp" aria-hidden="true" />
                         </a>
                       ) : null}
                       <Link className="btn btn-outline-yellow btn-sm" href={`/business/${business.slug}`}>
