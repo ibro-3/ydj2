@@ -45,6 +45,8 @@
   --surface: #23242b;
   --surface-raised: #2b2d36;
   --primary: #5eead4;
+  --brand-blue: #8ab8ff;
+  --brand-blue-dark: #b3d1ff;
   --blue-dark: #99f6e4;
   --blue-faded: #173b38;
   --ink: #edeff5;
@@ -236,14 +238,15 @@ button { font: inherit; cursor: pointer; }
 }
 .biz-card-media { position: relative; height: 96px; background: #fff; }
 .biz-card-media img { object-fit: contain; padding: 0.6rem; }
-.biz-card-body { padding: 0.8rem; flex: 1; }
+.biz-card-body { padding: 0.8rem; flex: 1; display: flex; flex-direction: column; }
 .biz-card-title { font-size: 0.98rem; margin: 0 0 0.35rem; }
 .biz-card-title a { color: var(--ink-strong); text-decoration: none; }
 .biz-card-title a:hover { color: var(--brand-blue); }
-.biz-card-meta { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); font-size: 0.85rem; min-width: 0; }
-.biz-card-meta .truncate { min-width: 0; }
+.biz-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.4rem; color: var(--muted); font-size: 0.85rem; min-width: 0; margin-bottom: 0.6rem; }
+.biz-card-loc { display: inline-flex; align-items: center; gap: 0.4rem; flex: 1 1 100%; min-width: 0; }
+.biz-card-loc .truncate { min-width: 0; }
 .biz-card-meta .fi-map-pin { color: var(--brand-blue); flex: none; }
-.biz-card-cta { position: relative; z-index: 1; margin-top: 0.6rem; }
+.biz-card-cta { position: relative; z-index: 1; margin-top: auto; align-self: flex-start; }
 
 /* ---------- CTA + recent ---------- */
 .cta-card {

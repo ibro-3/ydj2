@@ -26,11 +26,12 @@ export default function BusinessCard({ business }: { business: Business }) {
               <span>
                 {formatRatingFr(business.rating ?? 0)} ({formatNumberFr(business.reviewsCount)} avis)
               </span>
-              <span aria-hidden="true">·</span>
             </>
           ) : null}
-          <i className="fi fi-map-pin" aria-hidden="true" />
-          <span className="truncate">{getBusinessDistrict(business)}</span>
+          <span className="biz-card-loc">
+            <i className="fi fi-map-pin" aria-hidden="true" />
+            <span className="truncate">{getBusinessDistrict(business)}</span>
+          </span>
         </div>
         <Link href={`/business/${business.slug}`} className="btn btn-yellow btn-sm biz-card-cta">
           <i className="fi fi-eye" aria-hidden="true" /> Consulter
