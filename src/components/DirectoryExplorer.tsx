@@ -305,8 +305,12 @@ export default function DirectoryExplorer({
                 <article className="biz-row" key={business.slug}>
                   <Link href={`/business/${business.slug}`} className="biz-row-media" aria-label={business.name}>
                     {business.image ? (
-                      <Image src={business.image} alt={business.name} fill sizes="(min-width: 768px) 210px, 100vw" />
-                    ) : null}
+                      <Image src={business.image} alt={business.name} fill sizes="(min-width: 768px) 112px, 100vw" />
+                    ) : (
+                      <span className="biz-media-placeholder" aria-hidden="true">
+                        <i className="fi fi-building" />
+                      </span>
+                    )}
                   </Link>
                   <div className="biz-row-body">
                     <h2 className="biz-row-title truncate">

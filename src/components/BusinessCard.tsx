@@ -13,7 +13,11 @@ export default function BusinessCard({ business }: { business: Business }) {
       <div className="biz-card-media">
         {business.image ? (
           <Image src={business.image} alt={business.name} fill sizes="(min-width: 1024px) 232px, 80vw" />
-        ) : null}
+        ) : (
+          <span className="biz-media-placeholder" aria-hidden="true">
+            <i className="fi fi-building" />
+          </span>
+        )}
       </div>
       <div className="biz-card-body">
         <h3 className="biz-card-title truncate">
