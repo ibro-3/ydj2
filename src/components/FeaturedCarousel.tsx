@@ -91,7 +91,7 @@ export default function FeaturedCarousel({ children }: { children: ReactNode }) 
 
   function stepSize(el: HTMLDivElement): number {
     const card = el.querySelector<HTMLElement>(":scope > div > :first-child");
-    return card ? card.offsetWidth + 20 : 305;
+    return card ? card.offsetWidth + 20 : 252;
   }
 
   function scrollByStep(direction: 1 | -1) {

@@ -12,29 +12,27 @@ export default function BusinessCard({ business }: { business: Business }) {
     <article className="biz-card">
       <div className="biz-card-media">
         {business.image ? (
-          <Image src={business.image} alt={business.name} fill sizes="(min-width: 1024px) 285px, 80vw" />
+          <Image src={business.image} alt={business.name} fill sizes="(min-width: 1024px) 232px, 80vw" />
         ) : null}
       </div>
       <div className="biz-card-body">
-        <span className="badge-cat">{business.category}</span>
-        <h3 className="biz-card-title clamp-2">
+        <h3 className="biz-card-title truncate">
           <Link href={`/business/${business.slug}`}>{business.name}</Link>
         </h3>
-        {showRating ? (
-          <div className="biz-card-rating">
-            <Stars rating={business.rating ?? 0} size="0.85rem" />
-            <span>
-              {formatRatingFr(business.rating ?? 0)} ({formatNumberFr(business.reviewsCount)} avis)
-            </span>
-          </div>
-        ) : null}
-        <div className="biz-address">
+        <div className="biz-card-meta">
+          {showRating ? (
+            <>
+              <Stars rating={business.rating ?? 0} size="0.85rem" />
+              <span>
+                {formatRatingFr(business.rating ?? 0)} ({formatNumberFr(business.reviewsCount)} avis)
+              </span>
+              <span aria-hidden="true">·</span>
+            </>
+          ) : null}
           <i className="fi fi-map-pin" aria-hidden="true" />
           <span className="truncate">{getBusinessDistrict(business)}</span>
         </div>
-      </div>
-      <div className="biz-card-footer">
-        <Link href={`/business/${business.slug}`} className="btn btn-outline-yellow">
+        <Link href={`/business/${business.slug}`} className="btn btn-yellow btn-sm biz-card-cta">
           <i className="fi fi-eye" aria-hidden="true" /> Consulter
         </Link>
       </div>
