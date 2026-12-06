@@ -739,28 +739,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 .anim-in { animation: fadeInUp 0.8s ease both; }
 .anim-down { animation-name: fadeInDown; }
 
-/* Ticker band */
-.ticker-band { background: var(--primary-fill, #006666); color: #fff; display: flex; align-items: stretch; overflow: hidden; min-height: 44px; }
-.ticker-label {
-  background: var(--yellow); color: #000; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em;
-  padding: 0.6rem 1.4rem 0.6rem 1.1rem; display: flex; align-items: center; gap: 0.45rem; flex: none; z-index: 2;
-  clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%);
-}
-.ticker-viewport { overflow: hidden; flex: 1; display: flex; align-items: center; min-width: 0; }
-.ticker-track { display: flex; width: max-content; animation: tickerMove 30s linear infinite; will-change: transform; }
-.ticker-group { display: flex; gap: 3rem; padding-right: 3rem; align-items: center; }
-.ticker-item { display: inline-flex; align-items: center; gap: 0.6rem; color: #fff; font-size: 0.9rem; white-space: nowrap; }
-.ticker-item::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--yellow-bright); flex: none; }
-.ticker-track.is-paused { animation-play-state: paused; }
-.ticker-band:hover .ticker-track, .ticker-band:focus-within .ticker-track { animation-play-state: paused; }
-.ticker-pause {
-  margin: 0.35rem 0.6rem; align-self: center; width: 44px; height: 44px; border-radius: 50%; flex: none;
-  border: 1px solid rgba(255, 255, 255, 0.35); background: transparent; color: #fff;
-  display: flex; align-items: center; justify-content: center;
-}
-.ticker-pause svg { width: 16px; height: 16px; }
-@keyframes tickerMove { to { transform: translateX(-50%); } }
-
 /* Info carousel */
 .info-carousel { position: relative; background: #171410; color: #fff; overflow: hidden; }
 .info-viewport { overflow: hidden; }
@@ -826,8 +804,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 @media (prefers-reduced-motion: reduce) {
   .anim-in, .hero-sheen, .hero-chip, .gold-shimmer, .header-sweep { animation: none !important; }
   .gold-shimmer { -webkit-text-fill-color: currentColor; }
-  .ticker-track { animation: none !important; }
-  .ticker-viewport { overflow-x: auto; }
   .info-progress { display: none; }
   .info-slide-icon-inner::before { animation: none !important; }
   .info-track { transition: none; }

@@ -5,20 +5,17 @@ import BusinessCard from "@/components/BusinessCard";
 import FeaturedCarousel from "@/components/FeaturedCarousel";
 import HomeHero from "@/components/HomeHero";
 import InfoCarousel from "@/components/InfoCarousel";
-import NewsTicker from "@/components/NewsTicker";
 import PlusCategories from "@/components/PlusCategories";
 import Reveal from "@/components/Reveal";
 import {
   getActiveCategories,
   getAllBusinesses,
-  getBusinessDistrict,
   getCategorySlug,
   getFeaturedBusinesses,
   getHomeCategories,
   getOtherCategories,
   getRecentBusinesses,
 } from "@/lib/data";
-import { formatNumberFr } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Moteur de recherche local pour entreprises et services à Djibouti | yellowdjibouti",
@@ -33,17 +30,9 @@ export default function HomePage() {
   const businessCount = getAllBusinesses().length;
   const activeCategoryCount = getActiveCategories().length;
 
-  const tickerItems = [
-    `${formatNumberFr(businessCount)} entreprises référencées à Djibouti`,
-    ...recent.map((b) => `Nouvelle inscription : ${b.name} — ${getBusinessDistrict(b)}`),
-    "Ajoutez gratuitement votre entreprise sur Yellow Djibouti",
-  ];
-
   return (
     <>
       <HomeHero stats={{ businesses: businessCount, categories: activeCategoryCount }} />
-
-      <NewsTicker items={tickerItems} />
 
       {/* Categories */}
       <section className="container section" aria-label="Catégories populaires">
