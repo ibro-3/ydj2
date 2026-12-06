@@ -87,8 +87,6 @@ export default function HomeHero({ stats }: HomeHeroProps) {
           />
         </div>
         <div className="hero-gradient" />
-        <div className="hero-sheen" />
-        <div className="hero-sheen hero-sheen-2" />
       </div>
 
       <div className="container hero-bleed-inner">
@@ -113,7 +111,7 @@ export default function HomeHero({ stats }: HomeHeroProps) {
                     style={{ transform: `translateY(-${trackIndex * 1.12}em)` }}
                   >
                     {[...REGIONS, REGIONS[0]].map((region, i) => (
-                      <span key={`${region}-${i}`} className="roll-word gold-shimmer">
+                      <span key={`${region}-${i}`} className="roll-word">
                         {region}
                       </span>
                     ))}

@@ -19,7 +19,6 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <div className="header-sweep" aria-hidden="true" />
 
       <div className="container header-inner">
         <Link href="/" className="brand-logo" aria-label="Yellow Djibouti — Accueil" onClick={close}>
