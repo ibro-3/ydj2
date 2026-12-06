@@ -8,8 +8,8 @@
   /* Neumorphic variant tokens (feat/neumorphism-dark-mode).
      Brand yellow stays the filled-CTA color; --primary is the interactive
      teal from the neumorphism system. --blue kept as a legacy alias. */
-  --surface: #e7e5e4;
-  --surface-raised: #efebe7;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
   --primary: #006666;
   --blue: var(--primary);
   --blue-dark: #004d4d;
@@ -17,21 +17,23 @@
   --yellow: #e6a700;
   --yellow-dark: #cc9500;
   --yellow-bright: #fdb813;
+  --brand-blue: #004289;
+  --brand-blue-dark: #00305b;
   --yellow-pale: #f6ebc8;
   --ink: #1e2938;
   --ink-strong: #14202e;
   --muted: #4b5563;
-  --border: #d3ccc4;
-  --bg-soft: #ded9d3;
+  --border: #e5e7eb;
+  --bg-soft: #f4f4f2;
   --green: #067647;
   --star: #c77400;
   --badge-bg: #fff3cd;
   --badge-text: #856404;
-  --header-bg: rgba(231, 229, 228, 0.94);
+  --header-bg: rgba(255, 255, 255, 0.97);
   --footer-bg: #1d1f26;
   --accent-card-bg: #fdeee6;
   --neu-light: #ffffff;
-  --neu-dark: rgba(163, 152, 150, 0.48);
+  --neu-dark: rgba(0, 0, 0, 0.10);
   --shadow-sm: -6px -6px 12px var(--neu-light), 6px 6px 12px var(--neu-dark);
   --neu-in: inset -4px -4px 9px rgba(255, 255, 255, 0.8), inset 4px 4px 9px var(--neu-dark);
   --radius: 1.125rem;
@@ -569,7 +571,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 }
 
 /* Ported directory/SEO components, neumorphic styling */
-:root { --border-strong: #71665a; }
+:root { --border-strong: #9aa3ad; }
 :root[data-theme="dark"] { --border-strong: #a68f5f; }
 
 .dir-toolbar {
