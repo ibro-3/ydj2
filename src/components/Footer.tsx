@@ -24,6 +24,46 @@ export default function Footer() {
             </a>
           </div>
         </div>
+
+        <div className="footer-bottom">
+          <div className="footer-bottom-row">
+            <p>
+              <span>© Tous les droits réservés.</span>{" "}
+              <Link className="owner" href="/business/opentek-sarl">
+                Opentek Sarl
+              </Link>
+            </p>
+            <div className="social-row">
+              <a
+                className="social-btn"
+                href="https://www.linkedin.com/company/yellowdjibouti/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Suivez-nous sur LinkedIn"
+              >
+                <i className="fi fi-linkedin" aria-hidden="true" />
+              </a>
+              <a
+                className="social-btn"
+                href="https://www.facebook.com/profile.php?id=61564656153070&mibextid=ZbWKwL"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Suivez-nous sur Facebook"
+              >
+                <i className="fi fi-facebook" aria-hidden="true" />
+              </a>
+              <a
+                className="social-btn"
+                href="https://x.com/yellowdjibouti"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Suivez-nous sur X (Twitter)"
+              >
+                <i className="fi fi-twitter" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </footer>
   );
