@@ -38,7 +38,7 @@ export default function HomePage() {
       <section className="container section" aria-label="Catégories populaires">
         <Reveal>
           <div className="section-head-center">
-            <p className="section-eyebrow">Parcourir l&apos;annuaire</p>
+            <p className="section-eyebrow">Parcourir le moteur de recherche</p>
             <h2>Catégories populaires</h2>
             <p className="section-sub">
               Restaurants, hôtels, cliniques, banques et services B2B — trouvez une entreprise de confiance, par catégorie.

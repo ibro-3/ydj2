@@ -31,7 +31,7 @@ export const PLANS: Plan[] = [
     icon: "/assets/pricing/icon-1.svg",
     photos: 5,
     cta: "Choisir le plan",
-    visibility: "Fiche complète dans l'annuaire",
+    visibility: "Fiche complète dans le moteur de recherche",
   },
   {
     id: 2,

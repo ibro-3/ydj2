@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   description:
     "Yellow Djibouti, le moteur de recherche local pour Restaurants, Hôtels, Immobilier, Santé, Éducation, Services B2B et plus. Trouvez adresses, avis, notes, photos et cartes des entreprises près de chez vous et bien plus encore !",
   keywords:
-    "recherche entreprises Djibouti, restaurants Djibouti, hôtels Djibouti, immobilier Djibouti, services Djibouti, annuaire entreprises, avis entreprises, yellow pages Djibouti",
+    "recherche entreprises Djibouti, restaurants Djibouti, hôtels Djibouti, immobilier Djibouti, services Djibouti, moteur de recherche entreprises, avis entreprises, yellow pages Djibouti",
   authors: [{ name: "Opentek" }],
   verification: { google: "zpaUsWgFD_vF4uijsqwvBW3-YlYt0O1BEIk-HMER97g" },
   icons: {

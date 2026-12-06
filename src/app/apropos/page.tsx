@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "A Propos | yellowdjibouti",
-  description: "Yellow Djibouti est une plateforme annuaire B2B et B2C pour les entreprises et les services professionnels à Djibouti.",
+  description: "Yellow Djibouti est une plateforme de recherche B2B et B2C pour les entreprises et les services professionnels à Djibouti.",
 };
 
 const VALUES = [
@@ -21,7 +21,7 @@ const VALUES = [
   {
     icon: "fi fi-security",
     title: "Confiance",
-    text: "Chaque organisation est vérifiée à 100% avant d'être répertoriée dans notre annuaire.",
+    text: "Chaque organisation est vérifiée à 100% avant d'être répertoriée dans notre moteur de recherche.",
   },
   {
     icon: "fi fi-code",
@@ -44,7 +44,7 @@ export default function AproposPage() {
       <div className="page-hero">
         <h1>Explorez les entreprises et services à Djibouti</h1>
         <p style={{ maxWidth: 760, marginInline: "auto" }}>
-          Yellow Djibouti est une plateforme annuaire B2B et B2C pour les entreprises et les services
+          Yellow Djibouti est une plateforme de recherche B2B et B2C pour les entreprises et les services
           professionnels à Djibouti.
         </p>
       </div>
@@ -70,7 +70,7 @@ export default function AproposPage() {
       <div className="about-grid">
         <Image
           src="/assets/about/01.jpg"
-          alt="Yellow Djibouti — annuaire des entreprises"
+          alt="Yellow Djibouti — moteur de recherche des entreprises"
           width={800}
           height={800}
           style={{ width: "100%", height: "auto" }}
@@ -87,7 +87,7 @@ export default function AproposPage() {
             ))}
           </ul>
           <Link href="/annuaire" className="btn btn-blue btn-lg">
-            Voir l&apos;annuaire
+            Voir le moteur de recherche
           </Link>
         </div>
       </div>

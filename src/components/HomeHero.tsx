@@ -91,7 +91,7 @@ export default function HomeHero({ stats }: HomeHeroProps) {
 
       <div className="container hero-bleed-inner">
         <div className="hero-copy-bleed">
-          <p className="hero-eyebrow anim-in anim-down">Annuaire local · Djibouti</p>
+          <p className="hero-eyebrow anim-in anim-down">Moteur de recherche local · Djibouti</p>
 
           <h1 className="hero-title anim-in" style={{ animationDelay: ".15s" }}>
             Trouvez une entreprise de confiance à{" "}

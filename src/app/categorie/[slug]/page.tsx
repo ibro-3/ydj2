@@ -60,7 +60,7 @@ export default async function CategoryPage({ params }: PageProps) {
             <Link href="/">Accueil</Link>
           </li>
           <li>
-            <Link href="/annuaire">Annuaire</Link>
+            <Link href="/annuaire">Moteur de recherche</Link>
           </li>
           <li aria-current="page">{category.name}</li>
         </ol>

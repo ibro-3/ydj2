@@ -15,7 +15,7 @@ import { getCategoryGroup } from "@/lib/taxonomy";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Annuaire des entreprises à Djibouti | yellowdjibouti",
+  title: "Moteur de recherche d'entreprises à Djibouti | yellowdjibouti",
   description:
     "Trouvez une entreprise à Djibouti : hôtels, restaurants, cliniques, banques, services B2B et plus. Adresses, avis, photos et coordonnées directes.",
   alternates: { canonical: `${SITE_URL}/annuaire` },

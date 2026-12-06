@@ -121,10 +121,10 @@ export default function TarifPage() {
         <h2>Decouvrez yellowdjibouti ici</h2>
         <p style={{ maxWidth: 640, marginInline: "auto" }}>
           Vous recherchez un moyen simple et efficace de vous faire connaître et de développer votre activité ?
-          Ne cherchez plus, l&apos;Annuaire 2.0 est fait pour vous !
+          Ne cherchez plus, le Moteur de recherche 2.0 est fait pour vous !
         </p>
         <Link href="/annuaire" className="btn btn-blue btn-lg">
-          Voir l&apos;annuaire
+          Voir le moteur de recherche
         </Link>
       </div>
     </div>
