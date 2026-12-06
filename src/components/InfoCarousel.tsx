@@ -28,7 +28,7 @@ const SLIDES: Slide[] = [
     title: "Choisissez votre forfait",
     text: "Basique gratuit à vie, Business en tête des résultats, En Vedette sur la page d'accueil. Les forfaits supérieurs sont plus visibles et génèrent plus de trafic.",
     icon: "fi fi-cash",
-    gradient: "linear-gradient(135deg,#004d4d,#008080)",
+    gradient: "linear-gradient(135deg,#00305b,#004289)",
     ctaLabel: "Voir les tarifs",
     ctaHref: "/tarif",
   },

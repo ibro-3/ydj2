@@ -10,10 +10,10 @@
      teal from the neumorphism system. --blue kept as a legacy alias. */
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --primary: #006666;
+  --primary: #004289;
   --blue: var(--primary);
-  --blue-dark: #004d4d;
-  --blue-faded: #d9e8e5;
+  --blue-dark: #00305b;
+  --blue-faded: #dbe7f5;
   --yellow: #e6a700;
   --yellow-dark: #cc9500;
   --yellow-bright: #fdb813;
@@ -44,11 +44,11 @@
   color-scheme: dark;
   --surface: #23242b;
   --surface-raised: #2b2d36;
-  --primary: #5eead4;
+  --primary: #8ab8ff;
   --brand-blue: #8ab8ff;
   --brand-blue-dark: #b3d1ff;
-  --blue-dark: #99f6e4;
-  --blue-faded: #173b38;
+  --blue-dark: #b3d1ff;
+  --blue-faded: #16283f;
   --ink: #edeff5;
   --ink-strong: #ffffff;
   --muted: #b9c0cc;
@@ -247,7 +247,7 @@ button { font: inherit; cursor: pointer; }
 .biz-card-loc { display: inline-flex; align-items: center; gap: 0.4rem; flex: 1 1 100%; min-width: 0; }
 .biz-card-loc .truncate { min-width: 0; }
 .biz-card-meta .fi-map-pin { color: var(--brand-blue); flex: none; }
-.biz-card-cta { position: relative; z-index: 1; margin-top: auto; align-self: flex-start; }
+.biz-card-cta { position: relative; z-index: 1; margin-top: auto; width: 100%; }
 
 /* ---------- CTA + recent ---------- */
 .cta-card {
@@ -638,7 +638,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 
 
 /* Polish pass: token split, strong control boundaries, mobile shadow diet */
-:root { --primary-fill: #006666; --primary-fill-hover: #004d4d; }
+:root { --primary-fill: #004289; --primary-fill-hover: #00305b; }
 .btn-blue { background: var(--primary-fill); border-color: var(--primary-fill); color: #fff; }
 .btn-blue:hover { background: var(--primary-fill-hover); border-color: var(--primary-fill-hover); color: #fff; }
 .input, select.input, textarea.input { border: 1px solid var(--border-strong); }
