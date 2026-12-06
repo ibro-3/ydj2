@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#e7e5e4",
+  themeColor: "#ffffff",
 };
 
 // Runs before first paint: applies the saved (or OS-preferred) theme to <html>.

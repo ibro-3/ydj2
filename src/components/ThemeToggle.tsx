@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const THEME_COLORS = { light: "#e7e5e4", dark: "#23242b" } as const;
+const THEME_COLORS = { light: "#ffffff", dark: "#23242b" } as const;
 
 function SunIcon() {
   return (
