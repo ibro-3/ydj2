@@ -6,27 +6,25 @@ import { notFound } from "next/navigation";
 import BusinessCard from "@/components/BusinessCard";
 import ReviewForm from "@/components/ReviewForm";
 import Stars from "@/components/Stars";
-import {
-  getAllBusinesses,
-  getBusinessBySlug,
-  getCategorySlug,
-  getRelatedBusinesses,
-} from "@/lib/data";
+import { getCategorySlug, getRelatedBusinesses } from "@/lib/directory";
 import { formatNumberFr, formatRatingFr, telHref, whatsappHref } from "@/lib/format";
 import { SITE_URL } from "@/lib/site";
+import { getBusinessBySlug, getDataset, getReviewsByBusinessSlug } from "@/server/data";
 
 export const dynamicParams = false;
+export const revalidate = 3600;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return getAllBusinesses().map((b) => ({ slug: b.slug }));
+export async function generateStaticParams() {
+  const { businesses } = await getDataset();
+  return businesses.map((b) => ({ slug: b.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const business = getBusinessBySlug((await params).slug);
+  const business = await getBusinessBySlug((await params).slug);
   if (!business) return {};
   return {
     title: `${business.name} | yellowdjibouti`,
@@ -35,10 +33,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function BusinessPage({ params }: PageProps) {
-  const business = getBusinessBySlug((await params).slug);
+  const { slug } = await params;
+  const dataset = await getDataset();
+  const business = dataset.businesses.find((b) => b.slug === slug);
   if (!business) notFound();
 
-  const related = getRelatedBusinesses(business, 3);
+  const related = getRelatedBusinesses(dataset, business, 3);
+  const reviews = await getReviewsByBusinessSlug(business.slug);
   const canonical = `${SITE_URL}/business/${business.slug}`;
   const phone = telHref(business.phone);
   const whatsapp = whatsappHref(business.whatsapp);
@@ -223,7 +224,7 @@ export default async function BusinessPage({ params }: PageProps) {
             ) : (
               <p className="text-muted">Aucun avis pour le moment. Soyez le premier à laisser un avis !</p>
             )}
-            <ReviewForm businessName={business.name} slug={business.slug} />
+            <ReviewForm businessName={business.name} slug={business.slug} initialReviews={reviews} />
           </section>
 
           {related.length > 0 ? (

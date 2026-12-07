@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Stars from "./Stars";
-import { getBusinessDistrict } from "@/lib/data";
+import { getBusinessDistrict } from "@/lib/directory";
 import { formatNumberFr, formatRatingFr } from "@/lib/format";
 import type { Business } from "@/lib/types";
 

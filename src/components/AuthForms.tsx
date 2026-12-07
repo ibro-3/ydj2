@@ -34,32 +34,65 @@ interface InscriptionFormProps {
 }
 
 export function InscriptionForm({ plan, categories }: InscriptionFormProps) {
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<"db" | "mailto" | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const fd = new FormData(event.currentTarget);
-    const lines = [
-      `Forfait : ${plan.name} — ${plan.price} ${plan.period}`,
-      `Entreprise : ${fd.get("business_name") ?? ""}`,
-      `Catégorie : ${fd.get("category_id") ?? ""}`,
-      `Téléphone (WhatsApp) : ${fd.get("phone") ?? ""}`,
-      `Email : ${fd.get("email") ?? ""}`,
-      `Site web : ${fd.get("website") ?? ""}`,
-      `Adresse : ${fd.get("address") ?? ""}`,
-      "",
-      `Description : ${fd.get("description") ?? ""}`,
-    ];
-    const subject = `Inscription ${plan.name} — ${fd.get("business_name") ?? ""}`;
-    window.location.href = `mailto:support@yellowdjibouti.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    setSent(true);
-    event.currentTarget.reset();
+    const form = event.currentTarget;
+    const fd = new FormData(form);
+    const categoryId = Number(fd.get("category_id"));
+    const payload = {
+      planId: plan.id,
+      planName: plan.name,
+      businessName: String(fd.get("business_name") ?? "").trim(),
+      categoryId: Number.isInteger(categoryId) && categoryId > 0 ? categoryId : null,
+      phone: String(fd.get("phone") ?? "").trim(),
+      email: String(fd.get("email") ?? "").trim(),
+      website: String(fd.get("website") ?? "").trim(),
+      address: String(fd.get("address") ?? "").trim(),
+      description: String(fd.get("description") ?? "").trim(),
+    };
+    setSubmitting(true);
+    try {
+      const response = await fetch("/api/inscriptions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (response.ok) {
+        setSent("db");
+        form.reset();
+        return;
+      }
+      throw new Error(`inscriptions API answered ${response.status}`);
+    } catch {
+      const lines = [
+        `Forfait : ${plan.name} — ${plan.price} ${plan.period}`,
+        `Entreprise : ${payload.businessName}`,
+        `Catégorie : ${payload.categoryId ?? ""}`,
+        `Téléphone (WhatsApp) : ${payload.phone}`,
+        `Email : ${payload.email}`,
+        `Site web : ${payload.website}`,
+        `Adresse : ${payload.address}`,
+        "",
+        `Description : ${payload.description}`,
+      ];
+      const subject = `Inscription ${plan.name} — ${payload.businessName}`;
+      window.location.href = `mailto:support@yellowdjibouti.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      setSent("mailto");
+      form.reset();
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (sent) {
     return (
       <div className="alert-success" role="status">
-        Merci ! Votre messagerie va s&apos;ouvrir avec votre demande d&apos;inscription au forfait « {plan.name} » pré-remplie — il ne reste qu&apos;à l&apos;envoyer pour finaliser (paiement : Cash, WAFI ou Dmoney).
+        {sent === "db"
+          ? <>Merci ! Votre demande d&apos;inscription au forfait « {plan.name} » a bien été transmise à l&apos;équipe Yellow Djibouti, qui la validera (paiement : Cash, WAFI ou Dmoney).</>
+          : <>Merci ! Votre messagerie va s&apos;ouvrir avec votre demande d&apos;inscription au forfait « {plan.name} » pré-remplie — il ne reste qu&apos;à l&apos;envoyer pour finaliser (paiement : Cash, WAFI ou Dmoney).</>}
       </div>
     );
   }
@@ -110,8 +143,8 @@ export function InscriptionForm({ plan, categories }: InscriptionFormProps) {
         <label htmlFor="ins-description">Description de l&apos;entreprise</label>
         <textarea className="input" id="ins-description" name="description" rows={4} placeholder="Présentez votre activité, vos services…" />
       </div>
-      <button type="submit" className="btn btn-bright btn-lg btn-block">
-        <i className="fi fi-plus" aria-hidden="true" /> Finaliser mon inscription
+      <button type="submit" className="btn btn-bright btn-lg btn-block" disabled={submitting}>
+        <i className="fi fi-plus" aria-hidden="true" /> {submitting ? "Envoi…" : "Finaliser mon inscription"}
       </button>
       <p className="text-muted" style={{ marginTop: "0.8rem", fontSize: "0.88rem" }}>
         Paiement accepté : Cash · WAFI · Dmoney

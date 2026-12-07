@@ -11,12 +11,20 @@ are served locally from `public/` — nothing is hotlinked at runtime.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build (155 static pages)
+cp .env.example .env.local   # DATABASE_URL for the local MySQL below
+npm run db:up                # MySQL 8 via Docker — schema + seed run automatically on a fresh volume
+npm run db:seed              # (re)create tables and upsert the seed dataset; idempotent
+npm run dev                  # http://localhost:3000
+npm run build                # production build (pages generated from MySQL, ISR hourly)
 npm run start
-npm test           # vitest — directory search/filter logic
+npm test                     # vitest — directory helpers, validation, row mapping
 npm run typecheck
 ```
+
+Without `DATABASE_URL` the site still renders from the bundled seed
+snapshot (`db/seed-data.json`) and write endpoints answer `503` — a
+demo/CI fallback only. Production must set `DATABASE_URL` (see
+`.env.example`).
 
 ## Routes
 
@@ -33,28 +41,67 @@ npm run typecheck
 | `/loginpage` | `/loginpage` | Login form UI |
 | `/welcome/inscription_annuaire/[plan]` | `/welcome/inscription_annuaire/1…3` | Business signup form per plan |
 
-## Data & assets (`scripts/`)
+## Backend & database (MySQL)
 
-`scripts/harvest.py` crawls the public site (homepage category icons,
-`/annuaire` including the `/annuaire/load_more` endpoint for all 135
-businesses, each `/detail/[slug]` for contacts/rating, `/blog` + article
-bodies), downloads every image/font locally, extracts the Finder icon CSS
-(`src/styles/finder-icons.css`), and emits typed data:
+The former Python harvest scripts are gone. Directory/blog data now lives
+in **MySQL**, imported once from the harvested dataset:
 
-- `src/data/businesses.json` — 135 businesses (`Business` in `src/lib/types.ts`)
-- `src/data/categories.json` — 65 categories (41 with icons)
-- `src/data/posts.json` — 7 blog posts with sanitized `contentHtml`
+- `db/schema.sql` — tables: `categories`, `businesses` (FK to categories,
+  JSON columns for paragraphs/hours/socials/gallery), `posts`, plus the
+  write-side tables `reviews`, `contact_messages`, `business_signups`.
+- `db/seed-data.json` — the initial import snapshot (135 businesses,
+  65 categories, 7 posts). `npm run db:seed` (`db/seed.mjs`) applies the
+  schema and upserts it idempotently; `db/init/*.sql` is the same seed as
+  SQL dumps for Docker's first-run initialization. Images/fonts stay as
+  static files in `public/` (paths stored in the DB, nothing hotlinked).
+- `docker-compose.yml` — MySQL 8.4 for local dev (`npm run db:up`).
+  Init scripts run only on a fresh volume; use `npm run db:seed` to
+  re-seed an existing database.
 
-`scripts/repair.py`, `scripts/repair_blog.py`, and
-`scripts/repair_descriptions.py` are one-off retries/enrichment passes used
-after the first harvest (transient SSL failures, accented URLs, description
-paragraphs). Re-running the harvest regenerates the data and assets.
+Server code (never imported by client components):
+
+- `src/server/db.ts` — lazy `mysql2` pool from `DATABASE_URL` (or
+  `MYSQL_*` vars), transactions, health ping.
+- `src/server/data.ts` — repository: dataset reads (30 s cache, busted on
+  writes), reviews, contact messages, signups. All SQL parameterized.
+  With no database configured it serves the seed snapshot read-only.
+- `src/server/mapping.ts` / `validation.ts` / `http.ts` — row→type
+  mapping, boundary validation, and the shared API error shape.
+- `src/lib/directory.ts` — pure computations (districts, featured,
+  related, slim shape) over the dataset, used by pages and unit tests.
+
+Content management is direct database editing (your MySQL client /
+phpMyAdmin) — there is intentionally no admin UI yet. Static pages are
+generated from MySQL at build time and refreshed hourly via ISR
+(`revalidate = 3600`); `/annuaire` and the API always read fresh data.
+
+### API
+
+REST under `/api`, errors always `{ "error": { "code", "message" } }`:
+
+| Endpoint | Description |
+|---|---|
+| `GET /api/health` | `200 {status, database}`; 503 when MySQL is unreachable |
+| `GET /api/businesses?q=&categoryId=&sort=&page=&pageSize=` | Slim list, paginated (`{data, pagination}`) |
+| `GET /api/businesses/[slug]` | Full business record |
+| `GET/POST /api/businesses/[slug]/reviews` | Published reviews / submit one (email stored, never returned) |
+| `GET /api/categories` | Categories with slug + business count |
+| `GET /api/posts`, `GET /api/posts/[slug]` | Blog summaries (no body) / full article |
+| `POST /api/contact` | Store a contact message |
+| `POST /api/inscriptions` | Store a business signup as `pending` |
+
+Writes validate at the boundary (422), answer 503 `DATABASE_NOT_CONFIGURED`
+when no DB is set — the contact/signup forms then fall back to `mailto:`
+and reviews to `localStorage`, as before. Submitted reviews update the
+business's rating/count and appear immediately (`reviews.status`
+supports switching to moderated publishing later).
 
 ## Vercel best practices applied
 
-- **SSG everywhere** (`server-cache-react`, `server-parallel-nested-fetching`):
-  business/blog/plan pages are generated in parallel at build time from
-  module-level index maps (`src/lib/data.ts` — `js-index-maps`).
+- **SSG + ISR** (`server-cache-react`, `server-parallel-nested-fetching`):
+  business/blog/category pages are generated at build time from MySQL and
+  revalidated hourly (`src/server/data.ts` repository +
+  `src/lib/directory.ts` index computations — `js-index-maps`).
 - **Minimal client serialization** (`server-serialization`): the directory
   explorer receives only a slim shape (`SlimBusiness` — excerpt, not the full
   description); full records stay server-side.
@@ -69,16 +116,19 @@ paragraphs). Re-running the harvest regenerates the data and assets.
 
 ## Known limitations (by design)
 
-- **Forms are UI-only**: login, business signup, contact, and review forms
-  validate and confirm locally but do not POST to the current PHP backend
-  (`/controller/send_email`, `/controller/addEntreprise`, …). Wiring them to
-  a new API is the natural next step.
+- **Login is still delegated**: there are no user accounts in this backend;
+  the login form redirects to yellowdjibouti.com as before. Contact,
+  business-signup, and review forms do persist to MySQL (see API above).
+- **No admin UI / moderation**: listings are managed by editing MySQL
+  directly; signups land as `pending`, reviews publish immediately, and
+  there is no rate limiting yet — add moderation + throttling before
+  promoting a public instance.
 - **Maps**: the source site embeds a public Google Maps API key in its HTML.
   That key is intentionally **not** reused here; business pages show the
   site's static Djibouti map graphic with a "Voir sur Google Maps" link.
   Supply `NEXT_PUBLIC_GOOGLE_MAPS_KEY` from the owner to embed live maps.
-- Review **counts/averages** are harvested from the source pages; new reviews
-  submitted through the demo form are not persisted.
+- Review **counts/averages** start from the harvested baselines; new reviews
+  fold into the weighted average when submitted.
 
 ## Neumorphism + dark-mode branch (`feat/neumorphism-dark-mode`)
 
@@ -113,5 +163,6 @@ This branch restyles the replica as a neumorphic design system variant:
 >
 > **All branches merged into `main`:** `feat/neumorphism-dark-mode`,
 > `fix/design-reset` (flat warm variant — superseded by the polished
-> neumorphic superset, its data scripts retained) and
-> `feat/neumorphism-polished` now live on `main`.
+> neumorphic superset) and `feat/neumorphism-polished` now live on `main`.
+> The Python harvest scripts from that era were later replaced by the
+> MySQL backend described above.

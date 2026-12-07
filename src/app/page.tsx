@@ -9,27 +9,31 @@ import PlusCategories from "@/components/PlusCategories";
 import Reveal from "@/components/Reveal";
 import {
   getActiveCategories,
-  getAllBusinesses,
   getCategorySlug,
   getFeaturedBusinesses,
   getHomeCategories,
   getOtherCategories,
   getRecentBusinesses,
-} from "@/lib/data";
+} from "@/lib/directory";
 import { formatNumberFr, formatRatingFr } from "@/lib/format";
+import { getDataset } from "@/server/data";
 
 export const metadata: Metadata = {
   title: "Moteur de recherche local pour entreprises et services à Djibouti | yellowdjibouti",
 };
 
-export default function HomePage() {
-  const homeCategories = getHomeCategories();
-  const otherCategories = getOtherCategories();
-  const featured = getFeaturedBusinesses(8);
-  const recent = getRecentBusinesses();
+// ISR: homepage content comes from MySQL; refresh hourly without a rebuild.
+export const revalidate = 3600;
 
-  const businessCount = getAllBusinesses().length;
-  const activeCategoryCount = getActiveCategories().length;
+export default async function HomePage() {
+  const dataset = await getDataset();
+  const homeCategories = getHomeCategories(dataset.categories);
+  const otherCategories = getOtherCategories(dataset.categories);
+  const featured = getFeaturedBusinesses(dataset.businesses, 8);
+  const recent = getRecentBusinesses(dataset.businesses);
+
+  const businessCount = dataset.businesses.length;
+  const activeCategoryCount = getActiveCategories(dataset).length;
 
   return (
     <>

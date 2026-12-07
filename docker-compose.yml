@@ -1,0 +1,33 @@
+# Local MySQL for Yellow Djibouti.
+#   npm run db:up     → starts MySQL; on a fresh volume db/init/*.sql create
+#                       the schema and seed the initial dataset automatically.
+#   npm run db:down   → stops it (data persists in the db_data volume).
+#
+# The Next.js app itself runs on the host (npm run dev). Point it at this
+# database with DATABASE_URL from .env.example (copy to .env.local).
+# NOTE: db/init scripts only run on FIRST initialization of the volume.
+# To re-seed an existing database use `npm run db:seed` instead.
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-yellow_djibouti}
+      MYSQL_USER: ${MYSQL_USER:-ydj}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-ydj_dev_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev_password}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./db/init/002_seed.sql:/docker-entrypoint-initdb.d/002_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p\"$$MYSQL_ROOT_PASSWORD\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  db_data:

@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getAllPosts } from "@/lib/data";
 import { formatDateFr } from "@/lib/format";
+import { getDataset } from "@/server/data";
 
 export const metadata: Metadata = {
   title: "Blog — Actualités & Perspectives | yellowdjibouti",
   description: "Actualités, conseils et perspectives pour les entreprises à Djibouti.",
 };
 
-export default function BlogPage() {
-  const posts = getAllPosts();
+export const revalidate = 3600;
+
+export default async function BlogPage() {
+  const posts = (await getDataset()).posts;
 
   return (
     <div className="container">

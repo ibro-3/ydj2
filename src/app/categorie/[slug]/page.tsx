@@ -3,33 +3,37 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import DirectoryExplorer from "@/components/DirectoryExplorer";
 import {
+  businessCategoryId,
   countByCategoryId,
   getActiveCategories,
-  getAllBusinesses,
   getCategoryBySlug,
   getCategorySlug,
   getCategoryStats,
   getDistrictCounts,
   toSlimBusiness,
-} from "@/lib/data";
+} from "@/lib/directory";
+import { getDataset } from "@/server/data";
 import { formatNumberFr } from "@/lib/format";
 import { getCategoryGroup } from "@/lib/taxonomy";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
+export const revalidate = 3600;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return getActiveCategories().map((c) => ({ slug: getCategorySlug(c.name) }));
+export async function generateStaticParams() {
+  const dataset = await getDataset();
+  return getActiveCategories(dataset).map((c) => ({ slug: getCategorySlug(c.name) }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const category = getCategoryBySlug((await params).slug);
+  const dataset = await getDataset();
+  const category = getCategoryBySlug(dataset.categories, (await params).slug);
   if (!category) return {};
-  const { count } = getCategoryStats(category.id);
+  const { count } = getCategoryStats(dataset, category.id);
   return {
     title: `${category.name} à Djibouti | yellowdjibouti`,
     description: `Trouvez les meilleures entreprises dans la catégorie ${category.name} à Djibouti : ${count} établissements avec adresses, avis et contact direct WhatsApp, téléphone et email.`,
@@ -38,19 +42,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function CategoryPage({ params }: PageProps) {
-  const category = getCategoryBySlug((await params).slug);
+  const dataset = await getDataset();
+  const category = getCategoryBySlug(dataset.categories, (await params).slug);
   if (!category) notFound();
 
-  const { count, topDistricts } = getCategoryStats(category.id);
-  const businesses = getAllBusinesses().map(toSlimBusiness);
-  const categories = getActiveCategories().map((c) => ({
+  const { count, topDistricts } = getCategoryStats(dataset, category.id);
+  const businesses = dataset.businesses.map((b) =>
+    toSlimBusiness(b, businessCategoryId(dataset.categories, b)),
+  );
+  const categories = getActiveCategories(dataset).map((c) => ({
     id: c.id,
     name: c.name,
     slug: getCategorySlug(c.name),
     group: getCategoryGroup(c.name),
-    count: countByCategoryId(c.id),
+    count: countByCategoryId(dataset, c.id),
   }));
-  const districts = getDistrictCounts();
+  const districts = getDistrictCounts(dataset.businesses);
 
   return (
     <div className="container">

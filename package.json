@@ -8,10 +8,14 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:seed": "node db/seed.mjs"
   },
   "dependencies": {
     "@vercel/speed-insights": "^1.1.0",
+    "mysql2": "^3.26.1",
     "next": "^15.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

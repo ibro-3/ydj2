@@ -2,27 +2,29 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllPosts, getPostBySlug } from "@/lib/data";
 import { formatDateFr } from "@/lib/format";
+import { getDataset, getPostBySlug } from "@/server/data";
 
 export const dynamicParams = false;
+export const revalidate = 3600;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const { posts } = await getDataset();
+  return posts.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const post = getPostBySlug((await params).slug);
+  const post = await getPostBySlug((await params).slug);
   if (!post) return {};
   return { title: `${post.title} | yellowdjibouti` };
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
-  const post = getPostBySlug((await params).slug);
+  const post = await getPostBySlug((await params).slug);
   if (!post) notFound();
 
   return (

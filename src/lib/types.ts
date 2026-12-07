@@ -11,6 +11,8 @@ export interface Business {
   description: string;
   paragraphs: string[];
   category: string;
+  /** FK to categories.id when the row comes from MySQL; null when unknown. */
+  categoryId?: number | null;
   address: string;
   phone: string | null;
   whatsapp: string | null;
@@ -19,7 +21,6 @@ export interface Business {
   rating: number | null;
   reviewsCount: number;
   image: string | null;
-  /** Added by scripts/enrich2.py; optional until the pass has run. */
   district?: string;
   hours?: string[];
   socials?: Partial<Record<"facebook" | "instagram" | "linkedin" | "x", string>>;
@@ -34,7 +35,7 @@ export interface BlogPost {
   category: string;
   author: string;
   date: string;
-  /** ISO publication date used for Intl formatting (added in src/lib/data.ts). */
+  /** ISO publication date used for Intl formatting (posts.date_iso). */
   dateISO: string;
   image: string | null;
   /** Sanitized article HTML harvested from the source detail page. */
@@ -42,6 +43,18 @@ export interface BlogPost {
 }
 
 /** Minimal shape serialized to the directory client component (server-serialization). */
+/**
+ * A visitor-submitted review as shown on a business page.
+ * Deliberately excludes the author's email (stored server-side only).
+ */
+export interface SubmittedReview {
+  name: string;
+  rating: number;
+  text: string;
+  /** ISO timestamp. */
+  date: string;
+}
+
 export interface SlimBusiness {
   slug: string;
   name: string;

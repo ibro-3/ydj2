@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InscriptionForm } from "@/components/AuthForms";
-import { getAllCategories } from "@/lib/data";
+import { getDataset } from "@/server/data";
 import { PLANS, getPlanById } from "@/lib/plans";
 
 export const dynamicParams = false;
@@ -25,7 +25,7 @@ export default async function InscriptionPage({ params }: PageProps) {
   const plan = getPlanById(Number((await params).plan));
   if (!plan) notFound();
 
-  const categories = getAllCategories().map((c) => ({ id: c.id, name: c.name }));
+  const categories = (await getDataset()).categories.map((c) => ({ id: c.id, name: c.name }));
 
   return (
     <div className="container narrow-wrap" style={{ maxWidth: 760 }}>
