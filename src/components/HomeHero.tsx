@@ -7,16 +7,12 @@ import { REGIONS } from "@/lib/regions";
 
 const POPULAR_SEARCHES = ["Restaurant", "Hôtel", "Clinique", "Pharmacie", "Banque"];
 
-interface HomeHeroProps {
-  stats?: { businesses: number; categories: number };
-}
-
 /**
  * Hero with a region picker in the title. The region word auto-cycles through
  * the six regions with a slot-roll animation; opening the picker pauses the
  * cycle and choosing a region pins it (and the search filter) until reload.
  */
-export default function HomeHero({ stats }: HomeHeroProps) {
+export default function HomeHero() {
   const router = useRouter();
   const [selected, setSelected] = useState<string | null>(null);
   const [pinned, setPinned] = useState(false);
@@ -180,13 +176,6 @@ export default function HomeHero({ stats }: HomeHeroProps) {
             ))}
           </div>
 
-        </div>
-
-        <div className="hero-chip hero-chip-1" aria-hidden="true">
-          <i className="fi fi-building" /> {stats ? `${stats.businesses} entreprises` : "Entreprises locales"}
-        </div>
-        <div className="hero-chip hero-chip-2" aria-hidden="true">
-          <i className="fi fi-whatsapp" /> Contact WhatsApp direct
         </div>
       </div>
 

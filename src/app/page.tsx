@@ -7,7 +7,6 @@ import HomeHero from "@/components/HomeHero";
 import PlusCategories from "@/components/PlusCategories";
 import Reveal from "@/components/Reveal";
 import {
-  getActiveCategories,
   getCategorySlug,
   getFeaturedBusinesses,
   getHomeCategories,
@@ -31,12 +30,9 @@ export default async function HomePage() {
   const featured = getFeaturedBusinesses(dataset.businesses, 8);
   const recent = getRecentBusinesses(dataset.businesses);
 
-  const businessCount = dataset.businesses.length;
-  const activeCategoryCount = getActiveCategories(dataset).length;
-
   return (
     <>
-      <HomeHero stats={{ businesses: businessCount, categories: activeCategoryCount }} />
+      <HomeHero />
 
       {/* Categories */}
       <section className="container section" aria-label="Catégories populaires">
