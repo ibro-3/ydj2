@@ -4,7 +4,6 @@ import Link from "next/link";
 import BusinessCard from "@/components/BusinessCard";
 import FeaturedCarousel from "@/components/FeaturedCarousel";
 import HomeHero from "@/components/HomeHero";
-import InfoCarousel from "@/components/InfoCarousel";
 import PlusCategories from "@/components/PlusCategories";
 import Reveal from "@/components/Reveal";
 import {
@@ -88,8 +87,49 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
-      {/* How it works carousel (replaces the static CTA card) */}
-      <InfoCarousel />
+      {/* Call to action — original neumorphic CTA card */}
+      <section className="container" aria-label="Inscrivez gratuitement votre entreprise">
+        <Reveal>
+          <div className="cta-card">
+            <div className="cta-copy">
+              <div>
+                <h2 className="cta-title">Inscrivez gratuitement votre entreprise</h2>
+                <p>
+                  Rejoignez le moteur No 1 de recherche locale des entreprises et services à Djibouti.
+                  Augmentez votre visibilité en ligne.
+                </p>
+                <ul className="cta-list">
+                  <li>
+                    <i className="fi fi-check" aria-hidden="true" /> Inscription rapide
+                  </li>
+                  <li>
+                    <i className="fi fi-check" aria-hidden="true" /> Visibilité, trafic, clients
+                  </li>
+                  <li>
+                    <i className="fi fi-check" aria-hidden="true" /> Leads qualifiés
+                  </li>
+                  <li>
+                    <i className="fi fi-check" aria-hidden="true" />
+                    Contact direct par WhatsApp, Email, Téléphone et Réseaux sociaux
+                  </li>
+                </ul>
+                <Link href="/tarif" className="btn btn-bright btn-lg">
+                  <i className="fi fi-plus" aria-hidden="true" /> Ajouter Mon Business
+                </Link>
+              </div>
+            </div>
+            <div className="cta-media">
+              <Image
+                src="/assets/background/cta-gb-5.jpeg"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+              />
+            </div>
+          </div>
+        </Reveal>
+        <div style={{ height: "2.5rem" }} />
+      </section>
 
       {/* Banner + recently registered */}
       <section className="container section" aria-label="Récemment inscrits">
