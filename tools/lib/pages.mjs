@@ -677,6 +677,24 @@ export function blogIndexBody(posts) {
 </div>`;
 }
 
+
+function articleBodyHtml(contentHtml) {
+  const text = String(contentHtml ?? "");
+  if (/<[a-z][\s>]/i.test(text)) return text;
+  const normalized = text.replace(/\r\n?/g, "\n");
+  let parts;
+  if (normalized.includes("\n")) {
+    parts = normalized.split(/\n\s*\n/).flatMap((chunk) => chunk.split(/\n+/));
+  } else {
+    parts = normalized.split(/ {3,}(?!\s*:)/);
+  }
+  return parts
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p>${escapeHtml(p)}</p>`)
+    .join("");
+}
+
 export function blogPostBody(post) {
   return `<div class="yd-container">
   <nav aria-label="Fil d'Ariane"><ol class="breadcrumb">
@@ -691,7 +709,7 @@ export function blogPostBody(post) {
       <span class="blog-meta"><i class="fi fi-calendar-alt" aria-hidden="true"></i> ${escapeHtml(formatDateFr(post.dateISO || post.date))}</span>
       <span class="blog-meta"><i class="fi fi-user" aria-hidden="true"></i> ${escapeHtml(post.author)}</span>
     </div>
-    <div>${post.contentHtml}</div>
+    <div>${articleBodyHtml(post.contentHtml)}</div>
     <p style="margin-top:2rem"><a href="/blog" class="btn btn-outline-blue"><i class="fi fi-arrow-left" aria-hidden="true"></i> Retour au blog</a></p>
   </article>
 </div>`;

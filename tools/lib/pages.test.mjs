@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { businessBody, homeBody } from "./pages.mjs";
+import { blogPostBody, businessBody, homeBody } from "./pages.mjs";
 
 const tricky = {
   slug: "fixit",
@@ -82,6 +82,42 @@ describe("homeBody Bootstrap dropdowns", () => {
     assert.ok(html.includes('data-bs-toggle="dropdown"'));
     assert.ok(html.includes("dropdown-menu"));
     assert.ok(html.includes('id="plus-toggle"'));
+  });
+});
+
+describe("blogPostBody plain-text paragraph splitting", () => {
+  const base = {
+    slug: "x", title: "Titre", category: "Cat", author: "Aut",
+    date: "2025-01-01", dateISO: "2025-01-01", image: null,
+  };
+  it("splits blank-line separated text into paragraphs", () => {
+    const html = blogPostBody({ ...base, contentHtml: "Premier paragraphe.\n\nDeuxième paragraphe." });
+    assert.ok(html.includes("<p>Premier paragraphe.</p>"));
+    assert.ok(html.includes("<p>Deuxième paragraphe.</p>"));
+  });
+  it("splits single-newline (CRLF) segments into paragraphs", () => {
+    const html = blogPostBody({ ...base, contentHtml: "Titre de section\r\nCorps du texte.\r\nSuite." });
+    assert.ok(html.includes("<p>Titre de section</p>"));
+    assert.ok(html.includes("<p>Corps du texte.</p>"));
+    assert.ok(html.includes("<p>Suite.</p>"));
+  });
+  it("splits multi-space runs (no-newline harvest) but not spacing before a colon", () => {
+    const html = blogPostBody({
+      ...base,
+      contentHtml: "Alpha   : pas une coupure. Suite.    Nouveau paragraphe.",
+    });
+    assert.ok(html.includes("<p>Nouveau paragraphe.</p>"));
+    assert.ok(!html.includes("<p>Alpha</p>"));
+  });
+  it("leaves already-tagged HTML content untouched", () => {
+    const html = blogPostBody({ ...base, contentHtml: "<p>Déjà en HTML</p>" });
+    assert.ok(html.includes("<p>Déjà en HTML</p>"));
+    assert.ok(!html.includes("<p><p>"));
+  });
+  it("escapes plain-text paragraph content", () => {
+    const html = blogPostBody({ ...base, contentHtml: "A < B & C\n\nD > E" });
+    assert.ok(html.includes("<p>A &lt; B &amp; C</p>"));
+    assert.ok(html.includes("<p>D &gt; E</p>"));
   });
 });
 
