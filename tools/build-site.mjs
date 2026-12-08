@@ -1,4 +1,4 @@
-// Static site generator: db/seed-data.json + templates (tools/lib/pages.mjs)
+// Static site generator: data/seed-data.json + tools/lib/pages.mjs
 // -> dist/ (plain HTML/CSS/JS + Bootstrap). Node stdlib only, no dependencies.
 // Run: node tools/build-site.mjs   (or: npm run build)
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -17,9 +17,9 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
-// Media/font sources. Task 9 (cutover) moves these from public/ to assets/.
-const MEDIA_SRC = path.join(ROOT, "public", "assets");
-const FONTS_SRC = path.join(ROOT, "public", "fonts");
+// Media/font sources (copied verbatim into dist/).
+const MEDIA_SRC = path.join(ROOT, "assets", "media");
+const FONTS_SRC = path.join(ROOT, "assets", "fonts");
 
 let pageCount = 0;
 
@@ -60,7 +60,7 @@ function copyAssets() {
   cpSync(path.join(ROOT, "assets", "css"), path.join(DIST, "assets", "css"), { recursive: true });
   cpSync(path.join(ROOT, "assets", "js"), path.join(DIST, "assets", "js"), { recursive: true, ...excludeTests });
   cpSync(path.join(ROOT, "assets", "vendor"), path.join(DIST, "assets", "vendor"), { recursive: true });
-  // Harvested media + icon fonts (public/ -> dist/)
+  // Harvested media + icon fonts (assets/media|fonts -> dist/)
   if (existsSync(MEDIA_SRC)) cpSync(MEDIA_SRC, path.join(DIST, "assets"), { recursive: true });
   if (existsSync(FONTS_SRC)) cpSync(FONTS_SRC, path.join(DIST, "fonts"), { recursive: true });
 }

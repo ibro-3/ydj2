@@ -12,8 +12,8 @@ export const SITE_NAME = "yellowdjibouti";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
-/** Dataset (135 businesses / 65 categories / 7 posts) from the seed snapshot. */
-export function loadDataset(file = path.join(ROOT, "db", "seed-data.json")) {
+/** Dataset (135 businesses / 65 categories / 7 posts) — the content source. */
+export function loadDataset(file = path.join(ROOT, "data", "seed-data.json")) {
   return JSON.parse(readFileSync(file, "utf8"));
 }
 

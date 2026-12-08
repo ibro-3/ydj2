@@ -2,29 +2,14 @@
   "name": "yellowdjibouti",
   "version": "1.0.0",
   "private": true,
-  "description": "Yellow Djibouti — moteur de recherche local pour entreprises et services à Djibouti (Next.js + TypeScript replica of yellowdjibouti.com)",
+  "description": "Yellow Djibouti — moteur de recherche local pour entreprises et services à Djibouti. Site statique HTML/CSS/Bootstrap + JS vanilla, généré depuis data/seed-data.json (aucune dépendance npm).",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "db:up": "docker compose up -d db",
-    "db:down": "docker compose down",
-    "db:seed": "node db/seed.mjs"
-  },
-  "dependencies": {
-    "@vercel/speed-insights": "^1.1.0",
-    "mysql2": "^3.26.1",
-    "next": "^15.3.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "typescript": "^5.7.0",
-    "vitest": "^3.0.0"
+    "build": "node tools/build-site.mjs",
+    "serve": "python3 -m http.server 8000 --directory dist",
+    "test": "node --test tools/lib/data.test.mjs tools/lib/render.test.mjs assets/js/directory-core.test.mjs",
+    "check": "node tools/check-links.mjs"
   }
 }
