@@ -12,7 +12,7 @@ host (Netlify, GitHub Pages, cPanel, nginx…).
 npm run build    # generate dist/ from data/seed-data.json + assets/
 npm run serve    # http://localhost:8000 (python3 http.server on dist/)
 npm test         # node:test suites (data ports, shell, search core)
-npm run check    # verify the 329-page inventory + every local link resolves
+npm run check    # verify the 353-page inventory + every local link resolves
 ```
 
 Requires Node ≥ 20 (build-time only) and Python 3 (only for `npm run serve`).
@@ -34,7 +34,7 @@ Nothing to install: the build uses only the Node standard library.
   `tools/lib/data.mjs` and `assets/js/directory-core.mjs`, covered by tests
   ported from the former TypeScript suites.
 
-## What the build produces (329 pages)
+## What the build produces (353 pages)
 
 | Route | Notes |
 |---|---|
@@ -42,7 +42,7 @@ Nothing to install: the build uses only the Node standard library.
 | `/annuaire` | Live keyword/category/region/district/contact filtering over all 135 businesses (`assets/data/directory.json`), 20 at a time |
 | `/business/<slug>` | All 135 detail pages: gallery, contacts (phone/WhatsApp/email/site), hours, socials, reviews, related businesses, JSON-LD |
 | `/<slug>` | Redirect stub to `/business/<slug>` (legacy root URLs) |
-| `/categorie/<slug>` | 41 category landings (categories with ≥1 business) |
+| `/categorie/<slug>` | 65 category landings (the 24 with no businesses show the zero-result explorer state; sitemap lists only the 41 active ones) |
 | `/blog`, `/blog/<slug>` | 7 posts with full article bodies |
 | `/apropos`, `/contact`, `/tarif`, `/loginpage` | Static pages |
 | `/welcome/inscription_annuaire/<1\|2\|3>` | Business signup form per plan (Basique gratuit · Business 10 000 FDJ/an · En Vedette 5 000 FDJ/mois) |
@@ -70,8 +70,8 @@ There is no server anymore, so writes are browser-local by design:
 ## Known parity quirks (kept from the Next.js version)
 
 - The homepage "Plus" dropdown lists all 60 non-home categories, including
-  the 24 with no businesses; their landing pages don't exist (404) — same as
-  the current production site. `npm run check` allowlists exactly those.
+  the 24 with no businesses. Unlike the Next.js site (where those landings
+  404'd), empty landings are generated here and show a zero-result explorer.
 - Review counts/ratings are the harvested baselines; new reviews don't change
   them site-wide (no shared backend).
 

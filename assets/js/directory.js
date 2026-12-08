@@ -42,7 +42,9 @@ function whatsappHref(whatsapp) {
   return "https://wa.me/" + digits + "?text=" + encodeURIComponent("Bonjour, je vous contacte depuis Yellow Djibouti.");
 }
 
-const root = document.getElementById("directory-explorer");
+// Guarded so Node tests can import the pure helpers (bizRow/readInitialState)
+// without a DOM; in the browser this module only runs on explorer pages.
+const root = typeof document !== "undefined" ? document.getElementById("directory-explorer") : null;
 if (root) init(root);
 
 async function init(rootEl) {
@@ -159,7 +161,9 @@ async function init(rootEl) {
   }
 
   function clearAll() {
-    applyState({ query: "", categoryId: defaultCategoryId, district: null, region: null, contactOnly: false, sort: "relevance" });
+    // Parity with the React clearAll: every filter resets, category included
+    // (reloading a category landing re-applies its category from the route).
+    applyState(emptyFilterState());
   }
 
   /* Events (mirroring the React handlers) */
@@ -200,8 +204,15 @@ async function init(rootEl) {
   applyState(state);
 }
 
-function readInitialState(data, defaultCategoryId) {
-  const params = new URLSearchParams(window.location.search);
+/** The cleared-filter state ("Tout effacer"), as in DirectoryExplorer.tsx. */
+function emptyFilterState() {
+  return { query: "", categoryId: null, district: null, region: null, contactOnly: false, sort: "relevance" };
+}
+
+function readInitialState(data, defaultCategoryId, search) {
+  const params = new URLSearchParams(
+    search ?? (typeof window !== "undefined" ? window.location.search : ""),
+  );
   const rawCategory = params.get("category") ?? params.get("category_id");
   const parsed = rawCategory ? Number(rawCategory) : null;
   const categoryId =
@@ -274,3 +285,7 @@ function bizRow(business) {
     </div>
   </article>`;
 }
+
+// Exported for node:test regression coverage (escaping, null omission,
+// deep-link parsing) — the browser ignores these.
+export { bizRow, emptyFilterState, readInitialState };

@@ -1,11 +1,9 @@
 // Verification gate for dist/: page inventory + local link resolution.
 // Run after `node tools/build-site.mjs`. Exits 1 on any failure.
 //
-// Known parity exception: the homepage "Plus" dropdown lists all 60
-// non-home categories (including the 24 with no businesses), whose landing
-// pages do not exist — identical behavior to the Next.js site today
-// (inactive categories 404 there too). Those 24 paths are allowlisted and
-// reported as warnings, NOT silently fixed here.
+// All 65 category landings are generated (including the 24 with no
+// businesses, whose explorer shows the zero-result state), so every
+// homepage "Plus" link resolves. (The Next.js site 404'd those 24.)
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +15,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const dataset = loadDataset();
 const failures = [];
-const warnings = [];
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -37,15 +34,10 @@ function resolves(urlPathname) {
 
 // --- Inventory -------------------------------------------------------------
 const activeCategories = getActiveCategories(dataset);
-const activeSlugs = new Set(activeCategories.map((c) => getCategorySlug(c.name)));
-const inactiveSlugs = dataset.categories
-  .map((c) => getCategorySlug(c.name))
-  .filter((s) => !activeSlugs.has(s));
-const inactivePaths = new Set(inactiveSlugs.map((s) => `/categorie/${s}`));
 
 const expectedPages =
   dataset.businesses.length + // business pages
-  activeCategories.length + // category landings
+  dataset.categories.length + // category landings (all 65, incl. empty ones)
   dataset.posts.length + // articles
   PLANS.length + // inscription plans
   7 + // static: /, apropos, tarif, contact, loginpage, annuaire, blog
@@ -60,7 +52,7 @@ for (const b of dataset.businesses) {
   if (!existsSync(path.join(DIST, "business", b.slug, "index.html"))) failures.push(`missing business page: ${b.slug}`);
   if (!existsSync(path.join(DIST, b.slug, "index.html"))) failures.push(`missing redirect stub: ${b.slug}`);
 }
-for (const c of activeCategories) {
+for (const c of dataset.categories) {
   const slug = getCategorySlug(c.name);
   if (!existsSync(path.join(DIST, "categorie", slug, "index.html"))) failures.push(`missing category page: ${slug}`);
 }
@@ -85,7 +77,6 @@ if (!existsSync(robotsPath) || !readFileSync(robotsPath, "utf8").includes("Sitem
 
 // --- Link resolution ---------------------------------------------------------
 let scanned = 0;
-let allowlisted = 0;
 const attrRe = /(?:href|src)="([^"]*)"/g;
 for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
@@ -108,20 +99,12 @@ for (const file of htmlFiles) {
       continue;
     }
     if (resolves(pathname)) continue;
-    if (inactivePaths.has(pathname)) {
-      allowlisted += 1;
-      continue;
-    }
     failures.push(`unresolved ${pathname} referenced from ${path.relative(DIST, file)}`);
   }
 }
 
 console.log(`pages: ${htmlFiles.length} (expected ${expectedPages})`);
-console.log(`local refs scanned: ${scanned}; allowlisted inactive-category refs: ${allowlisted}`);
-if (allowlisted > 0) {
-  warnings.push(`${allowlisted} link(s) to inactive category landings (parity with current site — those pages 404 today)`);
-}
-if (warnings.length) for (const w of warnings) console.log(`WARN: ${w}`);
+console.log(`local refs scanned: ${scanned}`);
 if (failures.length) {
   console.error(`\nFAIL (${failures.length}):`);
   for (const f of failures.slice(0, 40)) console.error(`  - ${f}`);

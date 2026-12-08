@@ -144,8 +144,11 @@ function main() {
     scripts: [{ src: "/assets/js/directory.js", module: true }],
   });
 
-  // Category landings (active categories only, as before)
-  for (const category of activeCategories) {
+  // Category landings for ALL 65 categories (final-review fix: the 24 empty
+  // ones previously 404'd from the homepage "Plus" dropdown, which lists
+  // every non-home category). Empty landings show the designed zero-result
+  // explorer state. The sitemap still lists only active categories.
+  for (const category of dataset.categories) {
     const stats = getCategoryStats(dataset, category.id);
     const slug = getCategorySlug(category.name);
     writePage(`/categorie/${slug}`, {
