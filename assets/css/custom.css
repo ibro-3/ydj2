@@ -425,13 +425,13 @@ button { font: inherit; cursor: pointer; }
 .blog-card-title a:hover { color: var(--blue); }
 .blog-meta { color: var(--muted); font-size: 0.88rem; display: flex; gap: 0.5rem; align-items: center; }
 
-.article-body { max-width: 860px; margin: 0 auto; padding-bottom: 3rem; }
+.article-body { max-width: 860px; margin: 0 auto; padding-bottom: 3rem; text-align: justify; }
 .article-body h1, .article-body h2, .article-body h3 { margin: 1.6rem 0 0.7rem; }
 .article-hero-img { position: relative; height: 380px; border-radius: var(--radius); overflow: hidden; margin-bottom: 1.4rem; }
 .article-hero-img img { object-fit: cover; }
 .article-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.9rem; margin-bottom: 1.4rem; }
-.article-body p { margin-bottom: 1rem; }
-.article-body li { margin-bottom: 0.45rem; }
+.article-body p { margin-bottom: 1rem; text-align: justify; }
+.article-body li { margin-bottom: 0.45rem; text-align: justify; }
 
 .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 1.5rem 0 2rem; }
 .contact-card { text-align: center; padding: 1.8rem 1.2rem; text-decoration: none; color: var(--ink); display: block; }
