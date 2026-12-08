@@ -681,7 +681,16 @@ export function blogIndexBody(posts) {
 function articleBodyHtml(contentHtml) {
   const text = String(contentHtml ?? "");
   if (/<[a-z][\s>]/i.test(text)) return text;
-  const normalized = text.replace(/\r\n?/g, "\n");
+  // Harvested text may carry HTML entities (&nbsp; separators etc.) — decode
+  // first (amp last to avoid double-decoding), then re-escape on output.
+  const decoded = text
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&amp;/gi, "&");
+  const normalized = decoded.replace(/\r\n?/g, "\n");
   let parts;
   if (normalized.includes("\n")) {
     parts = normalized.split(/\n\s*\n/).flatMap((chunk) => chunk.split(/\n+/));
@@ -691,8 +700,26 @@ function articleBodyHtml(contentHtml) {
   return parts
     .map((p) => p.trim())
     .filter(Boolean)
-    .map((p) => `<p>${escapeHtml(p)}</p>`)
+    .map((p) => (isHeadingLike(p) ? `<p><strong>${escapeHtml(p)}</strong></p>` : `<p>${escapeHtml(p)}</p>`))
     .join("");
+}
+
+/**
+ * Heading-like segments (subheadings were bold in the source articles):
+ * numbered headings ("1. …", ≤14 words) and short standalone lines
+ * (≤8 words, no sentence-final punctuation). Excludes list items ("- …"),
+ * lead-in lines ending ":", short sentences ending ".", and bylines ("Par …").
+ */
+function isHeadingLike(p) {
+  if (/^-/.test(p) || /^par\s/i.test(p)) return false;
+  const words = p.split(/\s+/);
+  if (/^\d+\.\s+/.test(p)) return words.length <= 14;
+  if (words.length > 8 || /[.!?:]$/.test(p)) return false;
+  // Fragments (lowercase start, or dangling function word at the end) are
+  // mid-sentence pieces from the space-split harvest, not headings.
+  if (!/^[A-ZÀ-ÖØ-Þ]/.test(p)) return false;
+  const last = words[words.length - 1].toLowerCase();
+  return !["de", "des", "du", "la", "le", "les", "et", "à", "au", "aux", "pour", "dans", "sur", "un", "une", "par"].includes(last);
 }
 
 export function blogPostBody(post) {

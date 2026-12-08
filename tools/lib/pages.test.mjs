@@ -96,10 +96,9 @@ describe("blogPostBody plain-text paragraph splitting", () => {
     assert.ok(html.includes("<p>Deuxième paragraphe.</p>"));
   });
   it("splits single-newline (CRLF) segments into paragraphs", () => {
-    const html = blogPostBody({ ...base, contentHtml: "Titre de section\r\nCorps du texte.\r\nSuite." });
-    assert.ok(html.includes("<p>Titre de section</p>"));
+    const html = blogPostBody({ ...base, contentHtml: "Titre de section\r\nCorps du texte.\r\nSuite du paragraphe." });
     assert.ok(html.includes("<p>Corps du texte.</p>"));
-    assert.ok(html.includes("<p>Suite.</p>"));
+    assert.ok(html.includes("<p>Suite du paragraphe.</p>"));
   });
   it("splits multi-space runs (no-newline harvest) but not spacing before a colon", () => {
     const html = blogPostBody({
@@ -115,9 +114,64 @@ describe("blogPostBody plain-text paragraph splitting", () => {
     assert.ok(!html.includes("<p><p>"));
   });
   it("escapes plain-text paragraph content", () => {
-    const html = blogPostBody({ ...base, contentHtml: "A < B & C\n\nD > E" });
-    assert.ok(html.includes("<p>A &lt; B &amp; C</p>"));
-    assert.ok(html.includes("<p>D &gt; E</p>"));
+    const html = blogPostBody({
+      ...base,
+      contentHtml: "A < B & C sont comparés ici dans cette phrase.\n\nD > E est aussi vrai dans cette autre longue phrase.",
+    });
+    assert.ok(html.includes("<p>A &lt; B &amp; C sont comparés ici dans cette phrase.</p>"));
+    assert.ok(html.includes("<p>D &gt; E est aussi vrai dans cette autre longue phrase.</p>"));
+  });
+});
+
+describe("blogPostBody heading bolding + entity decoding", () => {
+  const base = {
+    slug: "x", title: "Titre", category: "Cat", author: "Aut",
+    date: "2025-01-01", dateISO: "2025-01-01", image: null,
+  };
+  it("bolds numbered headings and short standalone headings", () => {
+    const html = blogPostBody({
+      ...base,
+      contentHtml: "1. Un Emplacement Stratégique\n\nCorps du texte avec plusieurs mots ici pour la suite.\n\nConclusion",
+    });
+    assert.ok(html.includes("<p><strong>1. Un Emplacement Stratégique</strong></p>"));
+    assert.ok(html.includes("<p><strong>Conclusion</strong></p>"));
+    assert.ok(!html.includes("<strong>Corps du texte"));
+  });
+  it("does not bold short sentences or colon lead-ins", () => {
+    const html = blogPostBody({
+      ...base,
+      contentHtml: "Un cadre juridique amélioré.\n\nAssurez-vous que votre profil inclut :",
+    });
+    assert.ok(!html.includes("<strong>"));
+  });
+  it("does not bold long paragraphs without final punctuation", () => {
+    const html = blogPostBody({
+      ...base,
+      contentHtml: "Texte assez long qui dépasse la limite des huit mots fixés pour un titre",
+    });
+    assert.ok(!html.includes("<strong>"));
+  });
+  it("decodes &nbsp; artifacts instead of rendering them literally", () => {
+    const html = blogPostBody({ ...base, contentHtml: "Alpha paragraphe.\n\n&nbsp;\n\nBeta paragraphe." });
+    assert.ok(html.includes("<p>Alpha paragraphe.</p>"));
+    assert.ok(html.includes("<p>Beta paragraphe.</p>"));
+    assert.ok(!html.includes("&nbsp;"));
+    assert.ok(!html.includes("&amp;nbsp;"));
+  });
+  it("does not bold lowercase or dangling fragments", () => {
+    const html = blogPostBody({
+      ...base,
+      contentHtml: "les petites entreprises\n\nMahamoud Ibrahim est le fondateur de\n\nCorps du texte.",
+    });
+    assert.ok(!html.includes("<strong>les petites"));
+    assert.ok(!html.includes("<strong>Mahamoud"));
+  });
+  it("does not bold the author byline", () => {
+    const html = blogPostBody({
+      ...base,
+      contentHtml: "Par Mahamoud Ibrahim, Fondateur Agence\n\nCorps du texte.",
+    });
+    assert.ok(!html.includes("<strong>Par Mahamoud"));
   });
 });
 
