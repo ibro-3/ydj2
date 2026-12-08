@@ -165,9 +165,10 @@ for (const icon of usedIcons) {
   }
 }
 
-// --- Image budget -------------------------------------------------------------
-// Sources are capped at 1600px / WebP q78 (see README); guard against a
-// future multi-MB upload slipping in unoptimized.
+// --- Image report -------------------------------------------------------------
+// Advisory only: the owner restored the original full-size images, so there
+// is no hard per-file budget anymore. The report keeps total/largest visible
+// so future additions stay a conscious choice (see README).
 const IMAGE_BUDGET_BYTES = 512 * 1024;
 let mediaBytes = 0;
 let mediaCount = 0;
@@ -182,7 +183,7 @@ let largestImage = { bytes: 0, rel: "" };
       mediaCount += 1;
       if (bytes > largestImage.bytes) largestImage = { bytes, rel: path.relative(DIST, full) };
       if (bytes > IMAGE_BUDGET_BYTES) {
-        failures.push(`image over ${IMAGE_BUDGET_BYTES / 1024}KB budget: ${path.relative(DIST, full)} (${Math.round(bytes / 1024)}KB) — resize/recompress (cap 1600px, WebP q78)`);
+        console.log(`WARN: image over ${IMAGE_BUDGET_BYTES / 1024}KB advisory budget: ${path.relative(DIST, full)} (${Math.round(bytes / 1024)}KB)`);
       }
     }
   }
