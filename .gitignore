@@ -8,3 +8,4 @@ tsconfig.tsbuildinfo
 __pycache__/
 .env*
 !.env.example
+dist/

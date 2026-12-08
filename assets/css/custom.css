@@ -842,6 +842,9 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 }
 .breadcrumb-item a { text-decoration: none; }
 
+/* Dropdown panels toggled with the hidden attribute (city menu, Plus). */
+.city-menu[hidden], .plus-panel[hidden] { display: none !important; }
+
 /* Theme toggle: show moon in light mode, sun in dark (sun = switch to light). */
 .theme-toggle .icon-sun { display: none; }
 [data-theme="dark"] .theme-toggle .icon-sun { display: inline-flex; }
