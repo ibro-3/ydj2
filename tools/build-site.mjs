@@ -78,7 +78,6 @@ function main() {
     scripts: [
       { src: "/assets/js/hero.js" },
       { src: "/assets/js/featured.js" },
-      { src: "/assets/js/plus.js" },
     ],
   });
 
@@ -169,7 +168,7 @@ function main() {
       canonical,
       body: businessBody(business, getRelatedBusinesses(dataset, business, 3)),
       omitWhatsAppFloat: true,
-      scripts: [{ src: "/assets/js/reviews.js" }],
+      scripts: [{ src: "/assets/js/reviews.js" }, { src: "/assets/js/gallery.js" }],
     });
   }
 

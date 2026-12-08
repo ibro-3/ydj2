@@ -52,6 +52,39 @@ describe("businessBody escaping + null omission (final-review regression tests)"
   });
 });
 
+describe("businessBody Bootstrap dynamic components", () => {
+  const withImage = {
+    ...tricky, image: "/assets/uploads/x.webp",
+    gallery: ["/assets/uploads/y.webp"],
+  };
+  const html = businessBody(withImage, []);
+  it("gallery opens a Bootstrap modal lightbox", () => {
+    assert.ok(html.includes('data-bs-toggle="modal"'));
+    assert.ok(html.includes('data-bs-target="#bizGalleryModal"'));
+    assert.ok(html.includes('id="bizGalleryModal"'));
+    assert.ok(html.includes('data-img="/assets/uploads/x.webp"'));
+    assert.ok(html.includes('data-img="/assets/uploads/y.webp"'));
+  });
+  it("renders a Bootstrap toast for review feedback", () => {
+    assert.ok(html.includes('id="reviewToast"'));
+    assert.ok(html.includes("toast"));
+  });
+  it("omits modal and gallery triggers when there is no image", () => {
+    const bare = businessBody(tricky, []);
+    assert.ok(!bare.includes('id="bizGalleryModal"'));
+    assert.ok(!bare.includes('data-bs-toggle="modal"'));
+  });
+});
+
+describe("homeBody Bootstrap dropdowns", () => {
+  const html = homeBody({ businesses: [], categories: [], posts: [] });
+  it("Plus and city picker use Bootstrap dropdowns", () => {
+    assert.ok(html.includes('data-bs-toggle="dropdown"'));
+    assert.ok(html.includes("dropdown-menu"));
+    assert.ok(html.includes('id="plus-toggle"'));
+  });
+});
+
 describe("homeBody with an empty dataset", () => {
   it("renders sections without throwing", () => {
     const html = homeBody({ businesses: [], categories: [], posts: [] });

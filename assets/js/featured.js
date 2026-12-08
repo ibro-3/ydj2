@@ -1,5 +1,6 @@
 // Featured rail: autoplay scroller with progress + end-state arrows
-// (port of FeaturedCarousel.tsx — vanilla version of the React logic).
+// (port of FeaturedCarousel.tsx). Deliberately NOT a Bootstrap carousel:
+// Bootstrap slides are one-view-at-a-time, this is a multi-card rail.
 (function () {
   document.addEventListener("DOMContentLoaded", function () {
     var viewport = document.querySelector(".featured-viewport");

@@ -44,23 +44,28 @@
         });
       }
     }
-    function setOpen(open) {
-      cityOpen = open;
-      picker.classList.toggle("is-open", open);
-      toggle.setAttribute("aria-expanded", String(open));
-      if (menu) menu.hidden = !open;
+    // Open/close is handled by Bootstrap's dropdown (data-bs-toggle on the
+    // toggle); we only track the state for the roll pause + stacking class.
+    toggle.addEventListener("shown.bs.dropdown", function () {
+      cityOpen = true;
+      picker.classList.add("is-open");
       render();
-    }
+    });
+    toggle.addEventListener("hidden.bs.dropdown", function () {
+      cityOpen = false;
+      picker.classList.remove("is-open");
+      render();
+    });
     function selectRegion(region) {
       selected = region;
       pinned = true;
-      setOpen(false);
       render();
+      if (window.bootstrap) {
+        var instance = window.bootstrap.Dropdown.getInstance(toggle);
+        if (instance) instance.hide();
+      }
     }
 
-    toggle.addEventListener("click", function () {
-      setOpen(!cityOpen);
-    });
     if (menu) {
       menu.addEventListener("click", function (event) {
         var btn = event.target.closest("button[role=option]");
@@ -68,9 +73,6 @@
         selectRegion(btn.dataset.region || null);
       });
     }
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && cityOpen) setOpen(false);
-    });
 
     // Auto-cycle the displayed region every ~2.8s while unpinned and closed.
     render();

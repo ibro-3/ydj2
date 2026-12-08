@@ -33,10 +33,10 @@ export function headerHtml() {
       <img class="brand-logo-light" src="/assets/logo/yellowdjlogo2.png" alt="Yellow Djibouti" width="116" height="37" fetchpriority="high">
       <img class="brand-logo-dark" src="/assets/logo/yellowdjlogo.png" alt="" width="116" height="37" fetchpriority="high" aria-hidden="true">
     </a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+    <button type="button" class="nav-toggle" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
       <i class="fi fi-align-justify" aria-hidden="true"></i>
     </button>
-    <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+    <nav id="main-nav" class="main-nav collapse" aria-label="Navigation principale">
       <a class="nav-link nav-link-sep" href="https://wa.me/+25377604069" target="_blank" rel="noopener noreferrer"><i class="fi fi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
       <a class="nav-link" href="/"><i class="fi fi-home" aria-hidden="true"></i> Accueil</a>
       ${navItems}
@@ -139,8 +139,8 @@ export function renderShell(opts = {}) {
     omitWhatsAppFloat = false,
   } = opts;
   const scriptTags = [
-    // Bootstrap JS bundle intentionally not loaded: no data-bs-* widgets are
-    // used anywhere (Bootstrap CSS + reboot + breadcrumb/form styles only).
+    // Bootstrap 5.3.9 bundle: powers dropdowns, collapse, modal and toast.
+    `<script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>`,
     `<script src="/assets/js/theme.js" defer></script>`,
     `<script src="/assets/js/header.js" defer></script>`,
     `<script src="/assets/js/reveal.js" defer></script>`,

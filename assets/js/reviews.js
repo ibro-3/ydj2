@@ -115,6 +115,12 @@
       reviews = [review].concat(reviews);
       persist(reviews);
       renderReviews();
+      try {
+        var toast = document.getElementById("reviewToast");
+        if (toast && window.bootstrap) window.bootstrap.Toast.getOrCreateInstance(toast).show();
+      } catch (e) {
+        /* toast is decorative feedback; the review itself is already shown */
+      }
       form.reset();
       setRating(0);
     });

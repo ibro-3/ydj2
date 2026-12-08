@@ -32,12 +32,12 @@ function heroSection() {
       <p class="hero-eyebrow anim-in anim-down">Moteur de recherche local · Djibouti</p>
       <h1 class="hero-title anim-in" style="animation-delay:.15s">Trouvez une entreprise de confiance à
         <span class="city-picker">
-          <button type="button" class="city-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Choisir la région, actuellement Djibouti">
+          <button type="button" class="city-toggle" data-bs-toggle="dropdown" aria-haspopup="listbox" aria-expanded="false" aria-label="Choisir la région, actuellement Djibouti">
             <span class="sr-only">Djibouti</span>
             <span class="roll-window" aria-hidden="true"><span class="roll-track">${rollWords}</span></span>
             <i class="fi fi-chevron-down" aria-hidden="true"></i>
           </button>
-          <span class="city-menu" role="listbox" aria-label="Choisir une région" hidden>${menuButtons}</span>
+          <span class="city-menu dropdown-menu" role="listbox" aria-label="Choisir une région">${menuButtons}</span>
         </span>
       </h1>
       <p class="hero-sub anim-in" style="animation-delay:.3s">Entrez en contact directement via WhatsApp, Email, Téléphone ou Réseaux sociaux.</p>
@@ -69,16 +69,15 @@ function plusCategories(categories) {
       const icon = category.icon
         ? `<img src="${escapeHtml(category.icon)}" alt="" width="16" height="16" loading="lazy" decoding="async">`
         : `<i class="fi fi-list" aria-hidden="true" style="width:16px;text-align:center;color:var(--blue)"></i>`;
-      return `<a href="/categorie/${escapeHtml(getCategorySlug(category.name))}" role="menuitem">${icon}${escapeHtml(category.name)}</a>`;
+      return `<li><a class="dropdown-item" href="/categorie/${escapeHtml(getCategorySlug(category.name))}" role="menuitem">${icon}${escapeHtml(category.name)}</a></li>`;
     })
     .join("");
-  return `<div class="plus-wrap">
-    <button type="button" class="cat-tile" id="plus-toggle" style="width:100%" aria-haspopup="true" aria-expanded="false">
+  return `<div class="plus-wrap dropdown">
+    <button type="button" class="cat-tile" id="plus-toggle" style="width:100%" aria-haspopup="true" aria-expanded="false" data-bs-toggle="dropdown">
       <span class="cat-icon-circle" aria-hidden="true"><i class="fi fi-dots-horisontal"></i></span>
       <span class="cat-tile-title">Plus</span>
     </button>
-    <button type="button" class="plus-backdrop" aria-label="Fermer" hidden style="position:fixed;inset:0;z-index:55;background:transparent;border:0"></button>
-    <div class="plus-panel" role="menu" hidden>${links}</div>
+    <ul class="dropdown-menu plus-panel" aria-labelledby="plus-toggle">${links}</ul>
   </div>`;
 }
 
@@ -494,10 +493,10 @@ export function businessBody(business, related) {
     ? `<ul class="rating-line"><li><i class="fi fi-star-filled" aria-hidden="true" style="color:var(--star)"></i> <b>${escapeHtml(formatRatingFr(business.rating))}</b> <span class="text-muted">(${escapeHtml(formatNumberFr(business.reviewsCount))} critiques)</span></li></ul>`
     : "";
   const galleryMain = business.image
-    ? `<div class="gallery-main"><img src="${escapeHtml(business.image)}" alt="${escapeHtml(business.name)}" fetchpriority="high"></div>`
+    ? `<div class="gallery-main"><button type="button" class="gallery-open" data-bs-toggle="modal" data-bs-target="#bizGalleryModal" data-img="${escapeHtml(business.image)}" data-alt="${escapeHtml(business.name)}" aria-label="Voir la photo de ${escapeHtml(business.name)}"><img src="${escapeHtml(business.image)}" alt="${escapeHtml(business.name)}" fetchpriority="high"></button></div>`
     : "";
   const galleryThumbs = business.gallery && business.gallery.length > 0
-    ? `<div class="gallery-thumbs" aria-label="Photos de ${escapeHtml(business.name)}">${business.gallery.map((src) => `<span class="gallery-thumb"><img src="${escapeHtml(src)}" alt="Photo de ${escapeHtml(business.name)}" loading="lazy" decoding="async"></span>`).join("")}</div>`
+    ? `<div class="gallery-thumbs" aria-label="Photos de ${escapeHtml(business.name)}">${business.gallery.map((src) => `<button type="button" class="gallery-thumb gallery-open" data-bs-toggle="modal" data-bs-target="#bizGalleryModal" data-img="${escapeHtml(src)}" data-alt="Photo de ${escapeHtml(business.name)}" aria-label="Voir la photo de ${escapeHtml(business.name)}"><img src="${escapeHtml(src)}" alt="Photo de ${escapeHtml(business.name)}" loading="lazy" decoding="async"></button>`).join("")}</div>`
     : "";
   const paragraphs = (business.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
   const reviewSummary = business.reviewsCount > 0 && business.rating !== null
@@ -569,6 +568,30 @@ export function businessBody(business, related) {
     ${whatsapp ? `<a class="btn btn-green" href="${escapeHtml(whatsapp)}" target="_blank" rel="noopener noreferrer"><i class="fi fi-whatsapp" aria-hidden="true"></i> WhatsApp</a>` : ""}
     <a class="btn btn-outline-blue" href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer"><i class="fi fi-map-pin" aria-hidden="true"></i> Itinéraire</a>
   </div>`;
+  const hasGallery = Boolean(business.image) || (business.gallery && business.gallery.length > 0);
+  const galleryModal = hasGallery
+    ? `<div class="modal fade" id="bizGalleryModal" tabindex="-1" aria-labelledby="bizGalleryModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-6" id="bizGalleryModalLabel">${escapeHtml(business.name)}</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img id="bizGalleryImg" src="${escapeHtml(business.image || business.gallery[0])}" alt="${escapeHtml(business.name)}" class="img-fluid">
+      </div>
+    </div>
+  </div>
+</div>`
+    : "";
+  const reviewToast = `<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="reviewToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">Merci ! Votre avis a été publié sur cette page.</div>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
+    </div>
+  </div>
+</div>`;
 
   return `<div class="yd-container">
   <nav aria-label="Fil d'Ariane"><ol class="breadcrumb">
@@ -625,6 +648,8 @@ export function businessBody(business, related) {
       ${actionBar}
     </aside>
   </div>
+  ${galleryModal}
+  ${reviewToast}
 </div>`;
 }
 
