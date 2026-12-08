@@ -192,6 +192,33 @@ function main() {
     writeFile(`${business.slug}/index.html`, redirectPage(business));
   }
 
+  // Sitemap + robots (ports of src/app/sitemap.ts and robots.ts)
+  const now = new Date().toISOString();
+  const xmlEscape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const entry = (pathName, priority) =>
+    `  <url><loc>${xmlEscape(`${SITE_URL}${pathName}`)}</loc><lastmod>${now}</lastmod><priority>${priority}</priority></url>`;
+  const sitemapUrls = [
+    entry("/", 1),
+    entry("/annuaire", 0.9),
+    entry("/apropos", 0.5),
+    entry("/blog", 0.7),
+    entry("/contact", 0.5),
+    entry("/tarif", 0.6),
+    ...activeCategories.map((c) => entry(`/categorie/${getCategorySlug(c.name)}`, 0.7)),
+    ...dataset.posts.map((p) => entry(`/blog/${p.slug}`, 0.6)),
+    ...dataset.businesses.map((b) => entry(`/business/${b.slug}`, 0.8)),
+  ];
+  writeFile(
+    "sitemap.xml",
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join("\n")}\n</urlset>\n`,
+    false,
+  );
+  writeFile(
+    "robots.txt",
+    `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\nHost: ${SITE_URL}\n`,
+    false,
+  );
+
   console.log(`Built ${pageCount} pages into dist/ (${dataset.businesses.length} businesses, ${dataset.categories.length} categories, ${dataset.posts.length} posts)`);
 }
 
