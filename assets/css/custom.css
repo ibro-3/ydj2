@@ -825,3 +825,18 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
 .toast {
   background: var(--surface-raised); color: var(--ink); border-color: var(--border);
 }
+
+/* CTA seam fade: blend the photo into the card surface along the shared
+   edge (left edge on desktop, top edge when stacked on mobile). */
+.cta-media::before {
+  content: "";
+  position: absolute; z-index: 1; pointer-events: none;
+  top: 0; bottom: 0; left: 0; width: 120px;
+  background: linear-gradient(to right, var(--surface), transparent);
+}
+@media (max-width: 991.98px) {
+  .cta-media::before {
+    top: 0; left: 0; right: 0; bottom: auto; width: auto; height: 90px;
+    background: linear-gradient(to bottom, var(--surface), transparent);
+  }
+}
