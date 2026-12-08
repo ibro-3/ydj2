@@ -1,7 +1,7 @@
 // Page body builders — ports of src/app/**/page.tsx markup.
 // All data interpolations go through escapeHtml.
 import {
-  formatNumberFr, formatRatingFr, getBusinessDistrict, getCategorySlug,
+  formatDateFr, formatNumberFr, formatRatingFr, getBusinessDistrict, getCategorySlug,
   getFeaturedBusinesses, getHomeCategories, getOtherCategories, getPlanFeatures,
   getRecentBusinesses, PLANS, REGIONS, SITE_URL, telHref, whatsappHref,
 } from "./data.mjs";
@@ -625,6 +625,50 @@ export function businessBody(business, related) {
       ${actionBar}
     </aside>
   </div>
+</div>`;
+}
+
+export function blogIndexBody(posts) {
+  const cards = posts
+    .map(
+      (post) => `<article class="blog-card">
+        <a href="/blog/${escapeHtml(post.slug)}" class="blog-card-img" aria-label="${escapeHtml(post.title)}">${post.image ? `<img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" loading="lazy">` : ""}</a>
+        <div class="blog-card-body">
+          <a href="/blog/${escapeHtml(post.slug)}" class="blog-cat">${escapeHtml(post.category)}</a>
+          <h2 class="blog-card-title"><a href="/blog/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a></h2>
+          <div class="blog-meta">
+            <i class="fi fi-user" aria-hidden="true"></i><span>${escapeHtml(post.author)}</span>
+            <span aria-hidden="true">·</span>
+            <i class="fi fi-calendar-alt" aria-hidden="true"></i><span>${escapeHtml(formatDateFr(post.dateISO || post.date))}</span>
+          </div>
+        </div>
+      </article>`,
+    )
+    .join("");
+  return `<div class="yd-container">
+  ${breadcrumb([{ label: "Accueil", href: "/" }, { label: "Blog" }])}
+  <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:1.8rem">Actualités &amp; Perspectives</h1>
+  <div class="blog-grid">${cards}</div>
+</div>`;
+}
+
+export function blogPostBody(post) {
+  return `<div class="yd-container">
+  <nav aria-label="Fil d'Ariane"><ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/blog">Blog</a></li>
+    <li class="breadcrumb-item"><a href="/">Accueil</a></li>
+  </ol></nav>
+  <article class="article-body">
+    <h1 style="font-size:clamp(1.6rem,3vw,2.2rem)">${escapeHtml(post.title)}</h1>
+    ${post.image ? `<div class="article-hero-img"><img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" fetchpriority="high"></div>` : ""}
+    <div class="article-meta">
+      <a href="/blog" class="blog-cat">${escapeHtml(post.category)}</a>
+      <span class="blog-meta"><i class="fi fi-calendar-alt" aria-hidden="true"></i> ${escapeHtml(formatDateFr(post.dateISO || post.date))}</span>
+      <span class="blog-meta"><i class="fi fi-user" aria-hidden="true"></i> ${escapeHtml(post.author)}</span>
+    </div>
+    <div>${post.contentHtml}</div>
+    <p style="margin-top:2rem"><a href="/blog" class="btn btn-outline-blue"><i class="fi fi-arrow-left" aria-hidden="true"></i> Retour au blog</a></p>
+  </article>
 </div>`;
 }
 

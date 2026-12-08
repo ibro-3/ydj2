@@ -11,8 +11,8 @@ import {
 } from "./lib/data.mjs";
 import { escapeHtml, renderShell } from "./lib/render.mjs";
 import {
-  annuaireBody, aproposBody, businessBody, categoryBody, contactBody, homeBody,
-  inscriptionBody, loginBody, notFoundBody, tarifBody,
+  annuaireBody, aproposBody, blogIndexBody, blogPostBody, businessBody, categoryBody,
+  contactBody, homeBody, inscriptionBody, loginBody, notFoundBody, tarifBody,
 } from "./lib/pages.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -167,6 +167,20 @@ function main() {
       body: businessBody(business, getRelatedBusinesses(dataset, business, 3)),
       omitWhatsAppFloat: true,
       scripts: [{ src: "/assets/js/reviews.js" }],
+    });
+  }
+
+  // Blog index + articles (contentHtml inserted raw, as before)
+  writePage("/blog", {
+    title: "Blog — Actualités & Perspectives | yellowdjibouti",
+    description: "Actualités, conseils et perspectives pour les entreprises à Djibouti.",
+    canonical: `${SITE_URL}/blog`,
+    body: blogIndexBody(dataset.posts),
+  });
+  for (const post of dataset.posts) {
+    writePage(`/blog/${post.slug}`, {
+      title: `${post.title} | yellowdjibouti`,
+      body: blogPostBody(post),
     });
   }
 
