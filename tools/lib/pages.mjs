@@ -366,6 +366,70 @@ export function inscriptionBody(plan, categories) {
 </div>`;
 }
 
+function explorerMarkup(defaultCategoryId, totalCount) {
+  const dataAttr = defaultCategoryId ? ` data-category-id="${escapeHtml(defaultCategoryId)}"` : "";
+  return `<div id="directory-explorer"${dataAttr}>
+  <form class="dir-search" role="search">
+    <label class="sr-only" for="dir-category">Catégorie</label>
+    <select id="dir-category"><option value="">Catégorie</option></select>
+    <label class="sr-only" for="dir-keyword">Mot-clé</label>
+    <input id="dir-keyword" type="text" name="keyword" autocomplete="off" placeholder="Ex : restaurant, clinique, pharmacie…">
+    <button class="btn btn-yellow" type="submit" id="searchButton">Rechercher</button>
+  </form>
+  <div class="quick-chips" id="dir-quick-chips" aria-label="Catégories populaires"></div>
+  <div class="dir-toolbar">
+    <div class="dir-toolbar-row">
+      <div class="field">
+        <label for="dir-region">Région</label>
+        <select id="dir-region" class="input"><option value="">Toutes les régions</option></select>
+      </div>
+      <div class="field">
+        <label for="dir-district">Quartier / zone</label>
+        <select id="dir-district" class="input"><option value="">Tous les quartiers</option></select>
+      </div>
+      <div class="field">
+        <label for="dir-sort">Trier par</label>
+        <select id="dir-sort" class="input">
+          <option value="relevance">Pertinence</option>
+          <option value="rating">Mieux notés</option>
+          <option value="az">Nom A → Z</option>
+        </select>
+      </div>
+      <label class="contact-toggle"><input type="checkbox" id="dir-contact"> Contact direct uniquement</label>
+      <button type="button" class="btn btn-ghost btn-sm" id="dir-clear" hidden><i class="fi fi-x" aria-hidden="true"></i> Tout effacer</button>
+    </div>
+  </div>
+  <p class="dir-count" aria-live="polite">${escapeHtml(formatNumberFr(totalCount))} Entreprises</p>
+  <div id="dir-results"><noscript><div class="form-card text-center"><h2>JavaScript requis</h2><p style="margin:0">La recherche dans l'annuaire nécessite JavaScript. Parcourez les catégories depuis la page d'accueil.</p></div></noscript></div>
+  <div class="load-more-wrap" hidden><button type="button" class="btn btn-outline-blue btn-lg" id="dir-load-more">Voir plus d'entreprises</button></div>
+</div>`;
+}
+
+export function annuaireBody(totalCount) {
+  return `<div class="yd-container">
+  <div style="padding-top:2rem">
+    <h1 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:1.4rem">Trouvez une entreprise</h1>
+    ${explorerMarkup(null, totalCount)}
+  </div>
+</div>`;
+}
+
+export function categoryBody(category, stats) {
+  const districtLinks = stats.topDistricts
+    .map((d) => `<a href="/annuaire?category=${escapeHtml(category.id)}&amp;district=${encodeURIComponent(d)}">${escapeHtml(d)}</a>`)
+    .join(", ");
+  return `<div class="yd-container">
+  ${breadcrumb([
+    { label: "Accueil", href: "/" },
+    { label: "Moteur de recherche", href: "/annuaire" },
+    { label: category.name },
+  ])}
+  <h1 style="font-size:clamp(1.7rem,3vw,2.3rem)">${escapeHtml(category.name)} à Djibouti</h1>
+  <p style="max-width:760px">Trouvez les entreprises de confiance dans la catégorie <strong>${escapeHtml(category.name)}</strong> à Djibouti : ${escapeHtml(formatNumberFr(stats.count))} établissement${stats.count > 1 ? "s" : ""} avec adresses, avis et contact direct (WhatsApp, téléphone, email).${stats.topDistricts.length > 0 ? ` Zones les plus présentes : ${districtLinks}.` : ""}</p>
+  ${explorerMarkup(category.id, stats.count)}
+</div>`;
+}
+
 export function notFoundBody() {
   return `<div class="yd-container notfound">
   <h1>404 — Page introuvable</h1>

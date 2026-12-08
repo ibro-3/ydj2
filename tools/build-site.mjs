@@ -4,10 +4,15 @@
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadDataset, PLANS, SITE_URL } from "./lib/data.mjs";
+import {
+  businessCategoryId, CATEGORY_GROUP_ORDER, countByCategoryId, getActiveCategories,
+  getCategoryGroup, getCategorySlug, getCategoryStats, getDistrictCounts, loadDataset,
+  PLANS, REGIONS, SITE_URL, toSlimBusiness,
+} from "./lib/data.mjs";
 import { escapeHtml, renderShell } from "./lib/render.mjs";
 import {
-  aproposBody, contactBody, homeBody, inscriptionBody, loginBody, notFoundBody, tarifBody,
+  annuaireBody, aproposBody, categoryBody, contactBody, homeBody, inscriptionBody,
+  loginBody, notFoundBody, tarifBody,
 } from "./lib/pages.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,11 +23,11 @@ const FONTS_SRC = path.join(ROOT, "public", "fonts");
 
 let pageCount = 0;
 
-function writeFile(relPath, content) {
+function writeFile(relPath, content, countIt = true) {
   const dest = path.join(DIST, relPath);
   mkdirSync(path.dirname(dest), { recursive: true });
   writeFileSync(dest, content);
-  pageCount += 1;
+  if (countIt) pageCount += 1;
 }
 
 /** Render a full document and write it as <route>/index.html */
@@ -110,6 +115,45 @@ function main() {
       title: `Inscription — Forfait ${plan.name} | yellowdjibouti`,
       body: inscriptionBody(plan, categoryOptions),
       scripts: [{ src: "/assets/js/forms.js" }],
+    });
+  }
+
+  // Directory dataset for the client explorer (slim shape, same as before)
+  const activeCategories = getActiveCategories(dataset);
+  const directoryData = {
+    businesses: dataset.businesses.map((b) => toSlimBusiness(b, businessCategoryId(dataset.categories, b))),
+    categories: activeCategories.map((c) => ({
+      id: c.id,
+      name: c.name,
+      slug: getCategorySlug(c.name),
+      group: getCategoryGroup(c.name),
+      count: countByCategoryId(dataset, c.id),
+    })),
+    districts: getDistrictCounts(dataset.businesses),
+    groups: CATEGORY_GROUP_ORDER,
+    regions: REGIONS,
+  };
+  writeFile("assets/data/directory.json", JSON.stringify(directoryData), false);
+
+  // Annuaire (explorer initialised from URL params by directory.js)
+  writePage("/annuaire", {
+    title: "Moteur de recherche d'entreprises à Djibouti | yellowdjibouti",
+    description: "Trouvez une entreprise à Djibouti : hôtels, restaurants, cliniques, banques, services B2B et plus. Adresses, avis, photos et coordonnées directes.",
+    canonical: `${SITE_URL}/annuaire`,
+    body: annuaireBody(dataset.businesses.length),
+    scripts: [{ src: "/assets/js/directory.js", module: true }],
+  });
+
+  // Category landings (active categories only, as before)
+  for (const category of activeCategories) {
+    const stats = getCategoryStats(dataset, category.id);
+    const slug = getCategorySlug(category.name);
+    writePage(`/categorie/${slug}`, {
+      title: `${category.name} à Djibouti | yellowdjibouti`,
+      description: `Trouvez les meilleures entreprises dans la catégorie ${category.name} à Djibouti : ${stats.count} établissements avec adresses, avis et contact direct WhatsApp, téléphone et email.`,
+      canonical: `${SITE_URL}/categorie/${slug}`,
+      body: categoryBody(category, stats),
+      scripts: [{ src: "/assets/js/directory.js", module: true }],
     });
   }
 
