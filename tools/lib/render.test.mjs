@@ -71,6 +71,16 @@ describe("header/footer partials", () => {
     assert.match(html, /mailto:support@yellowdjibouti\.com/);
     assert.match(html, /href="\/business\/opentek-sarl"/);
   });
+  it("footer is a single row without social links", () => {
+    const html = footerHtml();
+    assert.match(html, /class="footer-row"/);
+    assert.ok(!html.includes("footer-top"));
+    assert.ok(!html.includes("footer-bottom"));
+    assert.ok(!html.includes("social-btn"));
+    assert.ok(!html.includes("linkedin.com"));
+    assert.ok(!html.includes("facebook.com"));
+    assert.ok(!html.includes("x.com/yellowdjibouti"));
+  });
 });
 
 describe("renderShell", () => {

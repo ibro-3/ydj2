@@ -55,20 +55,11 @@ export function headerHtml() {
 export function footerHtml() {
   return `<footer class="site-footer">
   <div class="yd-container">
-    <div class="footer-top">
+    <div class="footer-row">
       <div><a href="/" aria-label="Yellow Djibouti"><img src="/assets/logo/yellowdjlogo.png" alt="Yellow Djibouti" width="100" height="32" loading="lazy" decoding="async"></a></div>
-      <div class="footer-mail"><a href="mailto:support@yellowdjibouti.com"><i class="fi fi-mail" aria-hidden="true"></i> support@yellowdjibouti.com</a></div>
-      <div class="footer-phone"><a href="tel:+25377604069"><i class="fi fi-device-mobile" aria-hidden="true"></i> (+253) 77 604069</a></div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-bottom-row">
-        <p><span>© Tous les droits réservés.</span> <a class="owner" href="/business/opentek-sarl">Opentek Sarl</a></p>
-        <div class="social-row">
-          <a class="social-btn" href="https://www.linkedin.com/company/yellowdjibouti/" target="_blank" rel="noopener noreferrer" aria-label="Suivez-nous sur LinkedIn"><i class="fi fi-linkedin" aria-hidden="true"></i></a>
-          <a class="social-btn" href="https://www.facebook.com/profile.php?id=61564656153070&mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" aria-label="Suivez-nous sur Facebook"><i class="fi fi-facebook" aria-hidden="true"></i></a>
-          <a class="social-btn" href="https://x.com/yellowdjibouti" target="_blank" rel="noopener noreferrer" aria-label="Suivez-nous sur X (Twitter)"><i class="fi fi-twitter" aria-hidden="true"></i></a>
-        </div>
-      </div>
+      <div><a href="mailto:support@yellowdjibouti.com"><i class="fi fi-mail" aria-hidden="true"></i> support@yellowdjibouti.com</a></div>
+      <div><a href="tel:+25377604069"><i class="fi fi-device-mobile" aria-hidden="true"></i> (+253) 77 604069</a></div>
+      <p><span>© Tous les droits réservés.</span> <a class="owner" href="/business/opentek-sarl">Opentek Sarl</a></p>
     </div>
   </div>
 </footer>`;
