@@ -2,6 +2,7 @@
 // over dist/assets/data/directory.json with URL-synced state (debounced).
 // Requires http(s) hosting — fetch() cannot load JSON from file:// pages.
 import { filterBusinesses } from "./directory-core.mjs";
+import { escapeHtml, formatNumberFr, formatRatingFr, telHref, whatsappHref } from "./format.mjs";
 
 const PAGE_SIZE = 20;
 const QUICK_CATEGORY_NAMES = ["Hôtel", "Restaurant", "Clinique", "Pharmacie", "Banque", "Informatique et bureautique"];
@@ -11,36 +12,6 @@ const SORT_OPTIONS = [
   { value: "az", label: "Nom A → Z" },
 ];
 const SORT_VALUES = SORT_OPTIONS.map((o) => o.value);
-
-/* Local ports of src/lib/format.ts helpers (kept in sync; tested via data tests). */
-function escapeHtml(value) {
-  if (value === null || value === undefined) return "";
-  return String(value)
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
-function formatNumberFr(value) {
-  return new Intl.NumberFormat("fr-FR").format(value);
-}
-function formatRatingFr(value) {
-  return new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: 1 }).format(value);
-}
-function normalizeDjiboutiPhone(phone) {
-  if (!phone) return null;
-  let digits = phone.replace(/\D/g, "");
-  if (digits.startsWith("00")) digits = digits.slice(2);
-  if (digits.length === 8) digits = "253" + digits;
-  return digits.length >= 8 ? digits : null;
-}
-function telHref(phone) {
-  const digits = normalizeDjiboutiPhone(phone);
-  return digits ? "tel:+" + digits : null;
-}
-function whatsappHref(whatsapp) {
-  const digits = normalizeDjiboutiPhone(whatsapp);
-  if (!digits) return null;
-  return "https://wa.me/" + digits + "?text=" + encodeURIComponent("Bonjour, je vous contacte depuis Yellow Djibouti.");
-}
 
 // Guarded so Node tests can import the pure helpers (bizRow/readInitialState)
 // without a DOM; in the browser this module only runs on explorer pages.

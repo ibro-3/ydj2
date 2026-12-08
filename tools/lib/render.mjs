@@ -2,16 +2,9 @@
 // WhatsAppFloat, Stars, BusinessCard, and the .crumbs breadcrumb (now using
 // Bootstrap breadcrumb classes, skinned in custom.css).
 import { formatNumberFr, formatRatingFr, SITE_URL } from "./data.mjs";
+import { escapeHtml } from "../../assets/js/format.mjs";
 
-export function escapeHtml(value) {
-  if (value === null || value === undefined) return "";
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
+export { escapeHtml };
 
 // Runs before first paint: applies saved (or OS-preferred) theme to <html>,
 // plus Bootstrap's data-bs-theme so Bootstrap components follow suit.
