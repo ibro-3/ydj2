@@ -159,7 +159,7 @@ export function homeBody(dataset) {
           <a href="/tarif" class="btn btn-bright btn-lg"><i class="fi fi-plus" aria-hidden="true"></i> Ajouter Mon Business</a>
         </div>
       </div>
-      <div class="cta-media"><img src="/assets/background/cta-gb-5.jpeg" alt="" loading="lazy" decoding="async"></div>
+      <div class="cta-media"><img src="/assets/background/cta-handshake.png" alt="Partenaires se serrant la main lors d'une réunion" loading="lazy" decoding="async"></div>
     </div>
   </div>
   <div style="height:2.5rem"></div>
