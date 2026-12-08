@@ -3,9 +3,9 @@
 import {
   formatNumberFr, formatRatingFr, getBusinessDistrict, getCategorySlug,
   getFeaturedBusinesses, getHomeCategories, getOtherCategories, getPlanFeatures,
-  getRecentBusinesses, PLANS, REGIONS,
+  getRecentBusinesses, PLANS, REGIONS, SITE_URL, telHref, whatsappHref,
 } from "./data.mjs";
-import { bizCard, breadcrumb, escapeHtml } from "./render.mjs";
+import { bizCard, breadcrumb, escapeHtml, stars } from "./render.mjs";
 
 const POPULAR_SEARCHES = ["Restaurant", "Hôtel", "Clinique", "Pharmacie", "Banque"];
 
@@ -427,6 +427,204 @@ export function categoryBody(category, stats) {
   <h1 style="font-size:clamp(1.7rem,3vw,2.3rem)">${escapeHtml(category.name)} à Djibouti</h1>
   <p style="max-width:760px">Trouvez les entreprises de confiance dans la catégorie <strong>${escapeHtml(category.name)}</strong> à Djibouti : ${escapeHtml(formatNumberFr(stats.count))} établissement${stats.count > 1 ? "s" : ""} avec adresses, avis et contact direct (WhatsApp, téléphone, email).${stats.topDistricts.length > 0 ? ` Zones les plus présentes : ${districtLinks}.` : ""}</p>
   ${explorerMarkup(category.id, stats.count)}
+</div>`;
+}
+
+function jsonLd(obj) {
+  return JSON.stringify(obj).replace(/</g, "\\u003c");
+}
+
+export function businessBody(business, related) {
+  const canonical = `${SITE_URL}/business/${business.slug}`;
+  const phone = telHref(business.phone);
+  const whatsapp = whatsappHref(business.whatsapp);
+  const directionsUrl = business.coords
+    ? `https://www.google.com/maps/dir/?api=1&destination=${business.coords.lat},${business.coords.lng}`
+    : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${business.name} ${business.address}`)}`;
+  const socialMeta = {
+    facebook: { label: "Facebook", className: "share-fb", icon: "fi fi-facebook", style: "" },
+    instagram: { label: "Instagram", className: "", icon: "fi fi-instagram", style: ' style="background:#e1306c"' },
+    linkedin: { label: "LinkedIn", className: "share-li", icon: "fi fi-linkedin", style: "" },
+    x: { label: "X (Twitter)", className: "share-tw", icon: "fi fi-twitter", style: "" },
+  };
+  const socialEntries = business.socials
+    ? Object.entries(business.socials).filter(([, url]) => url)
+    : [];
+  const localBusinessLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: business.name,
+    description: business.description,
+    url: canonical,
+    ...(business.image ? { image: `${SITE_URL}${business.image}` } : {}),
+    ...(business.phone ? { telephone: business.phone } : {}),
+    ...(business.email ? { email: business.email } : {}),
+    ...(business.website ? { url: business.website } : {}),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: business.address,
+      addressLocality: "Djibouti",
+      addressCountry: "DJ",
+    },
+    ...(business.coords ? { geo: { "@type": "GeoCoordinates", latitude: business.coords.lat, longitude: business.coords.lng } } : {}),
+    ...(socialEntries.length > 0 ? { sameAs: socialEntries.map(([, url]) => url) } : {}),
+    ...(business.rating !== null && business.reviewsCount > 0
+      ? { aggregateRating: { "@type": "AggregateRating", ratingValue: business.rating, reviewCount: business.reviewsCount } }
+      : {}),
+  };
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: business.category, item: `${SITE_URL}/categorie/${getCategorySlug(business.category)}` },
+      { "@type": "ListItem", position: 3, name: business.name, item: canonical },
+    ],
+  };
+  const shareLinks = [
+    { label: "Partager sur Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(canonical)}`, className: "share-fb", icon: "fi fi-facebook" },
+    { label: "Partager sur Twitter", href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(canonical)}&text=${encodeURIComponent(business.name)}`, className: "share-tw", icon: "fi fi-twitter" },
+    { label: "Partager sur LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}`, className: "share-li", icon: "fi fi-linkedin" },
+    { label: "Partager sur WhatsApp", href: `https://api.whatsapp.com/send?text=${encodeURIComponent(`${business.name} ${canonical}`)}`, className: "share-wa", icon: "fi fi-whatsapp" },
+  ];
+  const shareRow = shareLinks
+    .map((l) => `<a class="share-btn ${escapeHtml(l.className)}" href="${escapeHtml(l.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(l.label)}" title="${escapeHtml(l.label)}"><i class="${escapeHtml(l.icon)}" aria-hidden="true"></i></a>`)
+    .join("");
+  const ratingLine = business.rating !== null && business.reviewsCount > 0
+    ? `<ul class="rating-line"><li><i class="fi fi-star-filled" aria-hidden="true" style="color:var(--star)"></i> <b>${escapeHtml(formatRatingFr(business.rating))}</b> <span class="text-muted">(${escapeHtml(formatNumberFr(business.reviewsCount))} critiques)</span></li></ul>`
+    : "";
+  const galleryMain = business.image
+    ? `<div class="gallery-main"><img src="${escapeHtml(business.image)}" alt="${escapeHtml(business.name)}" fetchpriority="high"></div>`
+    : "";
+  const galleryThumbs = business.gallery && business.gallery.length > 0
+    ? `<div class="gallery-thumbs" aria-label="Photos de ${escapeHtml(business.name)}">${business.gallery.map((src) => `<span class="gallery-thumb"><img src="${escapeHtml(src)}" alt="Photo de ${escapeHtml(business.name)}" loading="lazy"></span>`).join("")}</div>`
+    : "";
+  const paragraphs = (business.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+  const reviewSummary = business.reviewsCount > 0 && business.rating !== null
+    ? `<div class="review-summary">
+        <div>
+          <div class="review-score">${escapeHtml(formatRatingFr(business.rating))}<span style="font-size:1.1rem;color:var(--muted)">/5</span></div>
+          ${stars(business.rating, "1.3rem")}
+          <div class="text-muted">${escapeHtml(formatNumberFr(business.reviewsCount))} avis</div>
+        </div>
+        ${business.reviewsCount === 1 ? `<div class="review-bars">${[5, 4, 3, 2, 1].map((star) => {
+          const pct = star === Math.round(business.rating ?? 0) ? 100 : 0;
+          return `<div class="review-bar-row"><span class="bar-label">${star}</span><span class="review-bar"><span class="review-bar-fill" style="display:block;width:${pct}%"></span></span><span class="text-muted">${pct}%</span></div>`;
+        }).join("")}</div>` : ""}
+      </div>`
+    : `<p class="text-muted">Aucun avis pour le moment. Soyez le premier à laisser un avis !</p>`;
+  const starButtons = [5, 4, 3, 2, 1]
+    .map((v) => `<button type="button" role="radio" aria-checked="false" aria-label="${v} étoile${v > 1 ? "s" : ""}" data-star="${v}"><i class="fi fi-star-filled" aria-hidden="true"></i></button>`)
+    .join("");
+  const reviewForm = `<div>
+      <form class="form-card" id="laisser-avis" data-slug="${escapeHtml(business.slug)}" data-business-name="${escapeHtml(business.name)}">
+        <h3 style="margin-bottom:1.2rem">Laisser un avis</h3>
+        <div class="form-two-col">
+          <div class="field"><label for="review-name">Nom *</label><input class="input form-control" id="review-name" name="name" required autocomplete="name" placeholder="Ex : Amina Ali…"></div>
+          <div class="field"><label for="review-email">Email *</label><input class="input form-control" id="review-email" name="email" type="email" required autocomplete="email" placeholder="Ex : amina@exemple.com…"></div>
+        </div>
+        <div class="field">
+          <span id="review-rating-label" style="display:block;font-weight:600;margin-bottom:0.35rem;color:var(--ink-strong)">Note *</span>
+          <span class="star-input" role="radiogroup" aria-labelledby="review-rating-label">${starButtons}</span>
+          <span class="text-muted" id="review-rating-value" style="margin-inline-start:0.6rem" hidden></span>
+        </div>
+        <div class="field"><label for="review-text">Avis *</label><textarea class="input form-control" id="review-text" name="review" rows="4" required placeholder="Veuillez écrire votre avis."></textarea></div>
+        <button type="submit" class="btn btn-blue">Soumettre un avis</button>
+        <p id="review-error" role="alert" style="color:#b42318;font-size:0.9rem;margin-top:0.6rem;margin-bottom:0" hidden></p>
+      </form>
+      <div id="reviews-list"></div>
+    </div>`;
+  const relatedSection = related.length > 0
+    ? `<section aria-label="Entreprises similaires" style="margin-top:2.5rem">
+        <h2 class="section-title" style="margin-bottom:1.2rem">Entreprises similaires</h2>
+        <div class="featured-viewport"><div class="featured-track">${related.map((b) => bizCard({ ...b, district: getBusinessDistrict(b) })).join("")}</div></div>
+      </section>`
+    : "";
+  const sideRating = business.rating !== null && business.reviewsCount > 0
+    ? `<div class="text-muted" style="font-size:0.9rem"><i class="fi fi-star-filled" aria-hidden="true" style="color:var(--star)"></i> <b style="color:var(--ink-strong)">${escapeHtml(formatRatingFr(business.rating))}</b> (${escapeHtml(formatNumberFr(business.reviewsCount))} critiques)</div>`
+    : "";
+  const contactActions = [
+    phone ? `<a href="${escapeHtml(phone)}" class="btn btn-outline-blue"><i class="fi fi-phone" aria-hidden="true"></i> Appeler-Nous</a>` : "",
+    whatsapp ? `<a href="${escapeHtml(whatsapp)}" class="btn btn-green" target="_blank" rel="noopener noreferrer"><i class="fi fi-whatsapp" aria-hidden="true"></i> WhatsApp</a>` : "",
+    business.email ? `<a href="mailto:${escapeHtml(business.email)}" class="btn btn-outline-blue"><i class="fi fi-mail" aria-hidden="true"></i> Envoyer nous un email</a>` : "",
+  ].join("");
+  const hours = business.hours && business.hours.length > 0
+    ? `<h3 style="margin-top:1.1rem">Horaires</h3><ul class="hours-list">${business.hours.map((line) => `<li><i class="fi fi-clock" aria-hidden="true" style="color:var(--blue);margin-inline-end:0.45rem"></i>${escapeHtml(line)}</li>`).join("")}</ul>`
+    : "";
+  const socials = socialEntries.length > 0
+    ? `<h3 style="margin-top:1.1rem">Réseaux sociaux</h3><div class="share-row" style="margin-bottom:0.4rem">${socialEntries.map(([key, url]) => {
+        const meta = socialMeta[key];
+        if (!meta) return "";
+        return `<a class="share-btn ${escapeHtml(meta.className)}"${meta.style} href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(business.name)} sur ${escapeHtml(meta.label)}" title="${escapeHtml(meta.label)}"><i class="${escapeHtml(meta.icon)}" aria-hidden="true"></i></a>`;
+      }).join("")}</div>`
+    : "";
+  const website = business.website
+    ? `<ul class="contact-list" style="margin-bottom:0"><li><i class="fi fi-globe" aria-hidden="true"></i><a href="${escapeHtml(business.website)}" target="_blank" rel="noopener noreferrer">${escapeHtml(business.website)}</a></li></ul>`
+    : "";
+  const mapAvatar = business.image
+    ? `<span class="map-avatar"><img src="${escapeHtml(business.image)}" alt="" loading="lazy"></span>`
+    : "";
+  const actionBar = `<div class="detail-actionbar" role="navigation" aria-label="Contacter ${escapeHtml(business.name)}">
+    ${phone ? `<a class="btn btn-blue" href="${escapeHtml(phone)}"><i class="fi fi-phone" aria-hidden="true"></i> Appeler</a>` : ""}
+    ${whatsapp ? `<a class="btn btn-green" href="${escapeHtml(whatsapp)}" target="_blank" rel="noopener noreferrer"><i class="fi fi-whatsapp" aria-hidden="true"></i> WhatsApp</a>` : ""}
+    <a class="btn btn-outline-blue" href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer"><i class="fi fi-map-pin" aria-hidden="true"></i> Itinéraire</a>
+  </div>`;
+
+  return `<div class="yd-container">
+  <nav aria-label="Fil d'Ariane"><ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">Accueil</a></li>
+    <li class="breadcrumb-item"><a href="/categorie/${escapeHtml(getCategorySlug(business.category))}">${escapeHtml(business.category)}</a></li>
+  </ol></nav>
+  <script type="application/ld+json">${jsonLd(localBusinessLd)}</script>
+  <script type="application/ld+json">${jsonLd(breadcrumbLd)}</script>
+  <h1 class="detail-title">${escapeHtml(business.name)}</h1>
+  <div class="share-row">${shareRow}</div>
+  <div class="detail-tabs"><a href="#info">Info</a><a href="#avis">Avis</a></div>
+  <div class="detail-grid">
+    <div>
+      <section id="info" aria-label="Informations">
+        <h2 class="h4" style="font-size:1.3rem">A Propos</h2>
+        ${ratingLine}
+        ${galleryMain}
+        ${galleryThumbs}
+        <div class="desc-paras">${paragraphs}</div>
+      </section>
+      <section id="avis" aria-label="Avis" style="margin-top:2.5rem">
+        <h2 style="font-size:1.3rem">Avis</h2>
+        ${reviewSummary}
+        ${reviewForm}
+      </section>
+      ${relatedSection}
+    </div>
+    <aside aria-label="Coordonnées">
+      <div class="side-card">
+        <div class="side-card-head">
+          <div class="side-thumb">${business.image ? `<img src="${escapeHtml(business.image)}" alt="" loading="lazy">` : ""}</div>
+          <div>
+            <h2>${escapeHtml(business.name)}</h2>
+            ${sideRating}
+          </div>
+        </div>
+        <div class="side-card-body">
+          <h3>Contacts :</h3>
+          <ul class="contact-list"><li><i class="fi fi-map-pin" aria-hidden="true"></i><span><u>${escapeHtml(business.address)}</u></span></li></ul>
+          <div class="contact-actions">${contactActions}</div>
+          ${hours}
+          ${socials}
+          ${website}
+        </div>
+      </div>
+      <p style="margin-top:1rem;font-size:0.92rem"><a href="mailto:support@yellowdjibouti.com?subject=${escapeHtml(encodeURIComponent(`Mise à jour de la fiche ${business.name}`))}"><i class="fi fi-edit" aria-hidden="true"></i> Signaler une erreur ou mettre à jour cette fiche</a></p>
+      <div class="map-box" style="margin-top:1.2rem">
+        <img src="/assets/business/map-dj.png" alt="Carte de Djibouti" width="640" height="420" style="width:100%;height:210px;object-fit:cover" loading="lazy">
+        <div class="map-center">
+          ${mapAvatar}
+          <a class="btn btn-blue btn-sm" href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a>
+        </div>
+      </div>
+      ${actionBar}
+    </aside>
+  </div>
 </div>`;
 }
 

@@ -6,13 +6,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   businessCategoryId, CATEGORY_GROUP_ORDER, countByCategoryId, getActiveCategories,
-  getCategoryGroup, getCategorySlug, getCategoryStats, getDistrictCounts, loadDataset,
-  PLANS, REGIONS, SITE_URL, toSlimBusiness,
+  getCategoryGroup, getCategorySlug, getCategoryStats, getDistrictCounts, getRelatedBusinesses,
+  loadDataset, PLANS, REGIONS, SITE_URL, toSlimBusiness,
 } from "./lib/data.mjs";
 import { escapeHtml, renderShell } from "./lib/render.mjs";
 import {
-  annuaireBody, aproposBody, categoryBody, contactBody, homeBody, inscriptionBody,
-  loginBody, notFoundBody, tarifBody,
+  annuaireBody, aproposBody, businessBody, categoryBody, contactBody, homeBody,
+  inscriptionBody, loginBody, notFoundBody, tarifBody,
 } from "./lib/pages.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -154,6 +154,19 @@ function main() {
       canonical: `${SITE_URL}/categorie/${slug}`,
       body: categoryBody(category, stats),
       scripts: [{ src: "/assets/js/directory.js", module: true }],
+    });
+  }
+
+  // Business detail pages
+  for (const business of dataset.businesses) {
+    const canonical = `${SITE_URL}/business/${business.slug}`;
+    writePage(`/business/${business.slug}`, {
+      title: `${business.name} | yellowdjibouti`,
+      description: business.description.slice(0, 160),
+      canonical,
+      body: businessBody(business, getRelatedBusinesses(dataset, business, 3)),
+      omitWhatsAppFloat: true,
+      scripts: [{ src: "/assets/js/reviews.js" }],
     });
   }
 
