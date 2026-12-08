@@ -136,6 +136,35 @@ for (const file of cssFiles) {
   }
 }
 
+// --- Finder icon coverage ------------------------------------------------------
+// finder-icons.css is purged to the icons actually referenced; fail if markup
+// or JS references an icon the purged CSS no longer defines.
+// Known pre-existing gap: fi-eye (used by bizCard) was never defined in the
+// original Finder CSS either — the glyph never rendered; parity kept.
+const ICON_KNOWN_MISSING = new Set(["fi-eye"]);
+const definedIcons = new Set(
+  [...readFileSync(path.join(DIST, "assets", "css", "finder-icons.css"), "utf8")
+    .matchAll(/\.fi-([a-z0-9-]+):before/g)].map((m) => "fi-" + m[1]),
+);
+const usedIcons = new Set();
+for (const file of htmlFiles) {
+  for (const m of readFileSync(file, "utf8").matchAll(/\bfi-([a-z0-9-]+)\b/g)) usedIcons.add("fi-" + m[1]);
+}
+(function walkJs(dir) {
+  for (const name of readdirSync(dir)) {
+    const full = path.join(dir, name);
+    if (statSync(full).isDirectory()) walkJs(full);
+    else if (/\.(js|mjs)$/i.test(name)) {
+      for (const m of readFileSync(full, "utf8").matchAll(/\bfi-([a-z0-9-]+)\b/g)) usedIcons.add("fi-" + m[1]);
+    }
+  }
+})(path.join(DIST, "assets", "js"));
+for (const icon of usedIcons) {
+  if (!definedIcons.has(icon) && !ICON_KNOWN_MISSING.has(icon)) {
+    failures.push(`icon class ${icon} referenced but not defined in finder-icons.css (purged subset?)`);
+  }
+}
+
 // --- Image budget -------------------------------------------------------------
 // Sources are capped at 1600px / WebP q78 (see README); guard against a
 // future multi-MB upload slipping in unoptimized.
