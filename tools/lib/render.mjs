@@ -63,7 +63,7 @@ export function footerHtml() {
   return `<footer class="site-footer">
   <div class="yd-container">
     <div class="footer-top">
-      <div><a href="/" aria-label="Yellow Djibouti"><img src="/assets/logo/yellowdjlogo.png" alt="Yellow Djibouti" width="100" height="32" loading="lazy"></a></div>
+      <div><a href="/" aria-label="Yellow Djibouti"><img src="/assets/logo/yellowdjlogo.png" alt="Yellow Djibouti" width="100" height="32" loading="lazy" decoding="async"></a></div>
       <div class="footer-mail"><a href="mailto:support@yellowdjibouti.com"><i class="fi fi-mail" aria-hidden="true"></i> support@yellowdjibouti.com</a></div>
       <div class="footer-phone"><a href="tel:+25377604069"><i class="fi fi-device-mobile" aria-hidden="true"></i> (+253) 77 604069</a></div>
     </div>
@@ -101,7 +101,7 @@ export function stars(rating, size) {
 /** Vertical featured-business card (port of BusinessCard.tsx). Expects a full or slim business with district. */
 export function bizCard(business) {
   const media = business.image
-    ? `<img src="${escapeHtml(business.image)}" alt="${escapeHtml(business.name)}" loading="lazy">`
+    ? `<img src="${escapeHtml(business.image)}" alt="${escapeHtml(business.name)}" loading="lazy" decoding="async">`
     : `<span class="biz-media-placeholder" aria-hidden="true"><i class="fi fi-building"></i></span>`;
   return `<article class="biz-card">
   <div class="biz-card-media">${media}</div>

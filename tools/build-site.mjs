@@ -199,7 +199,7 @@ function main() {
   const now = new Date().toISOString();
   const xmlEscape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const entry = (pathName, priority) =>
-    `  <url><loc>${xmlEscape(`${SITE_URL}${pathName}`)}</loc><lastmod>${now}</lastmod><priority>${priority}</priority></url>`;
+    `  <url><loc>${xmlEscape(`${SITE_URL}${encodeURI(pathName)}`)}</loc><lastmod>${now}</lastmod><priority>${priority}</priority></url>`;
   const sitemapUrls = [
     entry("/", 1),
     entry("/annuaire", 0.9),

@@ -25,7 +25,13 @@ function walk(dir, out = []) {
   return out;
 }
 function resolves(urlPathname) {
-  const rel = decodeURIComponent(urlPathname).replace(/^\/+/, "");
+  let decoded;
+  try {
+    decoded = decodeURIComponent(urlPathname);
+  } catch {
+    return false; // malformed % sequence — reported as unresolved by caller
+  }
+  const rel = decoded.replace(/^\/+/, "");
   const asFile = path.join(DIST, rel);
   return existsSync(asFile) && statSync(asFile).isFile()
     ? true
@@ -102,6 +108,57 @@ for (const file of htmlFiles) {
     failures.push(`unresolved ${pathname} referenced from ${path.relative(DIST, file)}`);
   }
 }
+
+// --- CSS url() refs (e.g. Finder icon fonts) --------------------------------
+const cssFiles = [];
+(function walkCss(dir) {
+  for (const name of readdirSync(dir)) {
+    const full = path.join(dir, name);
+    if (statSync(full).isDirectory()) walkCss(full);
+    else if (name.endsWith(".css")) cssFiles.push(full);
+  }
+})(path.join(DIST, "assets", "css"));
+for (const file of cssFiles) {
+  const css = readFileSync(file, "utf8");
+  const relDir = path.relative(DIST, path.dirname(file)).split(path.sep).join("/");
+  const base = "http://check.local/" + relDir + "/";
+  for (const match of css.matchAll(/url\(([^)]+)\)/g)) {
+    const raw = match[1].trim().replace(/^['"]|['"]$/g, "");
+    if (!raw || raw.startsWith("data:") || /^(https?:)?\/\//i.test(raw)) continue;
+    let pathname;
+    try {
+      pathname = new URL(raw, base).pathname;
+    } catch {
+      failures.push(`unparseable CSS url "${raw}" in ${path.relative(DIST, file)}`);
+      continue;
+    }
+    if (!resolves(pathname)) failures.push(`unresolved CSS url ${pathname} referenced from ${path.relative(DIST, file)}`);
+  }
+}
+
+// --- Image budget -------------------------------------------------------------
+// Sources are capped at 1600px / WebP q78 (see README); guard against a
+// future multi-MB upload slipping in unoptimized.
+const IMAGE_BUDGET_BYTES = 512 * 1024;
+let mediaBytes = 0;
+let mediaCount = 0;
+let largestImage = { bytes: 0, rel: "" };
+(function walkMedia(dir) {
+  for (const name of readdirSync(dir)) {
+    const full = path.join(dir, name);
+    if (statSync(full).isDirectory()) walkMedia(full);
+    else if (/\.(webp|png|jpe?g)$/i.test(name)) {
+      const bytes = statSync(full).size;
+      mediaBytes += bytes;
+      mediaCount += 1;
+      if (bytes > largestImage.bytes) largestImage = { bytes, rel: path.relative(DIST, full) };
+      if (bytes > IMAGE_BUDGET_BYTES) {
+        failures.push(`image over ${IMAGE_BUDGET_BYTES / 1024}KB budget: ${path.relative(DIST, full)} (${Math.round(bytes / 1024)}KB) — resize/recompress (cap 1600px, WebP q78)`);
+      }
+    }
+  }
+})(path.join(DIST, "assets"));
+console.log(`images: ${mediaCount} files, ${(mediaBytes / 1e6).toFixed(2)}MB total, largest ${(largestImage.bytes / 1024).toFixed(0)}KB (${largestImage.rel})`);
 
 console.log(`pages: ${htmlFiles.length} (expected ${expectedPages})`);
 console.log(`local refs scanned: ${scanned}`);

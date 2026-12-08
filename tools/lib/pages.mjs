@@ -58,7 +58,7 @@ function heroSection() {
 
 function categoryTile(category) {
   const icon = category.icon
-    ? `<img src="${escapeHtml(category.icon)}" alt="" width="24" height="24" loading="lazy">`
+    ? `<img src="${escapeHtml(category.icon)}" alt="" width="24" height="24" loading="lazy" decoding="async">`
     : `<i class="fi fi-list" aria-hidden="true"></i>`;
   return `<a href="/categorie/${escapeHtml(getCategorySlug(category.name))}" class="cat-tile"><span class="cat-icon-circle">${icon}</span><span class="cat-tile-title">${escapeHtml(category.name)}</span></a>`;
 }
@@ -67,7 +67,7 @@ function plusCategories(categories) {
   const links = categories
     .map((category) => {
       const icon = category.icon
-        ? `<img src="${escapeHtml(category.icon)}" alt="" width="16" height="16" loading="lazy">`
+        ? `<img src="${escapeHtml(category.icon)}" alt="" width="16" height="16" loading="lazy" decoding="async">`
         : `<i class="fi fi-list" aria-hidden="true" style="width:16px;text-align:center;color:var(--blue)"></i>`;
       return `<a href="/categorie/${escapeHtml(getCategorySlug(category.name))}" role="menuitem">${icon}${escapeHtml(category.name)}</a>`;
     })
@@ -96,7 +96,7 @@ export function homeBody(dataset) {
   const recentItems = recent
     .map(
       (business) => `<article class="recent-item">
-        <div class="recent-thumb">${business.image ? `<img src="${escapeHtml(business.image)}" alt="${escapeHtml(business.name)}" loading="lazy">` : ""}</div>
+        <div class="recent-thumb">${business.image ? `<img src="${escapeHtml(business.image)}" alt="${escapeHtml(business.name)}" loading="lazy" decoding="async">` : ""}</div>
         <div style="min-width:0">
           <h3 class="truncate"><a href="/business/${escapeHtml(business.slug)}">${escapeHtml(business.name)}</a></h3>
           <div class="recent-addr"><i class="fi fi-map-pin" aria-hidden="true"></i><span class="truncate">${escapeHtml(business.address)}</span></div>
@@ -160,7 +160,7 @@ export function homeBody(dataset) {
           <a href="/tarif" class="btn btn-bright btn-lg"><i class="fi fi-plus" aria-hidden="true"></i> Ajouter Mon Business</a>
         </div>
       </div>
-      <div class="cta-media"><img src="/assets/background/cta-gb-5.jpeg" alt="" loading="lazy"></div>
+      <div class="cta-media"><img src="/assets/background/cta-gb-5.jpeg" alt="" loading="lazy" decoding="async"></div>
     </div>
   </div>
   <div style="height:2.5rem"></div>
@@ -172,7 +172,7 @@ export function homeBody(dataset) {
       <a href="/tarif" class="accent-card">
         <h2>Ils l'ont fait,<span>&nbsp;et vous ?</span></h2>
         <p>Commencez par enregistrer votre business dès maintenant !</p>
-        <img src="/assets/business/new-2.jpeg" alt="Entreprises inscrites sur Yellow Djibouti" width="400" height="333" style="width:70%;height:auto" loading="lazy">
+        <img src="/assets/business/new-2.jpeg" alt="Entreprises inscrites sur Yellow Djibouti" width="400" height="333" style="width:70%;height:auto" loading="lazy" decoding="async">
       </a>
       <div>
         <div class="section-head"><h2 class="section-title section-title-blue">Récemment inscrits</h2></div>
@@ -213,7 +213,7 @@ export function aproposBody() {
   <p>Explorez et trouvez facilement les entreprises privées, les services professionnels et les organisations dont vous avez besoin à Djibouti.</p>
   <div class="values-grid">${values}</div>
   <div class="about-grid">
-    <img src="/assets/about/01.jpg" alt="Yellow Djibouti — moteur de recherche des entreprises" width="800" height="800" style="width:100%;height:auto" loading="lazy">
+    <img src="/assets/about/01.jpg" alt="Yellow Djibouti — moteur de recherche des entreprises" width="800" height="800" style="width:100%;height:auto" loading="lazy" decoding="async">
     <div>
       <h2 style="font-size:1.6rem">Experience sur la plateforme !</h2>
       <p>Naviguez sur la plateforme librement sans frais ni besoin de créer un compte.</p>
@@ -238,7 +238,7 @@ const STEPS = [
 export function tarifBody() {
   const plans = PLANS.map(
     (plan) => `<article class="plan-card">
-      <img src="${escapeHtml(plan.icon)}" alt="" width="54" height="54" class="plan-icon" loading="lazy">
+      <img src="${escapeHtml(plan.icon)}" alt="" width="54" height="54" class="plan-icon" loading="lazy" decoding="async">
       <h3 class="plan-name">${escapeHtml(plan.name)}</h3>
       <p class="plan-price">${escapeHtml(plan.price)} <span>${escapeHtml(plan.period)}</span></p>
       <p class="text-muted" style="margin-top:-0.6rem;margin-bottom:1.1rem;font-weight:600">${escapeHtml(plan.visibility)}</p>
@@ -262,7 +262,7 @@ export function tarifBody() {
   <h2 class="section-title">Pourquoi nous choisir ?</h2>
   <div class="values-grid values-grid-3">${why}</div>
   <div class="about-grid" style="margin-top:0">
-    <img src="/assets/pricing/how-it-work.jpeg" alt="Comment ça marche" width="700" height="700" style="width:100%;height:auto;border-radius:0.5rem" loading="lazy">
+    <img src="/assets/pricing/how-it-work.jpeg" alt="Comment ça marche" width="700" height="700" style="width:100%;height:auto;border-radius:0.5rem" loading="lazy" decoding="async">
     <div>
       <h2 class="section-title">Comment ça marche</h2>
       <div class="steps-grid" style="grid-template-columns:1fr;margin:1.2rem 0 0">${steps}</div>
@@ -303,7 +303,7 @@ export function contactBody() {
     </div>
   </div>
   <div class="contact-split">
-    <div class="contact-split-media"><img src="/assets/about/contact.jpeg" alt="Contacter Yellow Djibouti" loading="lazy"></div>
+    <div class="contact-split-media"><img src="/assets/about/contact.jpeg" alt="Contacter Yellow Djibouti" loading="lazy" decoding="async"></div>
     <div class="contact-split-form">
       <form class="form-card" id="contact-form">
         <h2 style="margin-bottom:1.2rem">Envoyer un message</h2>
@@ -322,7 +322,7 @@ export function contactBody() {
 
 export function loginBody() {
   return `<div class="yd-container narrow-wrap">
-  <div class="text-center" style="margin-bottom:1.4rem"><img src="/assets/logo/yellowdjlogo2.png" alt="Yellow Djibouti" width="140" height="45" style="margin-inline:auto"></div>
+  <div class="text-center" style="margin-bottom:1.4rem"><img src="/assets/logo/yellowdjlogo2.png" alt="Yellow Djibouti" width="140" height="45" style="margin-inline:auto" fetchpriority="high"></div>
   <div class="form-card">
     <h1 style="font-size:1.5rem;text-align:center;margin-bottom:1.3rem">Connexion</h1>
     <form id="login-form">
@@ -497,7 +497,7 @@ export function businessBody(business, related) {
     ? `<div class="gallery-main"><img src="${escapeHtml(business.image)}" alt="${escapeHtml(business.name)}" fetchpriority="high"></div>`
     : "";
   const galleryThumbs = business.gallery && business.gallery.length > 0
-    ? `<div class="gallery-thumbs" aria-label="Photos de ${escapeHtml(business.name)}">${business.gallery.map((src) => `<span class="gallery-thumb"><img src="${escapeHtml(src)}" alt="Photo de ${escapeHtml(business.name)}" loading="lazy"></span>`).join("")}</div>`
+    ? `<div class="gallery-thumbs" aria-label="Photos de ${escapeHtml(business.name)}">${business.gallery.map((src) => `<span class="gallery-thumb"><img src="${escapeHtml(src)}" alt="Photo de ${escapeHtml(business.name)}" loading="lazy" decoding="async"></span>`).join("")}</div>`
     : "";
   const paragraphs = (business.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
   const reviewSummary = business.reviewsCount > 0 && business.rating !== null
@@ -562,7 +562,7 @@ export function businessBody(business, related) {
     ? `<ul class="contact-list" style="margin-bottom:0"><li><i class="fi fi-globe" aria-hidden="true"></i><a href="${escapeHtml(business.website)}" target="_blank" rel="noopener noreferrer">${escapeHtml(business.website)}</a></li></ul>`
     : "";
   const mapAvatar = business.image
-    ? `<span class="map-avatar"><img src="${escapeHtml(business.image)}" alt="" loading="lazy"></span>`
+    ? `<span class="map-avatar"><img src="${escapeHtml(business.image)}" alt="" loading="lazy" decoding="async"></span>`
     : "";
   const actionBar = `<div class="detail-actionbar" role="navigation" aria-label="Contacter ${escapeHtml(business.name)}">
     ${phone ? `<a class="btn btn-blue" href="${escapeHtml(phone)}"><i class="fi fi-phone" aria-hidden="true"></i> Appeler</a>` : ""}
@@ -599,7 +599,7 @@ export function businessBody(business, related) {
     <aside aria-label="Coordonnées">
       <div class="side-card">
         <div class="side-card-head">
-          <div class="side-thumb">${business.image ? `<img src="${escapeHtml(business.image)}" alt="" loading="lazy">` : ""}</div>
+          <div class="side-thumb">${business.image ? `<img src="${escapeHtml(business.image)}" alt="" loading="lazy" decoding="async">` : ""}</div>
           <div>
             <h2>${escapeHtml(business.name)}</h2>
             ${sideRating}
@@ -616,7 +616,7 @@ export function businessBody(business, related) {
       </div>
       <p style="margin-top:1rem;font-size:0.92rem"><a href="mailto:support@yellowdjibouti.com?subject=${escapeHtml(encodeURIComponent(`Mise à jour de la fiche ${business.name}`))}"><i class="fi fi-edit" aria-hidden="true"></i> Signaler une erreur ou mettre à jour cette fiche</a></p>
       <div class="map-box" style="margin-top:1.2rem">
-        <img src="/assets/business/map-dj.png" alt="Carte de Djibouti" width="640" height="420" style="width:100%;height:210px;object-fit:cover" loading="lazy">
+        <img src="/assets/business/map-dj.png" alt="Carte de Djibouti" width="640" height="420" style="width:100%;height:210px;object-fit:cover" loading="lazy" decoding="async">
         <div class="map-center">
           ${mapAvatar}
           <a class="btn btn-blue btn-sm" href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a>
@@ -632,7 +632,7 @@ export function blogIndexBody(posts) {
   const cards = posts
     .map(
       (post) => `<article class="blog-card">
-        <a href="/blog/${escapeHtml(post.slug)}" class="blog-card-img" aria-label="${escapeHtml(post.title)}">${post.image ? `<img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" loading="lazy">` : ""}</a>
+        <a href="/blog/${escapeHtml(post.slug)}" class="blog-card-img" aria-label="${escapeHtml(post.title)}">${post.image ? `<img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" loading="lazy" decoding="async">` : ""}</a>
         <div class="blog-card-body">
           <a href="/blog/${escapeHtml(post.slug)}" class="blog-cat">${escapeHtml(post.category)}</a>
           <h2 class="blog-card-title"><a href="/blog/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a></h2>

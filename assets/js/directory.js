@@ -266,7 +266,7 @@ function bizRow(business) {
   const phone = telHref(business.phone);
   const whatsapp = whatsappHref(business.whatsapp);
   const media = business.image
-    ? `<img src="${escapeHtml(business.image)}" alt="${escapeHtml(business.name)}" loading="lazy">`
+    ? `<img src="${escapeHtml(business.image)}" alt="${escapeHtml(business.name)}" loading="lazy" decoding="async">`
     : `<span class="biz-media-placeholder" aria-hidden="true"><i class="fi fi-building"></i></span>`;
   return `<article class="biz-row">
     <a href="/business/${escapeHtml(business.slug)}" class="biz-row-media" aria-label="${escapeHtml(business.name)}">${media}</a>
