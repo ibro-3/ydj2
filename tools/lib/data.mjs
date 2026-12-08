@@ -134,10 +134,6 @@ export function getBusinessRegion(input) {
   return "Djibouti";
 }
 
-export function isRegionName(value) {
-  return REGIONS.includes(value);
-}
-
 /* ---------------- format ----------------
    Canonical implementations live in assets/js/format.mjs (shared with the
    browser); re-exported here so existing generator imports keep working. */
@@ -257,10 +253,6 @@ export function getCategorySlug(categoryName) {
   return slugifyFr(categoryName);
 }
 
-export function getCategoryBySlug(categories, slug) {
-  return categories.find((c) => slugifyFr(c.name) === slug);
-}
-
 export function getDistrictCounts(businesses) {
   const counts = new Map();
   for (const business of businesses) {
@@ -270,10 +262,6 @@ export function getDistrictCounts(businesses) {
   return [...counts.entries()]
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "fr"));
-}
-
-export function getTopDistricts(businesses, count = 8) {
-  return getDistrictCounts(businesses).slice(0, count);
 }
 
 export function getCategoryStats(dataset, categoryId) {

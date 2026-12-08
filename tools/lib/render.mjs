@@ -139,7 +139,8 @@ export function renderShell(opts = {}) {
     omitWhatsAppFloat = false,
   } = opts;
   const scriptTags = [
-    `<script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>`,
+    // Bootstrap JS bundle intentionally not loaded: no data-bs-* widgets are
+    // used anywhere (Bootstrap CSS + reboot + breadcrumb/form styles only).
     `<script src="/assets/js/theme.js" defer></script>`,
     `<script src="/assets/js/header.js" defer></script>`,
     `<script src="/assets/js/reveal.js" defer></script>`,
