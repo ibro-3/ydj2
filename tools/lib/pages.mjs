@@ -308,11 +308,11 @@ export function contactBody() {
       <form class="form-card" id="contact-form">
         <h2 style="margin-bottom:1.2rem">Envoyer un message</h2>
         <div class="form-two-col">
-          <div class="field"><label for="contact-name">Nom *</label><input class="input form-control" id="contact-name" name="name" required autocomplete="name"></div>
-          <div class="field"><label for="contact-email">Email *</label><input class="input form-control" id="contact-email" name="email" type="email" required autocomplete="email" spellcheck="false"></div>
+          <div class="field"><label for="contact-name">Nom *</label><input class="input form-control" id="contact-name" name="name" required maxlength="255" autocomplete="name"></div>
+          <div class="field"><label for="contact-email">Email *</label><input class="input form-control" id="contact-email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false"></div>
         </div>
-        <div class="field"><label for="contact-subject">Sujet</label><input class="input form-control" id="contact-subject" name="subject"></div>
-        <div class="field"><label for="contact-message">Message *</label><textarea class="input form-control" id="contact-message" name="message" rows="5" required></textarea></div>
+        <div class="field"><label for="contact-subject">Sujet</label><input class="input form-control" id="contact-subject" name="subject" maxlength="512"></div>
+        <div class="field"><label for="contact-message">Message *</label><textarea class="input form-control" id="contact-message" name="message" rows="5" required maxlength="5000"></textarea></div>
         <button type="submit" class="btn btn-yellow btn-lg"><i class="fi fi-send" aria-hidden="true"></i> <span class="submit-label" data-idle="Envoyer">Envoyer</span></button>
       </form>
     </div>
@@ -344,7 +344,7 @@ export function inscriptionBody(plan, categories) {
   <h1 style="font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:1.3rem">Inscrivez votre entreprise</h1>
   <form class="form-card" id="inscription-form" data-plan-id="${escapeHtml(plan.id)}" data-plan-name="${escapeHtml(plan.name)}" data-plan-price="${escapeHtml(plan.price)}" data-plan-period="${escapeHtml(plan.period)}">
     <div class="alert-success" style="background:var(--yellow-pale);border-color:#f3dfa0;color:#6b5200">Forfait choisi : <strong>${escapeHtml(plan.name)}</strong> — ${escapeHtml(plan.price)} ${escapeHtml(plan.period)}</div>
-    <div class="field"><label for="ins-name">Nom de l'entreprise *</label><input class="input form-control" id="ins-name" name="business_name" required autocomplete="organization" placeholder="Ex : Restaurant Le Palmier…"></div>
+    <div class="field"><label for="ins-name">Nom de l'entreprise *</label><input class="input form-control" id="ins-name" name="business_name" required maxlength="255" autocomplete="organization" placeholder="Ex : Restaurant Le Palmier…"></div>
     <div class="form-two-col">
       <div class="field"><label for="ins-category">Catégorie *</label>
         <select class="input form-control" id="ins-category" name="category_id" required>
@@ -352,14 +352,14 @@ export function inscriptionBody(plan, categories) {
           ${options}
         </select>
       </div>
-      <div class="field"><label for="ins-phone">Téléphone (WhatsApp) *</label><input class="input form-control" id="ins-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+253 77 00 00 00…"></div>
+      <div class="field"><label for="ins-phone">Téléphone (WhatsApp) *</label><input class="input form-control" id="ins-phone" name="phone" type="tel" required maxlength="32" autocomplete="tel" placeholder="+253 77 00 00 00…"></div>
     </div>
     <div class="form-two-col">
-      <div class="field"><label for="ins-email">Email *</label><input class="input form-control" id="ins-email" name="email" type="email" required autocomplete="email" spellcheck="false" placeholder="contact@entreprise.dj…"></div>
-      <div class="field"><label for="ins-website">Site web</label><input class="input form-control" id="ins-website" name="website" type="url" autocomplete="url" spellcheck="false" placeholder="https://…"></div>
+      <div class="field"><label for="ins-email">Email *</label><input class="input form-control" id="ins-email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false" placeholder="contact@entreprise.dj…"></div>
+      <div class="field"><label for="ins-website">Site web</label><input class="input form-control" id="ins-website" name="website" type="url" maxlength="512" autocomplete="url" spellcheck="false" placeholder="https://…"></div>
     </div>
-    <div class="field"><label for="ins-address">Adresse de l'entreprise *</label><input class="input form-control" id="ins-address" name="address" required placeholder="Quartier, ville…"></div>
-    <div class="field"><label for="ins-description">Description de l'entreprise</label><textarea class="input form-control" id="ins-description" name="description" rows="4" placeholder="Présentez votre activité, vos services…"></textarea></div>
+    <div class="field"><label for="ins-address">Adresse de l'entreprise *</label><input class="input form-control" id="ins-address" name="address" required maxlength="512" placeholder="Quartier, ville…"></div>
+    <div class="field"><label for="ins-description">Description de l'entreprise</label><textarea class="input form-control" id="ins-description" name="description" rows="4" maxlength="5000" placeholder="Présentez votre activité, vos services…"></textarea></div>
     <button type="submit" class="btn btn-bright btn-lg btn-block"><i class="fi fi-plus" aria-hidden="true"></i> <span class="submit-label" data-idle="Finaliser mon inscription">Finaliser mon inscription</span></button>
     <p class="text-muted" style="margin-top:0.8rem;font-size:0.88rem">Paiement accepté : Cash · WAFI · Dmoney</p>
   </form>
@@ -520,15 +520,15 @@ export function businessBody(business, related) {
       <form class="form-card" id="laisser-avis" data-slug="${escapeHtml(business.slug)}" data-business-name="${escapeHtml(business.name)}">
         <h3 style="margin-bottom:1.2rem">Laisser un avis</h3>
         <div class="form-two-col">
-          <div class="field"><label for="review-name">Nom *</label><input class="input form-control" id="review-name" name="name" required autocomplete="name" placeholder="Ex : Amina Ali…"></div>
-          <div class="field"><label for="review-email">Email *</label><input class="input form-control" id="review-email" name="email" type="email" required autocomplete="email" placeholder="Ex : amina@exemple.com…"></div>
+          <div class="field"><label for="review-name">Nom *</label><input class="input form-control" id="review-name" name="name" required maxlength="255" autocomplete="name" placeholder="Ex : Amina Ali…"></div>
+          <div class="field"><label for="review-email">Email *</label><input class="input form-control" id="review-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Ex : amina@exemple.com…"></div>
         </div>
         <div class="field">
           <span id="review-rating-label" style="display:block;font-weight:600;margin-bottom:0.35rem;color:var(--ink-strong)">Note *</span>
           <span class="star-input" role="radiogroup" aria-labelledby="review-rating-label">${starButtons}</span>
           <span class="text-muted" id="review-rating-value" style="margin-inline-start:0.6rem" hidden></span>
         </div>
-        <div class="field"><label for="review-text">Avis *</label><textarea class="input form-control" id="review-text" name="review" rows="4" required placeholder="Veuillez écrire votre avis."></textarea></div>
+        <div class="field"><label for="review-text">Avis *</label><textarea class="input form-control" id="review-text" name="review" rows="4" required maxlength="2000" placeholder="Veuillez écrire votre avis."></textarea></div>
         <button type="submit" class="btn btn-blue">Soumettre un avis</button>
         <p id="review-error" role="alert" style="color:#b42318;font-size:0.9rem;margin-top:0.6rem;margin-bottom:0" hidden></p>
       </form>
