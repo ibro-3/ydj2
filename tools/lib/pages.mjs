@@ -7,8 +7,6 @@ import {
 } from "./data.mjs";
 import { bizCard, breadcrumb, escapeHtml, stars } from "./render.mjs";
 
-const POPULAR_SEARCHES = ["Restaurant", "Hôtel", "Clinique", "Pharmacie", "Banque"];
-
 function heroSection() {
   const rollWords = [...REGIONS, REGIONS[0]]
     .map((r) => `<span class="roll-word">${escapeHtml(r)}</span>`)
@@ -19,9 +17,6 @@ function heroSection() {
       (r) => `<button type="button" role="option" aria-checked="false" data-region="${escapeHtml(r)}">${escapeHtml(r)}</button>`,
     ),
   ].join("");
-  const popular = POPULAR_SEARCHES.map(
-    (term) => `<a href="/annuaire?q=${encodeURIComponent(term)}">${escapeHtml(term)}</a>`,
-  ).join("");
   return `<section class="hero-bleed" aria-label="Recherche d'entreprises à Djibouti">
   <div class="hero-bg" aria-hidden="true">
     <div class="hero-photo"><img src="/assets/hero/herrr.webp" alt="" fetchpriority="high"></div>
@@ -46,10 +41,6 @@ function heroSection() {
         <input id="hero-search" type="text" name="keyword" autocomplete="off" placeholder="Ex: restaurant, clinique, salle de sport…">
         <button class="btn btn-yellow btn-lg" type="submit">Chercher tout</button>
       </form>
-      <div class="popular-searches anim-in" style="animation-delay:.6s">
-        <span class="popular-label">Recherches populaires :</span>
-        ${popular}
-      </div>
     </div>
   </div>
   <div class="hero-wave" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 C240,80 480,16 720,32 C960,48 1200,80 1440,40 L1440,80 L0,80 Z" /></svg></div>
